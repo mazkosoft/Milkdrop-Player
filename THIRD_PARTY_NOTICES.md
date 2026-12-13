@@ -65,3 +65,7 @@ Ryan Geiss / Nullsoft / Cockos. Source snapshot downloaded from https://www.geis
 ### Color skin derivation
 
 The optional `player-theme.js` palette engine contains color-adjustable copies of the original credited WMP SVG spritesheets. The underlying vector geometry, masks and gradient structure remain derived from the original assets; their upstream terms apply. No new redistribution permission is implied. The original files remain in place for the default skin.
+
+### iro.js 5.5.2
+
+Unmodified color picker by James Daniel, MPL-2.0. License: vendor/LICENSE-iro. Corresponding source: https://github.com/jaames/iro.js/tree/v5.5.2 (or the package repository at https://github.com/jaames/iro.js). Distributed locally; no CDN requests are required.

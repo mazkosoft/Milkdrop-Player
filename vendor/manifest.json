@@ -85,6 +85,18 @@
       "version": "2026-12-07 source snapshot; embedded adaptation",
       "source": "https://www.geisswerks.com/milkdrop2web/",
       "sha256": "fc38b6c2e2434b98eae5cbe7a0146a1a065f8f0a6e2c20a99ce97b1245821db1"
+    },
+    {
+      "path": "vendor/iro.min.js",
+      "version": "5.5.2",
+      "source": "https://www.npmjs.com/package/@jaames/iro/v/5.5.2",
+      "sha256": "5d08eedbac9af7212f5fdf7e336aeb2da87ac47b2364818ad4bbd7fcbdd18d0d"
+    },
+    {
+      "path": "vendor/LICENSE-iro",
+      "version": "5.5.2",
+      "source": "https://www.npmjs.com/package/@jaames/iro/v/5.5.2",
+      "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1"
     }
   ]
 }

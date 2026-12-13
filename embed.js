@@ -12,7 +12,7 @@
    }
    disconnectedCallback(){this._resizeObserver?.disconnect();this._visualExpanded=false;this.removeAttribute('data-visual-open');window.removeEventListener('message',this._onMessage);for(const pending of this._pending.values()){clearTimeout(pending.timer);pending.reject(new Error('Player disconnected'));}this._pending.clear();this._frame?.remove();this._frame=null;}
    attributeChangedCallback(name,oldValue,newValue){if(oldValue===newValue||!this._frame)return;if(name==='color'||name==='accent'){this._sendTheme();return;}this._load();}
-   _sendTheme(){if(this._ready)this._frame.contentWindow.postMessage({type:'milkdrop:theme',theme:{color:this.getAttribute('color'),accent:this.getAttribute('accent')}},this._origin==='null'?'*':this._origin);}
+   _sendTheme(){if(this._themePending)return;this._themePending=true;queueMicrotask(()=>{this._themePending=false;if(this._ready&&this._frame)this._frame.contentWindow.postMessage({type:'milkdrop:theme',theme:{color:this.getAttribute('color'),accent:this.getAttribute('accent')}},this._origin==='null'?'*':this._origin);});}
    _load(){
      this._ready=false;
      if(this._visualExpanded){this._visualExpanded=false;this.removeAttribute('data-visual-open');this._frame.style.removeProperty('height');}

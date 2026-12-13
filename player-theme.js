@@ -19,24 +19,34 @@
   const a=sat*Math.min(light,1-light),f=n=>{const k=(n+h/30)%12;return Math.round(255*(light-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0');};
   return '#'+f(0)+f(8)+f(4)+alpha;
  }
- function svgTint(source,target){return source.replace(/((?:stop-color|fill|stroke|flood-color)\s*=\s*["'])(#[0-9a-f]{3,8})(?=["'])/gi,(m,p,c)=>p+tint(c,target));}
+
+ function hsvS(target){const [,s,l]=target,d=s*(1-Math.abs(2*l-1)),v=l+d/2;return v?d/v:0;}
+ function encode(h,s,l,alpha=''){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0');};return '#'+f(0)+f(8)+f(4)+alpha;}
+ function shellTint(hex,target){const [,s,l,alpha]=hsl(hex),[h,,tl]=target;if(l===0||l===1)return hex;const pivot=.38,anchor=.07+.84*tl;const light=l<pivot?anchor*Math.pow(l/pivot,1.35):anchor+(1-anchor)*(l-pivot)/(1-pivot);return encode(h,hsvS(target)*(.72+.16*s),light,alpha);}
+ function artTint(hex,target){const [,,l,alpha]=hsl(hex);return encode(target?target[0]:0,target?Math.min(.14,hsvS(target)*.16):0,l,alpha);}
+ function logoTint(target){return encode(target[0],Math.min(.48,hsvS(target)*.65),Math.max(.68,Math.min(.88,.69+target[2]*.18)));}
+ function svgTint(source,target,accent){return source.replace(/((?:stop-color|fill|stroke|flood-color)\s*=\s*["'])(#[0-9a-f]{3,8})(?=["'])/gi,(m,p,c)=>p+(accent?tint(c,target):shellTint(c,target)));}
  const previous=new WeakMap();
  function apply(host,theme={}){
   const shell=valid(theme.color),accent=valid(theme.accent),before=previous.get(host)||{};
   if(before.color===shell&&before.accent===accent)return {color:shell,accent};
   const style=host.style,shellH=shell&&hsl(shell),accentH=accent&&hsl(accent);
-  if(before.color!==shell)for(const hex of paints){const key='--skin-paint-'+hex;if(shellH)style.setProperty(key,tint('#'+hex,shellH,.85));else style.removeProperty(key);}
+  if(before.color!==shell)for(const hex of paints){const key='--skin-paint-'+hex;if(shellH)style.setProperty(key,shellTint('#'+hex,shellH));else style.removeProperty(key);}
   const urls={};
   for(const [name,[file,frag]] of Object.entries(refs)){
    const isAccent=/jewel|slider-thumb/.test(file),color=isAccent?accent:shell,target=isAccent?accentH:shellH;
    if((isAccent?before.accent:before.color)===color)continue;
    if(!target){style.removeProperty(name);continue;}
-   urls[file]??='data:image/svg+xml,'+encodeURIComponent(svgTint(assets[file],target));
+   urls[file]??='data:image/svg+xml,'+encodeURIComponent(svgTint(assets[file],target,isAccent));
    style.setProperty(name,'url("'+urls[file]+frag+'")');
   }
   if(accentH){style.setProperty('--skin-progress','linear-gradient(to bottom,'+tint('#7fc9fa',accentH)+','+tint('#014cb6',accentH)+','+tint('#619ff2',accentH)+')');style.setProperty('--skin-meter',tint('#8ed9ec',accentH));host.dataset.customAccent='true';}
   else{style.removeProperty('--skin-progress');style.removeProperty('--skin-meter');delete host.dataset.customAccent;}
-  previous.set(host,{color:shell,accent});return {color:shell,accent};
+
+ for(const hex of ["#dce5ee","#7d9db8","#f2f7fa","#7f9bb4","#d5e8ef","#657b96","#60768e","#192635","#dbe6f0","#eaf7ff","#526982","#26394e","#e4f1ff"]){style.setProperty('--art-'+hex.slice(1),artTint(hex,accentH));}
+ for(const hex of ['#9be2ff','#b1dbff']){const key='--art-'+hex.slice(1);if(accentH)style.setProperty(key,logoTint(accentH));else style.removeProperty(key);}
+ for(const hex of ['#6e97bb77','#96c4ed77','#274668','#0d1b2d']){style.setProperty('--art-'+hex.slice(1),shellH?shellTint(hex,shellH):artTint(hex,null));}
+ previous.set(host,{color:shell,accent});return {color:shell,accent};
  }
  window.MilkdropTheme={apply,valid};
 })();

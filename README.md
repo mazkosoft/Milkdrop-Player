@@ -98,3 +98,9 @@ Use the gallery palette to preview all player components live and copy their con
 <milkdrop-player mode="mini" variant="classic" color="#356c50" accent="#77c83b"
   style="width:260px;height:86px"></milkdrop-player>
 ```
+
+### Refined color materials / 配色材质
+
+The local iro.js picker provides a two-dimensional saturation/value field, hue slider and HEX entry. Shell color uses HSV-aware saturation and a material luminance ramp. Accent color controls playback highlights; the built-in disc artwork uses a neutral grayscale base with restrained accent tint. The welcome emblem uses shell color for its circular base and accent color for the mark. Actual media artwork and visualization are unchanged.
+
+外壳色使用更灵敏的明度映射与 HSV 饱和度；重点色控制播放高亮。默认光盘采用中性银灰底色与轻微染色，欢迎图形的底座和标志分别跟随外壳色与重点色。取色器为本地 iro.js，支持二维色板、色相及 HEX。真实媒体不染色。

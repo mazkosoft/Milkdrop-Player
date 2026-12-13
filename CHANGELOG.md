@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Refined shell and accent materials, neutral placeholder disc, independently themed welcome emblem and unified site logo.
+- Added locally hosted iro.js 5.5.2 picker with two-dimensional color field, hue slider and HEX entry.
+
+
 - Live color customization across all 11 gallery components, independent shell/accent colors, six presets, HEX input and theme export without playback reload.
 
 

@@ -2129,3 +2129,7 @@ video { position: relative; z-index: 1; }
  :host([data-layout=mini][data-mini-variant=capsule]) #now-playing{padding-right:7px;}
  :host([data-layout=mini][data-mini-variant=capsule]) .track-copy .time-summary{gap:2px;}
 }
+
+/* Brand and placeholder artwork follow accent, never actual user media. */
+:host .app-mark{color:var(--art-9be2ff,#9be2ff);}
+:host .welcome-disc{color:var(--art-b1dbff,#b1dbff);border-color:var(--art-6e97bb77,#6e97bb77);background:radial-gradient(ellipse at 40% 10%,var(--art-96c4ed77,#96c4ed77),var(--art-274668,#274668) 45%,var(--art-0d1b2d,#0d1b2d) 70%);}
