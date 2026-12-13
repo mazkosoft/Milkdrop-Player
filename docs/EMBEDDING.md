@@ -94,3 +94,7 @@ The capsule, LCD and square meters show real analyser frequency data; the deskto
 The full player uses the original 69px WMP tray asset. Secondary controls adapt to the usable playback area (excluding a docked sidebar); the component gallery groups horizontal strips first. / 原版底栏与可用宽度自适应，横条组件优先展示。
 
 The dark tray retains the original SVG end-cap slices (110px at full scale) and the middle is extended to fit the transport; the shell radius is 6px, with 4px for the ultra strip and smaller inset/button radii. LCD uses a cool blue monochrome display. / 底栏保留原始矢量曲线比例，组件外壳统一适度圆角。
+
+## Interactive gallery / 交互式组件教程
+
+Open [examples.html](../examples.html) on the local server for live components, a three-step guide and configurable copyable HTML. Set the real hosting folder before copying. / 打开组件展示页可试用组件、阅读三步教程并生成嵌入代码；复制前请填写实际部署目录。
