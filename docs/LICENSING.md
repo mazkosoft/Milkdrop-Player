@@ -2,7 +2,7 @@
 
 ## Original contributions
 
-Following the existing CRT-Simulator project convention, the original integration and repository tooling use MIT with `Copyright (c) 2026 Mazko`. The root LICENSE covers those original contributions only. It does not grant rights to upstream-derived code, SVGs, presets or trademarks.
+Following the existing CRT-Simulator project convention, the original integration and repository tooling use MIT with `Copyright (c) 2026 mazko`. The root LICENSE covers those original contributions only. It does not grant rights to upstream-derived code, SVGs, presets or trademarks.
 
 The package metadata currently says `UNLICENSED` because the combined distribution has unresolved upstream permission. That is a release-status marker, not a replacement for the separate MIT grants already supplied for original contributions and vendor packages.
 
@@ -30,6 +30,6 @@ The bundled Butterchurn 2.6.7 and butterchurn-presets 2.4.7 packages include ups
 
 ## 中文
 
-沿用 CRT-Simulator 的既有约定，Mazko 原创贡献使用 MIT。上游播放器、CSS 和 SVG 不会因为本地修改或添加 MIT 文件就自动变为 MIT。当前已精确比对来源，但未在核对的上游版本中找到许可证。
+沿用 CRT-Simulator 的既有约定，mazko 原创贡献使用 MIT。上游播放器、CSS 和 SVG 不会因为本地修改或添加 MIT 文件就自动变为 MIT。当前已精确比对来源，但未在核对的上游版本中找到许可证。
 
 公开发布整个仓库、下载包或在线演示前，应记录已有有效授权，或取得覆盖这些文件及修改版的明确授权。如果无法取得，需在另行确定的开发范围内替换相关实现和素材。署名不能代替授权。
