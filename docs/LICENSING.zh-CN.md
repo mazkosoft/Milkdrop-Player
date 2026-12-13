@@ -1,6 +1,6 @@
 # 授权核对
 
-Mazko 原创集成和仓库工具采用 MIT。原始第三方代码、CSS、SVG、预设及商标仍遵循各自权利；组合项目的 package.json 标记 UNLICENSED。
+mazko 原创集成和仓库工具采用 MIT。原始第三方代码、CSS、SVG、预设及商标仍遵循各自权利；组合项目的 package.json 标记 UNLICENSED。
 
 ## WMP 原始组件
 

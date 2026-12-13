@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Embeddable retro web media player and MilkDrop visualizer with nine mini layouts.",
-  "author": "Mazko (https://github.com/mazkosoft)",
+  "author": "mazko (https://github.com/mazkosoft)",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22"

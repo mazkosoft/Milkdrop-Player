@@ -28,6 +28,8 @@ npm run dev
 
 http://127.0.0.1:8080 · http://127.0.0.1:8080/examples.html
 
+- Proportional drag resizing; generated markup preserves the scale, or unlock for independent width and height.
+
 ## Embed on your website
 
 Host the complete dist folder on your website, for example under /milkdrop/. Load the script once. The gallery generates copyable markup and color options.
@@ -75,8 +77,8 @@ npm run build
 
 ## Credits and release status
 
-Independent public preview by Mazko. Original integrations use MIT; upstream components retain their terms. Permission for the original wmp-svg assets remains pending. The combined preview is not a fully cleared open-source release.
+Independent public preview by mazko. Original integrations use MIT; upstream components retain their terms. Permission for the original wmp-svg assets remains pending. The combined preview is not a fully cleared open-source release.
 
 [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing](docs/LICENSING.md) · [Changelog](CHANGELOG.md)
 
-<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">About the creator</a></p>
+<p align="center">Made by <a href="https://github.com/mazkosoft">mazko</a> · <a href="https://max-os.netlify.app/">Website</a> · <a href="mailto:mazko3000@outlook.com">Email</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">About the creator</a></p>

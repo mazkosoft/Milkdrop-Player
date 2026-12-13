@@ -1,6 +1,6 @@
 # 鸣谢与第三方许可
 
-根目录 MIT 许可证仅适用于 Mazko 拥有的原创贡献，不会重新授权以下第三方素材。分发时请保留相应许可与署名。项目为独立公开预览，与 Microsoft、Winamp 无隶属或背书关系。
+根目录 MIT 许可证仅适用于 mazko 拥有的原创贡献，不会重新授权以下第三方素材。分发时请保留相应许可与署名。项目为独立公开预览，与 Microsoft、Winamp 无隶属或背书关系。
 
 ## DavidJCobb / wmp-svg
 
@@ -8,7 +8,7 @@
 - 核对版本：84df38f3cebcc0d6d34547b60afd1beb5dbec3d7。
 - 涉及 wmplayer.js、wmplayer.playlist.js、wmplayer.slider.js、对应 CSS 与十个 spritesheet SVG。
 - 本项目修改包括布局、播放列表、全屏、响应式、媒体状态与调色；调色引擎沿用原始 SVG 几何及渐变。
-- **授权仍待确认**：核对版本未找到明确许可证，原始资源不受 Mazko 的 MIT 授权覆盖。授权申请：https://github.com/DavidJCobb/wmp-svg/issues/1
+- **授权仍待确认**：核对版本未找到明确许可证，原始资源不受 mazko 的 MIT 授权覆盖。授权申请：https://github.com/DavidJCobb/wmp-svg/issues/1
 - [授权审查](docs/LICENSING.md) · [逐文件来源](docs/provenance.json)
 
 ## Butterchurn 与预设库

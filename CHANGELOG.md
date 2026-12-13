@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Larger gallery previews and optional proportional scale attribute, corner drag resizing, ratio-locked code generation, and larger compact artwork.
+- Normalize creator display to mazko and add public website, email and verified social links.
+
+
 - 552-entry Winamp original preset index with direct pinned upstream loading and browser cache.
 - Shared sticky gallery/documentation navigation and persistent bilingual document views.
 

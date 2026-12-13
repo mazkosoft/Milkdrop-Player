@@ -28,6 +28,8 @@ npm run dev
 
 http://127.0.0.1:8080 · http://127.0.0.1:8080/examples.html
 
+- 组件支持拖拽等比例缩放；生成代码保留比例，亦可解锁独立宽高。
+
 ## 嵌入个人网站
 
 将完整 dist 目录托管到网站（例如 /milkdrop/），只加载一次脚本。组件展示页可实时调色并生成可复制的 HTML。
@@ -75,8 +77,8 @@ npm run build
 
 ## 鸣谢与发布状态
 
-Mazko 独立制作的公开预览。原创集成使用 MIT，第三方资源遵循各自条款。原 wmp-svg 资源的授权仍待确认；合并项目并非已取得完整授权的开源发行版。
+mazko 独立制作的公开预览。原创集成使用 MIT，第三方资源遵循各自条款。原 wmp-svg 资源的授权仍待确认；合并项目并非已取得完整授权的开源发行版。
 
 [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing](docs/LICENSING.md) · [Changelog](CHANGELOG.md)
 
-<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">关于创作者</a></p>
+<p align="center">Made by <a href="https://github.com/mazkosoft">mazko</a> · <a href="https://max-os.netlify.app/">个人网站</a> · <a href="mailto:mazko3000@outlook.com">Email</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">关于创作者</a></p>

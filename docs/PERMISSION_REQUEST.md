@@ -18,5 +18,5 @@ My own contributions would use MIT, while your work would retain the license and
 
 If you prefer that I do not redistribute some or all of these files, please let me know. Thank you for your work on the SVG controls.
 
-Mazko
+mazko
 https://github.com/mazkosoft
