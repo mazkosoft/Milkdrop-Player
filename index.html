@@ -8,58 +8,72 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23101d2b%22%2F%3E%3Cpath%20d%3D%22M7%2013v6m6-13v20m6-16v12m6-8v4%22%20stroke%3D%22%239bdcff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
     <script defer src="vendor/butterchurn.min.js"></script>
     <script defer src="vendor/butterchurnPresets.min.js"></script>
+    <script defer src="vendor/milkdropClassicPacks.js"></script>
+    <script defer src="vendor/jsmediatags.min.js"></script>
+    <script defer src="vendor/md2web-embedded.js"></script>
     <script defer src="wmplayer.playlist.js"></script>
     <script defer src="wmplayer.slider.js"></script>
     <script defer src="wmplayer.js"></script>
     <style>
-        html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+        html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
         wm-player { display: block; width: 100%; height: 100%; }
     </style>
 </head>
 <body>
     <wm-player id="wmP" data-theme="dark" class="show-playlist audio-mode"></wm-player>
     <template id="visual-ui">
-        <canvas id="canvas" aria-hidden="true"></canvas>
-        <header id="top-actions" aria-label="播放器工具栏">
-            <div class="app-brand">
+        <canvas id="canvas" aria-hidden="true"></canvas><canvas id="native-canvas" aria-hidden="true"></canvas>
+        <div id="window-title"><div class="title-bar active"><div class="app-brand">
                 <svg class="app-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 13v6m6-13v20m6-16v12m6-8v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
                 <span class="app-name">Milkdrop-Player</span>
-            </div>
-            <span class="view-tab" aria-current="page">正在播放</span>
+            </div><div class="title-bar-controls"><button id="window-min" disabled tabindex="-1" type="button" class="caption-button" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M3 9h6"/></svg></button><button id="window-max" type="button" class="caption-button is-maximize" aria-label="Maximize" title="Maximize"><svg viewBox="0 0 12 12"><path d="M3 3h6v6H3z"/></svg></button><button id="window-close" disabled tabindex="-1" type="button" class="caption-button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6"/></svg></button></div></div></div>
+        <header id="top-actions" aria-label="播放器工具栏">
+            <span class="view-tab chrome-tab" id="now-menu-toggle" aria-current="page"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z"/><path d="m10 8 6 4-6 4z"/></svg><span data-label="now">正在播放</span></span>
             <div class="preset-group">
-                <label for="pSel">可视化预设</label>
-                <select id="pSel" disabled><option>正在加载预设…</option></select>
+                <button type="button" class="visual-icon" id="preset-toggle" aria-expanded="false" aria-controls="preset-menu" title="MilkDrop" aria-label="MilkDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-10 2 3h3"/></svg><span class="sr-label">MilkDrop</span></button>
+                <div id="preset-menu" hidden>
+                    <div class="preset-current"><span>当前预设</span><strong id="current-preset-name">—</strong></div>
+                    <label for="preset-pack">预设库</label>
+                    <select id="preset-pack"><option value="MD1">经典 MilkDrop 1</option><option value="stock" hidden disabled>Winamp 原版收藏</option><option value="base">精选 MilkDrop 2</option><option value="Extra">社区精选</option><option value="local">本地收藏</option><option value="all">全部预设</option></select>
+                    <input id="preset-search" type="search" placeholder="搜索预设或作者" aria-label="搜索预设或作者">
+                    <select id="pSel" hidden aria-label="可视化预设" disabled><option>正在加载预设…</option></select>
+                    <div class="preset-import win7"><button type="button" id="import-presets">导入预设…</button><a id="preset-download" href="https://www.geisswerks.com/milkdrop2web/md2web_presets_and_textures.zip" target="_blank" rel="noopener noreferrer" title="MilkDrop 2 Web">获取预设</a><input type="file" id="preset-files" multiple accept=".milk,.png,.jpg,.jpeg" hidden><input type="file" id="preset-folder" webkitdirectory multiple hidden><button type="button" id="import-folder" title="Import folder" aria-label="Import folder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h7l2 2h9v12H3z"/><path d="M12 10v7m-3-3h6"/></svg></button></div><div id="preset-list" role="listbox" aria-label="可视化预设" tabindex="0"></div>
+                    <div class="preset-footer win7"><button type="button" id="preset-prev">‹ 上一个</button><span id="preset-count"></span><button type="button" id="preset-next">下一个 ›</button></div>
+                </div>
             </div>
             <div class="toolbar-actions">
                 <button class="btn btn-primary" id="add-media" type="button" title="添加媒体" aria-label="添加媒体">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3V7Zm0 0V5h7l2 2m0 5v4m-2-2h4"/></svg><span>添加媒体</span>
-                </button>
-                <button class="btn" id="immersive-toggle" type="button" aria-pressed="false" title="沉浸模式" aria-label="沉浸模式">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>沉浸模式</span>
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/><path d="M12 10v7m-3.5-3.5h7"/></svg><span data-label="add">添加媒体</span>
                 </button>
                 <button class="btn" id="playlist-toggle" type="button" aria-pressed="true" aria-expanded="true" aria-controls="playlist-panel" title="播放列表" aria-label="播放列表">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18v14H3V5Zm12 0v14M6 9h5m-5 4h5"/></svg><span>播放列表</span>
+                    <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 4v16m3-12h2m-2 4h2m-2 4h2"/></svg><span data-label="pane">侧栏</span>
                 </button>
             </div>
+            <div class="utility-actions"><button class="btn chrome-tab" id="about-button" type="button"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span data-label="about">关于</span></button><button class="btn chrome-tab" id="credits-button" type="button"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span data-label="credits">鸣谢</span></button><div class="language-wrap"><button class="btn chrome-tab" id="language-button" type="button" aria-label="Language / 语言" aria-expanded="false" aria-controls="language-menu" title="Language / 语言"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><span class="language-label">Language</span><span aria-hidden="true"> ▾</span></button><div id="language-menu" hidden><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">简体中文</button></div></div></div>
             <input type="file" id="f" multiple accept="audio/*,video/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.opus,.mp4,.webm,.mov,.mkv" hidden>
         </header>
-        <div id="now-playing" aria-label="当前媒体">
-            <span class="track-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10 17V5l10-2v12M10 9l10-2"/><ellipse cx="7" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></span>
+        <div id="footer-chrome" aria-hidden="true"></div><div id="volume-panel" hidden><span id="volume-label">Volume</span><div id="volume-slot"></div><span id="volume-mute-slot"></span></div><button id="volume-toggle" type="button" class="basic-button volume-glyph" data-glyph="high" aria-label="Volume" aria-expanded="false" title="Volume"></button><button id="mini-add" class="compact-action" type="button" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg></button><button id="mini-expand" class="compact-action" type="button" aria-label="Open MilkDrop" title="Open MilkDrop" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 12h3l2-4 3 8 2-5 2 1h2"/></svg></button><div id="visual-actions" class="visual-toolbar" hidden><button id="visual-add" class="visual-icon" type="button" title="Add Media" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg><span class="sr-label">Add Media</span></button><button id="visual-mic" class="visual-icon" type="button" title="Microphone" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/></svg><span class="sr-label">Microphone</span></button><button id="visual-pause" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="visual-presets" class="visual-icon" type="button" title="MilkDrop" aria-label="MilkDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-10 2 3h3"/></svg><span class="sr-label">MilkDrop</span></button><button id="visual-full" class="basic-button fullscreen-glyph" type="button" title="Full Screen" aria-label="Full Screen"></button><button id="visual-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div><div id="now-playing" aria-label="当前媒体">
+            <span class="track-orb" aria-hidden="true"><img id="track-art" alt="" hidden><svg class="default-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="disc-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce5ee"/><stop offset=".24" stop-color="#7d9db8"/><stop offset=".4" stop-color="#f2f7fa"/><stop offset=".58" stop-color="#7f9bb4"/><stop offset=".82" stop-color="#d5e8ef"/><stop offset="1" stop-color="#657b96"/></linearGradient><radialGradient id="disc-bg"><stop stop-color="#60768e"/><stop offset="1" stop-color="#192635"/></radialGradient></defs><rect width="48" height="48" rx="3" fill="url(#disc-bg)"/><circle cx="24" cy="24" r="19" fill="url(#disc-metal)" stroke="#dbe6f0" stroke-width=".6"/><path d="M24 5 24 19 10 11ZM43 24 29 24 37 38ZM24 43 24 29 10 37Z" fill="#eaf7ff" opacity=".45"/><circle cx="24" cy="24" r="8" fill="none" stroke="#526982" stroke-width=".7"/><circle cx="24" cy="24" r="4.5" fill="#26394e" stroke="#e4f1ff" stroke-width=".8"/></svg></span>
             <div class="track-copy"><span id="track-state">等待添加媒体</span><strong id="track-title">尚未选择媒体</strong></div>
             <div class="time-summary" aria-label="播放时间"><time id="elapsed">00:00</time><span>/</span><time id="duration">--:--</time></div>
         </div>
-        <button id="reveal-controls" type="button">显示控制栏</button>
+        <div id="fullscreen-tools" class="visual-toolbar" hidden><button id="fullscreen-play" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="fullscreen-exit" class="basic-button fullscreen-glyph exit" type="button" title="Exit full screen" aria-label="Exit full screen"></button><button id="fullscreen-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div>
         <button id="drawer-backdrop" type="button" tabindex="-1" aria-label="关闭播放列表" hidden></button>
         <div id="welcome">
             <div class="welcome-disc" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M16 27v10m8-20v30m8-38v46m8-34v22m8-16v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
             <h1>让音乐成为画面</h1>
             <p>选择本地音频，开启可视化；也可以播放视频。</p>
-            <button class="btn" id="welcome-add" type="button">选择媒体文件</button>
+            <button class="btn" id="welcome-add" type="button" hidden tabindex="-1" aria-hidden="true">选择媒体文件</button>
         </div>
+        <dialog id="info-dialog" class="win7 window active" aria-labelledby="info-title"><div class="info-titlebar title-bar active"><strong id="info-title" class="title-bar-text"></strong><div class="title-bar-controls"><button id="info-close" class="caption-button" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6"/></svg></button></div></div><div id="info-body" class="window-body has-space"></div><div class="info-footer"><button type="button" id="info-ok" data-label="ok">确定</button></div></dialog><div id="window-reopen" hidden><button type="button" id="window-restore">Restore Milkdrop-Player</button></div>
         <p id="status" role="status" aria-live="polite" hidden></p>
     </template>
     <script>
     document.addEventListener('DOMContentLoaded', async () => {
+        // Optional personal library is not included in the public build.
+        if(location.protocol==='file:' && !/\/dist\/index\.html$/i.test(location.pathname)){
+            await new Promise(resolve=>{const script=document.createElement('script');script.src='local-preset-library/library.js';script.onload=script.onerror=resolve;document.head.append(script);});
+        }
         const p = document.getElementById('wmP');
         if (!customElements.get('wm-player')) {
             p.textContent = '播放器组件加载失败，请检查本地文件是否完整。';
@@ -70,15 +84,201 @@
         const main = root.querySelector('.main');
         const content = root.querySelector('.content');
         content.append(document.getElementById('visual-ui').content.cloneNode(true));
-        for (const id of ['top-actions', 'now-playing', 'reveal-controls', 'drawer-backdrop']) main.append(root.getElementById(id));
-        content.append(root.querySelector('.preset-group'));
+        for (const id of ['window-title', 'top-actions', 'now-playing', 'drawer-backdrop', 'info-dialog', 'window-reopen','footer-chrome','volume-panel','volume-toggle','mini-add','mini-expand','visual-actions']) main.append(root.getElementById(id));
+        const presetGroup = root.querySelector('.preset-group');
+        const toolbar = root.getElementById('top-actions');
+        const sidePanel = root.getElementById("playlist-panel");
+        const nowToggle = root.getElementById("now-menu-toggle");
+        const infoDialog = root.getElementById("info-dialog");
+        const infoBody = root.getElementById("info-body");
+        const infoTitle = root.getElementById("info-title");
+        const fullscreenTools = root.getElementById('fullscreen-tools');
+        const fullscreenPlay = root.getElementById('fullscreen-play');
+        const fullscreenExit = root.getElementById('fullscreen-exit');
+        const fullscreenButton = root.querySelector('.fullscreen');
+        const isFullscreen = () => root.fullscreenElement === content;
         const canvas = root.getElementById('canvas');
+        const nativeCanvas=root.getElementById('native-canvas');
         const media = root.querySelector('video');
         const f = root.getElementById('f');
         const sel = root.getElementById('pSel');
+        const presetToggle = root.getElementById('preset-toggle');
+        const presetMenu = root.getElementById('preset-menu');
+        const presetPack = root.getElementById('preset-pack');
+        const presetSearch = root.getElementById('preset-search');
+        const presetCount = root.getElementById('preset-count');
+        const playlistButton = root.getElementById('playlist-toggle');
+        const presetList = root.getElementById('preset-list');
+        const currentPresetLabel = root.getElementById('current-preset-name');
+        const listTab = root.getElementById('side-list-tab');
+        const visualTab = root.getElementById('side-visual-tab');
+        const listParts = [...sidePanel.querySelectorAll('.playlist-columns, .list-content, .playlist-footer')];
+        sidePanel.append(presetMenu);
+        fullscreenTools.prepend(presetGroup);
+        for (const button of toolbar.querySelectorAll('.btn')) button.classList.add('chrome-tab');
+        let sideMode = 'list';
+        let beforeFullscreenMode = 'list';
+        let beforeFullscreenOpen = false;
+
+        function scrollActivePreset() {
+            requestAnimationFrame(() => {
+                const row = presetList.querySelector('[aria-selected="true"]');
+                if (row && !presetMenu.hidden) {
+                    const listRect=presetList.getBoundingClientRect(), rowRect=row.getBoundingClientRect();
+                    if (rowRect.top < listRect.top || rowRect.bottom > listRect.bottom) presetList.scrollTop += rowRect.top - listRect.top - Math.max(0,(presetList.clientHeight-rowRect.height)/2);
+                }
+            });
+        }
+        function showSide(mode, open = true) {
+            sideMode = mode;
+            p.classList.toggle('show-playlist', open);
+            sidePanel.dataset.mode = mode;
+            playlistButton.setAttribute('aria-pressed',String(open));
+            playlistButton.setAttribute('aria-expanded',String(open));
+            listParts.forEach(node => node.hidden = mode !== 'list');
+            presetMenu.hidden = mode !== 'visual' || !open;
+            listTab.setAttribute('aria-selected', String(mode === 'list'));
+            visualTab.setAttribute('aria-selected', String(mode === 'visual'));
+            presetToggle.setAttribute('aria-expanded', String(open && mode === 'visual'));
+            presetToggle.setAttribute('aria-pressed', String(open && mode === 'visual'));
+            if (mode === 'visual' && open) revealActivePreset();
+        }
+        function setPresetMenu(open) {
+            if (isFullscreen()) {
+                presetMenu.hidden = !open;
+                presetToggle.setAttribute('aria-expanded', String(open));
+                if (open) { revealActivePreset(); content.classList.remove('visual-idle'); clearTimeout(idleTimer); }
+            } else if (open) showSide('visual',true);
+            else if (sideMode === 'visual') showSide('list',false);
+        }
+        listTab.addEventListener('click', () => showSide('list'));
+        visualTab.addEventListener('click', () => showSide('visual'));
+        presetToggle.addEventListener('click', () => {
+            if (isFullscreen()) setPresetMenu(presetMenu.hidden);
+            else showSide('visual', !(p.classList.contains('show-playlist') && sideMode === 'visual'));
+        });
+        root.addEventListener('pointerdown', event => {
+            const route = event.composedPath();
+            if (isFullscreen() && !route.includes(fullscreenTools) && !route.includes(presetMenu)) setPresetMenu(false);
+        });
+        root.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            if (isFullscreen() && !presetMenu.hidden) {event.stopPropagation();setPresetMenu(false);presetToggle.focus();}
+        });
+        content.addEventListener('contextmenu', event => {
+            if (infoDialog.open || !isFullscreen() || !p.classList.contains('audio-mode') || event.composedPath().includes(presetMenu)) return;
+            event.preventDefault();
+            fullscreenManualHidden=false;setPresetMenu(true);
+            showChrome();
+        });
         const status = root.getElementById('status');
         const welcome = root.getElementById('welcome');
-        const playlistButton = root.getElementById('playlist-toggle');
+
+        const labels = {
+            zh: {now:'正在播放', add:'添加媒体', pane:'侧栏', about:'关于', credits:'鸣谢', ok:'确定', playlist:'播放列表', number:'序号', filename:'名称', length:'时长', localList:'本地播放列表', current:'当前预设', pack:'预设库', search:'搜索预设或作者', prev:'‹ 上一个', next:'下一个 ›', items:' 项', playing:'正在播放', paused:'已暂停', waiting:'等待添加媒体', noMedia:'尚未选择媒体', empty:'没有媒体文件', play:'播放', pause:'暂停', exit:'退出全屏', full:'全屏显示画面', close:'关闭', addFile:'选择媒体文件', welcome:'让音乐成为画面', intro:'选择本地音频，开启 MilkDrop；也可以播放视频。', unavailable:'MilkDrop 不可用', packs:['经典 MilkDrop 1','Winamp 原版收藏','MilkDrop 2 精选','社区精选','本地收藏','全部预设'], show:'显示侧栏', hide:'隐藏侧栏'},
+            en: {now:'Now Playing', add:'Add Media', pane:'Pane', about:'About', credits:'Credits', ok:'OK', playlist:'Playlist', number:'No.', filename:'Name', length:'Length', localList:'Local playlist', current:'Current preset', pack:'Preset library', search:'Search presets or authors', prev:'‹ Previous', next:'Next ›', items:' items', playing:'Playing', paused:'Paused', waiting:'Waiting for media', noMedia:'No media selected', empty:'No media files', play:'Play', pause:'Pause', exit:'Exit Full Screen', full:'Full Screen', close:'Close', addFile:'Choose Media', welcome:'Music in motion', intro:'Select local audio for MilkDrop, or play a video.', unavailable:'MilkDrop unavailable', packs:['Classic MilkDrop 1','Original Winamp collection','MilkDrop 2 selections','Community favorites','Local collection','All presets'], show:'Show side pane', hide:'Hide side pane'}
+        };
+        let lang = /^zh(?:-|$)/i.test(navigator.language || '') ? 'zh' : 'en';
+        try { const saved=localStorage.getItem('milkdrop-player-language'); if(saved==='en'||saved==='zh')lang=saved; } catch {}
+        const tr = key => labels[lang][key] || key;
+        let infoKind = '';
+        const site='https://max-os.netlify.app';
+        const profile='https://github.com/mazkosoft';
+        const external = (url,name) => '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+'</a>';
+        function renderInfo(kind) {
+            infoKind=kind;
+            infoTitle.textContent=tr(kind);
+            const en=lang==='en';
+            if(kind==='about') {
+                infoBody.innerHTML='<div class="about-identity"><span class="about-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#d0efff" stroke-width="1.5"/><path d="M8 24h5l3-9 5 18 5-23 5 23 4-9h5" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></span><div><h2>Milkdrop-Player</h2><p>Version 0.1.0 · Mazkosoft</p></div></div><p>'+(en?'An embeddable retro media player for the web, combining the classic Windows Media Player aesthetic with MilkDrop. Use it as a full player, a compact music widget, or a standalone visual canvas.':'由 Mazko 制作的可嵌入、可定制的复古网页媒体播放器，融合经典 Windows Media Player 界面与 MilkDrop 音乐视觉艺术。适用于个人网站、音乐小组件、数字艺术及独立视觉画面。')+'</p><dl><dt>'+(en?'Design & integration':'设计与项目整合')+'</dt><dd>Mazko / Mazkosoft</dd><dt>'+(en?'Personal website':'个人网站')+'</dt><dd>'+external(site,'max-os.netlify.app')+'</dd><dt>GitHub</dt><dd>'+external(profile,'github.com/mazkosoft')+'</dd></dl><p class="info-note">'+(en?'Independent project; not affiliated with Microsoft or Winamp.':'独立项目，与 Microsoft 或 Winamp 无官方隶属关系。')+'</p>';
+            } else {
+                const entries=[
+                    ['Ryan Geiss / MilkDrop 2 Web','https://www.geisswerks.com/milkdrop2web/','Apache-2.0 + BSD-3-Clause + NS-EEL license',en?'Embedded WebGPU port of MilkDrop 2.25c. Modified host adapter; original notices retained.':'嵌入 MilkDrop 2.25c 的 WebGPU 移植版，修改宿主适配层，保留原始许可声明。'],
+                    ['Jordan Berg / Butterchurn 2.6.7','https://github.com/jberg/butterchurn','MIT',en?'WebGL rendering engine.':'WebGL 可视化引擎。'],
+                    ['Butterchurn Presets 2.4.7','https://github.com/jberg/butterchurn-presets','MIT (package / 软件包)',en?'Converted classic presets; individual authors retain their rights.':'经典转换预设；保留各预设作者署名及权利。'],
+                    ['DavidJCobb / wmp-svg','https://github.com/DavidJCobb/wmp-svg','',en?'Player components and SVG controls.':'播放器组件及 SVG 控件。'],
+                    ['aadsm / jsmediatags 3.9.7','https://github.com/aadsm/jsmediatags','BSD-3-Clause',en?'Embedded media artwork reader.':'内嵌媒体封面读取。'],
+                    ['khang-nd / 7.css 0.21.1','https://github.com/khang-nd/7.css','MIT',en?'Windows 7 dialog and caption controls; upstream license retained.':'Windows 7 对话框及标题栏控件，保留上游许可证。'],
+                    ['Ingan121 / WMPotify','https://github.com/Ingan121/WMPotify',en?'Visual reference only':'仅视觉参考',en?'No upstream theme assets are bundled.':'未打包其主题素材。'],
+                    ['Microsoft / Windows Media Player','https://www.microsoft.com/',en?'Visual inspiration':'界面灵感',en?'No affiliation or endorsement claimed.':'不代表官方授权或认可。'],
+                    ['Playwright 1.62.1','https://github.com/microsoft/playwright','Apache-2.0',en?'Development tests only, not bundled.':'仅用于开发测试，不打包。']
+                ];
+                infoBody.innerHTML='<p class="info-note">'+(en?'Thanks to the original authors and the MilkDrop community.':'感谢原作者及 MilkDrop 社区的创作与技术贡献。')+'</p><div class="credit-list">'+entries.map(([name,url,license,desc])=>'<section><div class="credit-name">'+external(url,name)+'</div><span class="credit-license">'+license+'</span><p>'+desc+'</p></section>').join('')+'</div>';
+            }
+        }
+        function openInfo(kind) { renderInfo(kind); if(!infoDialog.open) infoDialog.showModal(); }
+        root.getElementById('about-button').addEventListener('click',()=>openInfo('about'));
+        root.getElementById('credits-button').addEventListener('click',()=>openInfo('credits'));
+        root.getElementById('info-close').addEventListener('click',()=>infoDialog.close());
+        root.getElementById('info-ok').addEventListener('click',()=>infoDialog.close());
+        function applyLanguage() {
+            document.documentElement.lang=lang==='en'?'en':'zh-CN';
+            root.querySelectorAll('[data-label]').forEach(el=>el.textContent=tr(el.dataset.label));
+            root.querySelector('.preset-current span').textContent=tr('current');
+            root.querySelector('label[for="preset-pack"]').textContent=tr('pack');
+            presetSearch.placeholder=tr('search');
+            presetSearch.setAttribute('aria-label',tr('search'));
+            [...presetPack.options].forEach((opt,i)=>opt.textContent=tr('packs')[i]);
+            root.getElementById('import-presets').textContent=lang==='en'?'Import presets…':'导入预设…';
+            root.getElementById('preset-download').textContent=lang==='en'?'Get presets':'获取预设';
+            root.getElementById('import-folder').title=lang==='en'?'Import preset folder':'导入预设文件夹';
+            root.getElementById('preset-prev').textContent=tr('prev');
+            root.getElementById('preset-next').textContent=tr('next');
+            presetCount.textContent=sel.options.length+tr('items');
+            root.querySelector('#welcome h1').textContent=tr('welcome');
+            root.querySelector('#welcome p').textContent=tr('intro');
+            root.getElementById('welcome-add').textContent=tr('addFile');
+            iconLabel('fullscreen-exit',tr('exit'));iconLabel('fullscreen-hide',lang==='en'?'Hide controls (H)':'隐藏控制 (H)');iconLabel('visual-hide',lang==='en'?'Hide controls (H)':'隐藏控制 (H)');
+            iconLabel('visual-add',tr('add'));setMicLabel();updateVisualTransport();iconLabel('visual-full',tr('full'));root.getElementById('volume-label').textContent=lang==='en'?'Volume':'音量';root.getElementById('volume-toggle').setAttribute('aria-label',lang==='en'?'Volume':'音量');root.getElementById('mini-add').setAttribute('aria-label',tr('add'));root.getElementById('mini-expand').title=miniVisualOpen?(lang==='en'?'Close MilkDrop':'收起 MilkDrop'):(lang==='en'?'Open MilkDrop':'打开 MilkDrop');root.getElementById('mini-expand').setAttribute('aria-label',root.getElementById('mini-expand').title);
+            root.querySelector('.language-label').textContent='Language';
+            root.querySelectorAll('#language-menu [data-lang]').forEach(el=>el.setAttribute('aria-current',String(el.dataset.lang===lang)));
+            root.getElementById('window-restore').textContent=lang==='en'?'Restore Milkdrop-Player':'恢复 Milkdrop-Player';
+            root.getElementById('window-min').title=lang==='en'?'Decorative window control':'装饰性窗口按钮';
+            root.getElementById('window-max').title=lang==='en'?'Maximize / restore player':'最大化 / 还原播放器';
+            root.getElementById('window-close').title=lang==='en'?'Decorative window control':'装饰性窗口按钮';
+            root.getElementById('add-media').title=tr('add');
+            root.getElementById('add-media').setAttribute('aria-label',tr('add'));
+            root.querySelector('.playlist-close').title=tr('close');
+            root.querySelector('.playlist-close').setAttribute('aria-label',tr('close'));
+            root.getElementById('drawer-backdrop').setAttribute('aria-label',tr('close'));
+            root.getElementById('info-close').setAttribute('aria-label',tr('close'));
+            playlistButton.title=p.classList.contains('show-playlist')?tr('hide'):tr('show');
+            playlistButton.setAttribute('aria-label',playlistButton.title);
+            p.setAttribute('data-language',lang);
+            const empty=root.querySelector('.playlist-empty');
+            if(empty)empty.textContent=tr('empty');
+            fullscreenButton.title=isFullscreen()?tr('exit'):tr('full');
+            fullscreenButton.setAttribute('aria-label',fullscreenButton.title);
+            updateTrack();
+            if(infoDialog.open)renderInfo(infoKind);
+        }
+        const languageButton=root.getElementById('language-button'), languageMenu=root.getElementById('language-menu');
+        function showLanguage(open){languageMenu.hidden=!open;languageButton.setAttribute('aria-expanded',String(open));}
+        languageButton.addEventListener('click',()=>showLanguage(languageMenu.hidden));
+        languageMenu.addEventListener('click',event=>{
+            const option=event.target.closest('[data-lang]');if(!option)return;
+            lang=option.dataset.lang;
+            try {localStorage.setItem('milkdrop-player-language',lang);} catch {}
+            showLanguage(false);applyLanguage();languageButton.focus();
+        });
+        root.addEventListener('pointerdown',event=>{if(!event.composedPath().includes(languageMenu)&&!event.composedPath().includes(languageButton))showLanguage(false);});
+        root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!languageMenu.hidden){event.stopPropagation();showLanguage(false);languageButton.focus();}});
+        for(const type of ['click','dblclick','pointerdown','pointerup','mousedown','mouseup','keydown','keyup','contextmenu']) infoDialog.addEventListener(type,event=>event.stopPropagation());
+        const restoreWindow=root.getElementById('window-restore'), reopen=root.getElementById('window-reopen'), maxButton=root.getElementById('window-max');
+        function collapseWindow(close=false){if(close)p.pause();p.classList.add('window-collapsed');reopen.hidden=false;restoreWindow.focus();}
+        restoreWindow.addEventListener('click',()=>{p.classList.remove('window-collapsed');reopen.hidden=true;scheduleResize();});
+        
+        maxButton.addEventListener('click',async()=>{
+            if(p.classList.contains('window-collapsed'))restoreWindow.click();
+            try {if(document.fullscreenElement===p && !isFullscreen())await document.exitFullscreen();else if(!document.fullscreenElement)await p.requestFullscreen();}
+            catch {notify(lang==='en'?'Full screen is unavailable in this browser.':'当前浏览器无法最大化。',true);}
+        });
+        document.addEventListener('fullscreenchange',()=>{
+            const expanded=document.fullscreenElement===p && !isFullscreen();
+            maxButton.classList.toggle('is-maximize',!expanded);maxButton.classList.toggle('is-restore',expanded);
+            maxButton.setAttribute('aria-label',expanded?'Restore':'Maximize');
+        });
+
         let visualizer = null;
         let audioContext = null;
         let audioSource = null;
@@ -88,22 +288,195 @@
         let height = 0;
         let visualizerFailed = false;
         const objectURLs = new Set();
-        let restorePlaylist = false;
+        const mediaFiles = new Map();
+        const coverCache = new Map();
+        const trackArt = root.getElementById('track-art');
+        let coverKey = '';
+        function readCover(file) {
+            return new Promise(resolve => {
+                if (!window.jsmediatags || !file) return resolve('');
+                try { new jsmediatags.Reader(file).setTagsToRead(['picture']).read({
+                    onSuccess: result => {
+                        const picture = result.tags.picture;
+                        if (!picture?.data?.length) return resolve('');
+                        const type = picture.format || 'image/jpeg';
+                        if (!/^image\/(jpeg|jpg|png|gif|webp|bmp)$/i.test(type)) return resolve('');
+                        const url = URL.createObjectURL(new Blob([Uint8Array.from(picture.data)], {type}));
+                        objectURLs.add(url);
+                        resolve(url);
+                    }, onError: () => resolve('')
+                }); } catch { resolve(''); }
+            });
+        }
+        function updateCover() {
+            const key = media.src;
+            if (key === coverKey) return;
+            coverKey = key;
+            trackArt.hidden = true;
+            trackArt.removeAttribute('src');
+            const file = mediaFiles.get(key);
+            if (!file) return;
+            if (!coverCache.has(key)) coverCache.set(key, readCover(file));
+            coverCache.get(key).then(url => {
+                if (!url || coverKey !== key) return;
+                trackArt.src = url;
+                trackArt.hidden = false;
+            });
+        }
+        trackArt.addEventListener('error', () => {trackArt.hidden = true;});
         let wasFullscreen = false;
-        let immersive = false;
-        let playlistBeforeImmersive = false;
         let idleTimer = 0;
         let keyboardMode = false;
         let chromeHovered = false;
-        const immersiveButton = root.getElementById('immersive-toggle');
         const drawerBackdrop = root.getElementById('drawer-backdrop');
         const trackTitle = root.getElementById('track-title');
         const trackState = root.getElementById('track-state');
+        root.querySelector('.track-copy').append(root.querySelector('.time-summary'));
         const elapsed = root.getElementById('elapsed');
         const duration = root.getElementById('duration');
-        const narrow = window.matchMedia('(max-width: 700px)');
+        const narrow = window.matchMedia('(max-width: 900px)');
+        const query=new URLSearchParams(location.search);
+        const requestedMode=['auto','mini','visual','full'].includes(query.get('mode'))?query.get('mode'):'auto';
+        p.dataset.miniVariant=['classic','strip','visual','ultra','capsule','transport','lcd','square','desktop'].includes(query.get('variant'))?query.get('variant'):'classic';
+        const newMiniVariants=new Set(['ultra','capsule','transport','lcd','square','desktop']);
+        if(newMiniVariants.has(p.dataset.miniVariant))p.dataset.miniFamily='retro';
+        const meter=document.createElement('canvas');meter.id='mini-meter';meter.width=180;meter.height=42;meter.setAttribute('aria-hidden','true');main.append(meter);
+        let meterAnalyser=null,meterFrame=0;
+        function drawMeter(){
+            const ctx=meter.getContext('2d');const bins=new Uint8Array(128),wave=new Uint8Array(256);
+            function frame(){meterFrame=0;if(!meterAnalyser||media.paused||document.hidden||p.dataset.layout!=='mini'||!['capsule','lcd','square','desktop'].includes(p.dataset.miniVariant)){ctx.clearRect(0,0,meter.width,meter.height);return;}
+                ctx.clearRect(0,0,180,42);meterAnalyser.getByteFrequencyData(bins);meterAnalyser.getByteTimeDomainData(wave);
+                if(p.dataset.miniVariant==='desktop'){ctx.strokeStyle='#8ed9ec';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<256;i++){let x=i/255*180,y=wave[i]/255*40+1;if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+                else{for(let i=0;i<24;i++){const level=Math.min(8,Math.round(Math.max(bins[i*3],bins[i*3+1],bins[i*3+2])/255*8));for(let j=0;j<level;j++){ctx.fillStyle=p.dataset.miniVariant==='lcd'?(j>5?'#d7ecff':j>3?'#8fc6f5':'#5295cb'):(j>5?'#c4e4b0':j>3?'#92c6d1':'#6ca7c8');ctx.fillRect(i*7.5+1,39-j*4.6,5.5,3.5);}}}
+                meterFrame=requestAnimationFrame(frame);
+            }if(!meterFrame)meterFrame=requestAnimationFrame(frame);
+        }
+        media.addEventListener('play',drawMeter);media.addEventListener('pause',drawMeter);document.addEventListener('visibilitychange',drawMeter);
+        let expandedMini=false, miniVisualOpen=false, visualManualHidden=false, fullscreenManualHidden=false, micStream=null, micSource=null;
+        if(query.get('controls')==='0')p.dataset.controls='none';
+        let visualIdleTimer=0;
+        const iconPaths={"add":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 10 7-10 7z\" fill=\"currentColor\" stroke=\"none\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5h3v14H8zM14 5h3v14h-3z\" fill=\"currentColor\" stroke=\"none\"/></svg>","preset":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h3l3-7 4 14 3-10 2 3h3\"/></svg>","hide":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 9 7 6 7-6\"/></svg>"};
+        function iconLabel(id,label,icon){const node=root.getElementById(id);node.title=label;node.setAttribute('aria-label',label);const span=node.querySelector('.sr-label');if(span)span.textContent=label;if(icon&&node.querySelector('svg'))node.querySelector('svg').outerHTML=iconPaths[icon];}
+        function updateVisualTransport(){const paused=media.paused&&!micStream;iconLabel('visual-pause',paused?tr('play'):tr('pause'),paused?'play':'pause');iconLabel('fullscreen-play',paused?tr('play'):tr('pause'),paused?'play':'pause');}
+        function setMicLabel(){iconLabel('visual-mic',micStream?(lang==='en'?'Stop Mic':'停止麦克风'):(lang==='en'?'Microphone':'麦克风'));root.getElementById('visual-mic').setAttribute('aria-pressed',String(!!micStream));}
+        function wakeVisualControls(){if(visualManualHidden)return;p.classList.remove('visual-chrome-idle');clearTimeout(visualIdleTimer);if((p.dataset.layout==='visual'||miniVisualOpen)&&!isFullscreen()&&welcome.hidden&&!p.classList.contains('show-playlist'))visualIdleTimer=setTimeout(()=>{if(!root.getElementById('visual-actions').matches(':hover')&&!root.getElementById('visual-actions').contains(root.activeElement))p.classList.add('visual-chrome-idle');},2800);}
+        main.addEventListener('pointermove',wakeVisualControls);main.addEventListener('pointerdown',wakeVisualControls);main.addEventListener('focusin',wakeVisualControls);
+        media.addEventListener('play',wakeVisualControls);media.addEventListener('pause',wakeVisualControls);
+        const volumeSlider=root.querySelector('.volume'), volumeHome=volumeSlider.parentElement, volumeToggle=root.getElementById('volume-toggle'), volumePanel=root.getElementById('volume-panel'), volumeSlot=root.getElementById('volume-slot'), originalMute=volumeHome.querySelector('.mute'), muteSlot=root.getElementById('volume-mute-slot');
+        const syncVolumeIcon=()=>{volumeToggle.dataset.glyph=originalMute.dataset.glyph||'high';volumeToggle.classList.toggle('muted',media.muted);};
+        new MutationObserver(syncVolumeIcon).observe(originalMute,{attributes:true,attributeFilter:['data-glyph']});media.addEventListener('volumechange',syncVolumeIcon);syncVolumeIcon();
+        function showVolume(open){volumePanel.hidden=!open;volumeToggle.setAttribute('aria-expanded',String(open));if(open)volumeSlider.focus({preventScroll:true});}
+        function updateTransportFit(){
+            const layout=p.dataset.layout, w=p.clientWidth, rail=root.getElementById('footer-chrome');
+            const available=layout==='full'||layout==='compact'?rail.getBoundingClientRect().width:w;
+            const tier=available>=700?'complete':available>=520?'standard':available>=410?'medium':'minimal';
+            p.dataset.transportFit=tier;
+            p.dataset.miniFit=w>=300?'wide':w>=240?'regular':'tight';
+            p.dataset.miniShort=p.clientHeight<40?'yes':'no';
+            const mini=layout==='mini';
+            const adaptiveMini=mini&&['classic','visual','strip','lcd','square','desktop','transport'].includes(p.dataset.miniVariant);
+            const miniMute=adaptiveMini;
+            const inlineVolume=adaptiveMini||(!mini&&layout!=='visual'&&tier==='complete');
+            if(!inlineVolume&&volumeSlider.parentElement!==volumeSlot){volumeSlot.append(volumeSlider);muteSlot.append(originalMute);}
+            if(inlineVolume&&volumeSlider.parentElement!==volumeHome){volumeHome.append(originalMute,volumeSlider);showVolume(false);}
+            if(miniMute&&originalMute.parentElement!==volumeHome)volumeHome.append(originalMute);
+            if(!inlineVolume&&!miniMute&&originalMute.parentElement!==muteSlot)muteSlot.append(originalMute);
+            fitMiniControls(adaptiveMini);
+            if(!mini&&layout!=='visual'){
+                const controls=root.querySelector('.controls'), left=controls.querySelector('.left').getBoundingClientRect(), right=controls.querySelector('.right').getBoundingClientRect(), r=rail.getBoundingClientRect();
+                const scale=Number(getComputedStyle(controls).getPropertyValue('--scale'))||1;
+                // Original end-cap geometry: 78px outset, 110px slice. Only the center stretches.
+                const center=r.x+r.width/2;
+                const half=Math.min(r.width/2,Math.max(center-left.x,right.right-center)+78*scale);
+                rail.style.setProperty('--tray-span',Math.max(0,half*2)+'px');
+                rail.style.setProperty('--tray-cap',Math.min(110*scale,half)+'px');
+            }
+        }
+        function fitMiniControls(active){
+            const controls=root.querySelector('.controls');
+            const options=['loop','mute','stop','shuffle','volume'].map(s=>controls.querySelector('.'+s)).filter(Boolean);
+            for(const node of options){node.classList.remove('mini-fit-visible','mini-fit-hidden','mini-fit-compact');}
+            if(!active)return;
+            for(const node of options)node.classList.add('mini-fit-hidden');
+            const rect=controls.getBoundingClientRect();if(rect.width<=0)return;
+            const left=controls.querySelector('.left'),right=controls.querySelector('.right'),play=controls.querySelector('.play-pause');
+            const fits=()=>{const a=left.getBoundingClientRect(),b=right.getBoundingClientRect(),j=play.getBoundingClientRect();return a.x>=rect.x+1&&b.right<=rect.right-1&&a.right<=j.x+2&&b.x>=j.right-2;};
+            // Preserve the core sprite scale. Add each original working control
+            // only when its actual measured hit box fits the centered transport.
+            for(const node of options){node.classList.remove('mini-fit-hidden');node.classList.add('mini-fit-visible');if(!fits()&&node.classList.contains('volume'))node.classList.add('mini-fit-compact');if(!fits()){node.classList.remove('mini-fit-visible','mini-fit-compact');node.classList.add('mini-fit-hidden');}}
+        }
+        // Keep the original media/slider/control instances. Only their layout
+        // parents change in mini mode; the full and horizontal players stay intact.
+        const structuralMini=new Set(['classic','strip','visual','lcd','square','desktop']);
+        let miniStructure=null,miniAnchors=[];
+        function arrangeMini(mode){
+            const variant=p.dataset.miniVariant, active=mode==='mini'&&structuralMini.has(variant);
+            if(!active){
+                if(miniStructure){for(const [node,anchor] of miniAnchors.reverse()){anchor.replaceWith(node);}miniAnchors=[];miniStructure.remove();miniStructure=null;}
+                return;
+            }
+            if(miniStructure)return;
+            const make=(name,parent)=>{const el=document.createElement('div');el.className=name;parent.append(el);return el;};
+            miniStructure=make('mini-assembly',main);
+            const information=make('mini-information',miniStructure),rail=make('mini-rail',miniStructure),tools=make('mini-transport-row',rail);
+            const now=root.getElementById('now-playing'),art=now.querySelector('.track-orb'),seek=root.querySelector('.seek'),transport=root.querySelector('.controls'),add=root.getElementById('mini-add'),expand=root.getElementById('mini-expand');
+            function move(node,parent,before=null){const mark=document.createComment('mini home');node.before(mark);miniAnchors.push([node,mark]);parent.insertBefore(node,before);}
+            if(variant==='classic'||variant==='visual'||variant==='desktop')move(art,miniStructure,information);
+            move(now,information);
+            if(variant==='lcd'||variant==='desktop')move(meter,now);
+            if(variant==='square')move(meter,information);
+            move(seek,rail,tools);move(transport,tools);
+            if(variant==='lcd')move(add,tools);else move(add,information);
+            if(variant==='visual')move(expand,tools);
+        }
+        function applyLayout(){
+            const w=p.clientWidth,h=p.clientHeight;
+            const mode=requestedMode==='visual'?'visual':(!expandedMini && (miniVisualOpen||requestedMode==='mini'||w<320||h<205))?'mini':w<=900?'compact':'full';
+            p.dataset.width=w<=480?'narrow':'wide';
+            if(p.dataset.layout!==mode){
+                p.dataset.layout=mode;
+                if(mode==='mini'||mode==='visual')showSide(sideMode,false);
+            }
+            arrangeMini(mode);
+            updateTransportFit();
+            root.getElementById('visual-actions').hidden=mode!=='visual'&&!miniVisualOpen;
+            if(mode!=='mini'&&miniVisualOpen){miniVisualOpen=false;p.classList.remove('mini-visual-open');window.parent.postMessage({type:'milkdrop:mini-visual',open:false},'*');}
+            wakeVisualControls();
+            syncRendering();drawMeter();
+        }
+        volumeToggle.addEventListener('click',()=>showVolume(volumePanel.hidden));
+
+        root.addEventListener('pointerdown',event=>{const route=event.composedPath();if(!route.includes(volumePanel)&&!route.includes(volumeToggle))showVolume(false);});
+        root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!volumePanel.hidden){showVolume(false);volumeToggle.focus();}});
+        async function expandPlayer(){
+            try{
+                if(document.fullscreenElement===p&&!isFullscreen()){await document.exitFullscreen();expandedMini=false;}
+                else {expandedMini=true;await p.requestFullscreen();}
+                applyLayout();
+            }catch{expandedMini=false;notify(lang==='en'?'Expand requires browser fullscreen permission.':'展开需要浏览器全屏权限。',true);}
+        }
+        root.getElementById('mini-add').addEventListener('click',()=>f.click());
+        root.getElementById('mini-expand').addEventListener('click',()=>{
+            if(p.dataset.miniVariant!=='visual')return;
+            if(query.get('embed')!=='1'||window.parent===window){notify(lang==='en'?'Use the visual mini widget on the component examples page.':'请在组件展示页使用视觉迷你组件。');return;}
+            miniVisualOpen=!miniVisualOpen;p.classList.toggle('mini-visual-open',miniVisualOpen);visualManualHidden=false;
+            const b=root.getElementById('mini-expand');b.setAttribute('aria-expanded',String(miniVisualOpen));b.title=miniVisualOpen?(lang==='en'?'Close MilkDrop':'收起 MilkDrop'):(lang==='en'?'Open MilkDrop':'打开 MilkDrop');b.setAttribute('aria-label',b.title);
+            if(!miniVisualOpen)showSide(sideMode,false);
+            window.parent.postMessage({type:'milkdrop:mini-visual',open:miniVisualOpen},'*');applyLayout();scheduleResize();if(miniVisualOpen&&!media.paused)prepareAudio();
+        });
+        root.getElementById('visual-add').addEventListener('click',()=>f.click());
+        root.getElementById('visual-pause').addEventListener('click',()=>micStream?stopMicrophone():media.paused?p.play():p.pause());
+        root.getElementById('visual-presets').addEventListener('click',()=>showSide('visual',!p.classList.contains('show-playlist')));
+        root.getElementById('visual-full').addEventListener('click',()=>fullscreenButton.click());
+        root.getElementById('visual-mic').addEventListener('click',()=>micStream?stopMicrophone():startMicrophone());
+        root.getElementById('visual-hide').addEventListener('click',()=>{visualManualHidden=true;showSide(sideMode,false);clearTimeout(visualIdleTimer);root.activeElement?.blur();p.classList.add('visual-chrome-idle');});
+        root.getElementById('fullscreen-hide').addEventListener('click',()=>{fullscreenManualHidden=true;setPresetMenu(false);clearTimeout(idleTimer);root.activeElement?.blur();keyboardMode=false;content.classList.add('visual-idle');});
+        document.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='h'&&!event.composedPath().some(n=>n instanceof Element&&n.matches('input,textarea,select'))){if(isFullscreen()){if(content.classList.contains('visual-idle')){fullscreenManualHidden=false;showChrome();}else root.getElementById('fullscreen-hide').click();}else if(p.dataset.layout==='visual'||miniVisualOpen){if(p.classList.contains('visual-chrome-idle')){visualManualHidden=false;wakeVisualControls();}else root.getElementById('visual-hide').click();}}});
+        const hostResize=new ResizeObserver(applyLayout);
+        hostResize.observe(p);
         let desktopPlaylist = p.classList.contains('show-playlist');
         if (narrow.matches) p.classList.remove('show-playlist');
+        showSide('list', p.classList.contains('show-playlist'));
 
         function formatTime(seconds) {
             if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
@@ -117,61 +490,56 @@
         }
         function updateTrack() {
             const active = root.querySelector('.playlist-item.active');
-            trackTitle.textContent = active?.title || '尚未选择媒体';
+            trackTitle.textContent = active?.title || tr('noMedia');
             trackTitle.title = active?.title || '';
-            trackState.textContent = active ? (media.paused ? '已暂停' : '正在播放') : '等待添加媒体';
+            trackState.textContent = active ? (media.paused ? tr('paused') : tr('playing')) : tr('waiting');
             p.classList.toggle('is-playing', !media.paused && !!active);
+            updateVisualTransport();
+            updateCover();
             updateTime();
         }
         function showChrome() {
-            p.classList.remove('is-idle');
+            if(fullscreenManualHidden)return;
+            content.classList.remove('visual-idle');
             clearTimeout(idleTimer);
-            if (!media.paused && !document.hidden && (immersive || document.fullscreenElement === p)) {
-                idleTimer = setTimeout(() => {
-                    const focused = root.activeElement;
-                    if (chromeHovered || (keyboardMode && focused) || focused === sel || !status.hidden) return;
-                    p.classList.add('is-idle');
-                }, 3500);
-            }
+            if (!isFullscreen() || document.hidden || chromeHovered || keyboardMode || !status.hidden || !presetMenu.hidden) return;
+            idleTimer = setTimeout(() => {
+                if (isFullscreen() && !chromeHovered && !keyboardMode) content.classList.add('visual-idle');
+            }, 2800);
         }
-        main.addEventListener('pointermove', event => {
-            chromeHovered = event.pointerType !== 'touch' && event.composedPath().some(node => node instanceof Element && node.matches('#top-actions, .preset-group, #now-playing, .controls, .seek, .playlist-container, .gutter-right'));
+        content.addEventListener('pointermove', event => {
+            keyboardMode = false;
+            chromeHovered = event.pointerType !== 'touch' && (event.composedPath().includes(fullscreenTools)||event.composedPath().includes(presetMenu));
             showChrome();
         });
-        main.addEventListener('pointerleave', () => { chromeHovered = false; showChrome(); });
-        main.addEventListener('pointerdown', () => { keyboardMode = false; showChrome(); });
-        main.addEventListener('keydown', event => {
-            keyboardMode = true;
-            showChrome();
-            if (event.key === 'Escape' && narrow.matches && p.classList.contains('show-playlist')) {
+        content.addEventListener('pointerleave', () => { chromeHovered = false; showChrome(); });
+        content.addEventListener('pointerdown', event => {
+            if(event.composedPath().some(node=>node instanceof Element&&node.matches('button,input,select,a,#preset-menu,#fullscreen-tools')))return;
+            keyboardMode=false;if(isFullscreen()&&fullscreenManualHidden){fullscreenManualHidden=false;showChrome();}else if((p.dataset.layout==='visual'||miniVisualOpen)&&visualManualHidden){visualManualHidden=false;wakeVisualControls();}else showChrome();
+        });
+        content.addEventListener('dblclick', event => {
+            if (!infoDialog.open && !event.composedPath().some(node => node instanceof Element && node.matches('button, select, input, a, dialog, #welcome, #fullscreen-tools, #preset-menu'))) fullscreenButton.click();
+        });
+        fullscreenExit.addEventListener('click', () => fullscreenButton.click());
+        fullscreenPlay.addEventListener('click', () => media.paused ? p.play() : p.pause());
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Tab' && isFullscreen()) { fullscreenManualHidden=false;keyboardMode = true; showChrome(); }
+            if(event.key==='Tab'&&(p.dataset.layout==='visual'||miniVisualOpen)){visualManualHidden=false;wakeVisualControls();}
+            if (event.key === 'Escape' && !isFullscreen() && narrow.matches && p.classList.contains('show-playlist')) {
                 p.classList.remove('show-playlist');
                 playlistButton.focus();
             }
-        });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Tab') { keyboardMode = true; showChrome(); }
         }, true);
-        main.addEventListener('focusin', showChrome);
-        main.addEventListener('focusout', showChrome);
-        root.getElementById('reveal-controls').addEventListener('click', showChrome);
-        immersiveButton.addEventListener('click', () => {
-            immersive = !immersive;
-            immersiveButton.setAttribute('aria-pressed', String(immersive));
-            p.classList.toggle('immersive', immersive);
-            if (immersive) {
-                playlistBeforeImmersive = p.classList.contains('show-playlist');
-                p.classList.remove('show-playlist');
-            } else if (playlistBeforeImmersive) p.classList.add('show-playlist');
-            showChrome();
-        });
-        drawerBackdrop.addEventListener('click', () => { p.classList.remove('show-playlist'); playlistButton.focus(); });
+        drawerBackdrop.addEventListener('click', () => { showSide(sideMode,false); playlistButton.focus(); });
         narrow.addEventListener('change', event => {
             if (event.matches) { desktopPlaylist = p.classList.contains('show-playlist'); p.classList.remove('show-playlist'); }
-            else if (desktopPlaylist && !immersive && !document.fullscreenElement) p.classList.add('show-playlist');
+            else if (desktopPlaylist) showSide(sideMode,true);
             drawerBackdrop.hidden = !narrow.matches || !p.classList.contains('show-playlist');
             showChrome();
         });
-        p.addEventListener('playlist-change', updateTrack);
+        p.addEventListener('playlist-change', () => {updateTrack(); const empty=root.querySelector('.playlist-empty');if(empty)empty.textContent=tr('empty');});
+        media.addEventListener('loadstart', updateCover);
+        media.addEventListener('loadedmetadata', updateCover);
         for (const event of ['loadedmetadata', 'durationchange', 'timeupdate', 'emptied']) media.addEventListener(event, updateTime);
         for (const event of ['play', 'pause', 'ended']) media.addEventListener(event, () => { updateTrack(); showChrome(); });
         updateTrack();
@@ -183,30 +551,137 @@
             showChrome();
         }
 
-        let presets = {};
+        let presets = {}, presetGroups = {}, activePreset = "", convertedPresets = {};
+        let nativeMode=false,nativeReady=false,nativeInit=null,nativeBroken=false,nativeTicket=0,lastConverted="",nativeAudio=null;
+        const nativeEngine=window.MilkdropWebEngine;
+        const rawExample=(fields)=>({native:true,text:"[preset00]\n"+fields.join("\n")+"\n"});
+        const nativePresets={
+            "Built-in - Silver waveform":rawExample(["fDecay=0.965","zoom=1.012","rot=0.013","nWaveMode=7","fWaveAlpha=0.85","fWaveScale=1.1","bWaveThick=1","bAdditiveWaves=1","wave_r=0.65","wave_g=0.85","wave_b=1","per_frame_1=rot=0.012+0.014*sin(time*0.55);zoom=1.008+0.012*bass;"]),
+            "Built-in - Blue spiral":rawExample(["fDecay=0.98","zoom=1.025","rot=0.035","nWaveMode=0","fWaveAlpha=0.8","bAdditiveWaves=1","wave_r=0.2","wave_g=0.55","wave_b=1","per_frame_1=rot=0.03+0.015*sin(time*0.45);zoom=1.02+0.015*bass;wave_g=0.55+0.15*sin(time);"])
+        };
         try {
             if (!window.butterchurn?.default?.createVisualizer || !window.butterchurnPresets?.getPresets) {
                 throw new Error('missing visualizer library');
             }
-            presets = butterchurnPresets.getPresets();
-            sel.replaceChildren(...Object.keys(presets).sort().map(name => new Option(name, name)));
-            sel.disabled = !sel.options.length;
+            const packs=window.milkdropClassicPacks || {};
+            const base=butterchurnPresets.getPresets();
+            convertedPresets=Object.assign({},base,packs.Extra,packs.Extra2,packs.MD1);
+            presetGroups={MD1:{...packs.MD1},stock:{},base:{...base},Extra:{...packs.Extra,...packs.Extra2},local:{...nativePresets}};
+            // A preset may have both a converted and original implementation.
+            presets=Object.assign({},convertedPresets,nativePresets);
+            if(window.localMilkdropLibrary){
+                const local=window.localMilkdropLibrary;
+                for(const [name,text] of local.items){if(/^\s*\[preset\d+\]/im.test(text)){const key=addRawPreset(name,text);presetGroups.stock[key]=presets[key];delete presetGroups.local[key];}}
+                const stockOption=presetPack.querySelector('[value=stock]');stockOption.hidden=false;stockOption.disabled=false;
+                if(nativeEngine)nativeEngine.embeddedTextures(local.pics.map(([name,b64])=>new File([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],name,{type:/\.png$/i.test(name)?'image/png':'image/jpeg'})));
+                delete window.localMilkdropLibrary;
+            }
+            if (!presetGroups.MD1) presetPack.value = 'base';
+            const classic = Object.keys(presetGroups.MD1 || {});
+            activePreset = classic.find(name => /^_?geiss\b/i.test(name)) || classic[0] || Object.keys(presets)[0];
+            lastConverted=activePreset;
+            populatePresets();
         } catch (error) {
-            sel.replaceChildren(new Option('可视化不可用', ''));
+            sel.replaceChildren(new Option(tr('unavailable'), ''));
             visualizerFailed = true;
-            notify('可视化依赖加载失败，仍可正常播放媒体。请检查 vendor 文件夹。', true);
+            notify(lang==='en'?"MilkDrop dependencies failed to load. Media playback is still available; check the vendor folder.":'可视化依赖加载失败，仍可正常播放媒体。请检查 vendor 文件夹。', true);
         }
 
+        function populatePresets() {
+            const collection = presetPack.value === 'all' ? presets : (presetGroups[presetPack.value] || {});
+            const query = presetSearch.value.trim().toLowerCase();
+            const names = Object.keys(collection).sort((a,b)=>a.localeCompare(b)).filter(name=>name.toLowerCase().includes(query));
+            sel.replaceChildren(...names.map(name=>new Option(name,name)));
+            presetList.replaceChildren(...names.map(name => {const row=document.createElement('button');row.type='button';row.className='preset-row';row.setAttribute('role','option');row.dataset.name=name;row.title=name;row.textContent=name;row.setAttribute('aria-selected',String(name===activePreset));row.addEventListener('click',()=>{sel.value=name;sel.dispatchEvent(new Event('change'));});return row;}));
+            sel.selectedIndex = names.indexOf(activePreset);
+            sel.disabled = !names.length;
+            presetCount.textContent = names.length + tr('items');
+            presetToggle.title = activePreset || 'MilkDrop';
+            currentPresetLabel.textContent = activePreset || '—';
+            currentPresetLabel.title = activePreset || '';
+            scrollActivePreset();
+        }
+        function revealActivePreset() {
+            if (!activePreset || !Object.keys(presets).length) return;
+            const group = presetPack.value === 'all' ? presets : presetGroups[presetPack.value] || {};
+            if (!group[activePreset]) presetPack.value = Object.keys(presetGroups).find(key=>presetGroups[key]?.[activePreset]) || 'all';
+            if (presetSearch.value && !activePreset.toLowerCase().includes(presetSearch.value.trim().toLowerCase())) presetSearch.value='';
+            populatePresets();
+        }
+        presetList.addEventListener('keydown',event=>{
+            if (event.key==='ArrowDown'||event.key==='ArrowUp') {event.preventDefault();stepPreset(event.key==='ArrowDown'?1:-1);}
+        });
+        root.getElementById('import-presets').addEventListener('click',()=>root.getElementById('preset-files').click());
+        function canonicalPreset(name){return name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
+        function addRawPreset(name,text) {
+            const match=Object.keys(convertedPresets).find(key=>canonicalPreset(key)===canonicalPreset(name));
+            const key=match||name;
+            const item={native:true,text};
+            nativePresets[key]=item;
+            presets[key]=item;
+            if(match){for(const group of Object.values(presetGroups))if(Object.hasOwn(group,key))group[key]=item;}
+            else presetGroups.local[key]=item;
+            return key;
+        }
+        async function importPresetFiles(event){
+            const input=event.currentTarget, files=[...input.files], images=files.filter(f=>/\.(png|jpe?g)$/i.test(f.name));let count=0;
+            if(images.length&&nativeEngine)nativeEngine.embeddedTextures(images);
+            for(const file of files){if(!/\.milk$/i.test(file.name)||file.size>2*1024*1024)continue;try{const text=await file.text();if(!/^\s*\[preset\d+\]/im.test(text))continue;const key=addRawPreset(file.name.slice(0,-5),text);if(/(?:^|\/)Milkdrop-Original\//i.test(file.webkitRelativePath||'')){presetGroups.stock[key]=presets[key];delete presetGroups.local[key];const option=presetPack.querySelector('[value=stock]');option.hidden=false;option.disabled=false;}count++;}catch{}}
+            input.value='';
+            if(count){presetPack.value='all';presetSearch.value='';populatePresets();}
+            notify(lang==='en'?('Imported '+count+' presets and '+images.length+' textures. Files stay in this session.'):('已导入 '+count+' 个预设及 '+images.length+' 张纹理；仅在本次会话中保留。'));
+        }
+        root.getElementById('preset-files').addEventListener('change',importPresetFiles);
+        root.getElementById('preset-folder').addEventListener('change',importPresetFiles);
+        root.getElementById('import-folder').addEventListener('click',()=>root.getElementById('preset-folder').click());
+        presetPack.addEventListener('change', populatePresets);
+        presetSearch.addEventListener('input', populatePresets);
+        function stepPreset(step) {
+            if (!sel.options.length) return;
+            const index = sel.selectedIndex < 0 ? (step > 0 ? 0 : sel.options.length-1) : (sel.selectedIndex + step + sel.options.length) % sel.options.length;
+            sel.selectedIndex = index;
+            sel.dispatchEvent(new Event('change'));
+            scrollActivePreset();
+        }
+        root.getElementById('preset-prev').addEventListener('click',()=>stepPreset(-1));
+        root.getElementById('preset-next').addEventListener('click',()=>stepPreset(1));
         function resizeVisualizer() {
             sizeFrame = 0;
             const nextWidth = Math.max(1, Math.round(content.clientWidth));
             const nextHeight = Math.max(1, Math.round(content.clientHeight));
             if (nextWidth === width && nextHeight === height) return;
+            const priorAspect = width && height ? width / height : nextWidth / nextHeight;
             width = nextWidth;
             height = nextHeight;
             canvas.width = width;
             canvas.height = height;
-            if (visualizer) visualizer.setRendererSize(width, height);
+            if (visualizer) {
+                visualizer.setRendererSize(width, height);
+                // Butterchurn 2.6.7 resamples the old feedback texture on resize.
+                // On a large aspect-ratio change discard that distorted history,
+                // while keeping the current preset, equations and audio connection.
+                if (Math.abs(Math.log((width / height) / priorAspect)) > .05) {
+                    const renderer = visualizer.renderer, gl = renderer?.gl;
+                    if (gl && renderer.targetFrameBuffer && renderer.prevFrameBuffer) {
+                        const bound = gl.getParameter(gl.FRAMEBUFFER_BINDING);
+                        const color = gl.getParameter(gl.COLOR_CLEAR_VALUE);
+                        const mask = gl.getParameter(gl.COLOR_WRITEMASK);
+                        const scissor = gl.isEnabled(gl.SCISSOR_TEST);
+                        gl.disable(gl.SCISSOR_TEST);
+                        gl.colorMask(true,true,true,true);
+                        gl.clearColor(0,0,0,1);
+                        for (const framebuffer of [renderer.targetFrameBuffer,renderer.prevFrameBuffer]) {
+                            gl.bindFramebuffer(gl.FRAMEBUFFER,framebuffer);
+                            gl.clear(gl.COLOR_BUFFER_BIT);
+                        }
+                        gl.bindFramebuffer(gl.FRAMEBUFFER,bound);
+                        gl.clearColor(...color);
+                        gl.colorMask(...mask);
+                        if (scissor) gl.enable(gl.SCISSOR_TEST);
+                        if (!nativeMode && shouldRender()) visualizer.render();
+                    }
+                }
+            }
         }
         function scheduleResize() {
             if (!sizeFrame) sizeFrame = requestAnimationFrame(resizeVisualizer);
@@ -216,19 +691,20 @@
         resizeVisualizer();
 
         function shouldRender() {
-            return visualizer && !visualizerFailed && !media.paused && !media.ended &&
+            return (nativeMode ? nativeReady : visualizer) && !visualizerFailed && (p.dataset.layout!=='mini'||miniVisualOpen||isFullscreen()) && !p.classList.contains('window-collapsed') &&
                 !document.hidden && p.classList.contains('audio-mode');
         }
         function render() {
             animation = 0;
             if (!shouldRender()) return;
             try {
-                visualizer.render();
+                if(nativeMode) nativeEngine.embeddedRender(performance.now()); else visualizer.render();
                 animation = requestAnimationFrame(render);
             } catch (error) {
+                if(nativeMode){fallbackNative(error);return;}
                 visualizerFailed = true;
                 canvas.hidden = true;
-                notify('可视化渲染失败，媒体播放将继续。', true);
+                notify(lang==='en'?"MilkDrop rendering failed; media playback will continue.":'可视化渲染失败，媒体播放将继续。', true);
             }
         }
         function syncRendering() {
@@ -236,6 +712,100 @@
             animation = 0;
             if (shouldRender()) animation = requestAnimationFrame(render);
         }
+        function makeNativeAudio(){
+            const splitter=audioContext.createChannelSplitter(2), channels=[audioContext.createAnalyser(),audioContext.createAnalyser()];
+            const stereo=audioContext.createGain();stereo.channelCount=2;stereo.channelCountMode='explicit';stereo.channelInterpretation='speakers';analysisBus.connect(stereo);stereo.connect(splitter);
+            channels.forEach((analyser,i)=>{analyser.fftSize=2048;splitter.connect(analyser,i);});
+            const input=channels.map(()=>new Float32Array(2048)), waves=Array.from({length:3},()=>new Float32Array(1024));
+            return {getFrame({waveScale=1}={}){
+                if(!micStream&&(media.paused||media.ended)){waves.forEach(w=>w.fill(0));return {waves};}
+                channels.forEach((a,i)=>a.getFloatTimeDomainData(input[i]));
+                const ratio=audioContext.sampleRate/44100;
+                for(let i=0;i<1024;i++){
+                    const pos=Math.max(0,2047-(1023-i)*ratio), base=Math.floor(pos), frac=pos-base;
+                    for(let ch=0;ch<2;ch++)waves[ch][i]=(input[ch][base]*(1-frac)+input[ch][Math.min(2047,base+1)]*frac)*waveScale;
+                    waves[2][i]=(waves[0][i]+waves[1][i])*0.5;
+                }
+                return {waves};
+            }};
+        }
+        function updatePresetName(name){
+            activePreset=name;
+            sel.value=name;
+            presetToggle.title=name;
+            currentPresetLabel.textContent=name;
+            currentPresetLabel.title=name;
+            for(const row of presetList.children)row.setAttribute('aria-selected',String(row.dataset.name===name));
+            scrollActivePreset();
+        }
+        function showNative(enabled){
+            nativeMode=enabled;
+            p.classList.toggle('native-renderer',enabled);
+            syncRendering();
+        }
+        function fallbackNative(error,requested=''){
+            ++nativeTicket;nativeEngine?.embeddedCancel();
+            if(nativeMode){
+                showNative(false);
+                if(lastConverted&&convertedPresets[lastConverted]){visualizer?.loadPreset(convertedPresets[lastConverted],0);updatePresetName(lastConverted);revealActivePreset();}
+            }
+            if(requested&&convertedPresets[requested]){
+                visualizer?.loadPreset(convertedPresets[requested],1.5);lastConverted=requested;updatePresetName(requested);showNative(false);
+            } else if(presets[activePreset]?.native){updatePresetName(lastConverted);revealActivePreset();}
+            else sel.value=activePreset;
+            console.warn('MilkDrop native preset fallback:',String(error));
+            notify(lang==='en'?'This preset could not render on this device. The current visualizer was retained.':'当前设备无法渲染此预设，已保留可用的画面。',true);
+        }
+        async function activatePreset(name){
+            const preset=presets[name];if(!preset||visualizerFailed)return;
+            const ticket=++nativeTicket;
+            if(!preset.native){
+                nativeEngine?.embeddedCancel();
+                try{if(visualizer)visualizer.loadPreset(preset,1.5);lastConverted=name;updatePresetName(name);showNative(false);notify('');}
+                catch(error){notify(lang==='en'?'This preset failed to load.':'此预设加载失败。',true);}
+                return;
+            }
+            if(!audioContext||!visualizer){updatePresetName(name);return;}
+            try{
+                if(!nativeEngine||!navigator.gpu||nativeBroken)throw Error('WebGPU unavailable');
+                if(!nativeReady){
+                    nativeInit ||= (async()=>{
+                        nativeAudio ||= makeNativeAudio();
+                        await nativeEngine.embeddedStart(nativeCanvas,nativeAudio,error=>{nativeBroken=true;nativeReady=false;if(nativeMode)fallbackNative(error);});
+                        nativeReady=true;
+                    })().catch(error=>{nativeInit=null;nativeBroken=true;throw error;});
+                    await nativeInit;
+                }
+                if(ticket!==nativeTicket)return;
+                const activated=await nativeEngine.embeddedSelect(preset.text,name);
+                if(ticket!==nativeTicket||!activated)return;
+                nativeEngine.embeddedRender(performance.now());
+                updatePresetName(name);showNative(true);notify('');
+            }catch(error){if(ticket===nativeTicket)fallbackNative(error,name);}
+        }
+        async function startMicrophone(){
+            try{
+                if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone requires HTTPS or localhost');
+                if(micStream)return;
+                const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+                micStream=stream;p.pause();p.classList.add('audio-mode');
+                await prepareAudio();
+                if(!audioContext||!audioSource||!visualizer)throw Error('Audio visualizer unavailable');
+                micSource=audioContext.createMediaStreamSource(stream);
+                // A common analysis bus is separate from speaker output. Never monitor microphone to speakers.
+                micSource.connect(analysisBus);
+                welcome.hidden=true;
+                setMicLabel();updateVisualTransport();
+                syncRendering();wakeVisualControls();
+            }catch(error){stopMicrophone();notify((lang==='en'?'Microphone unavailable: ':'麦克风不可用：')+error.message,true);}
+        }
+        function stopMicrophone(){
+            micSource?.disconnect();micSource=null;
+            micStream?.getTracks().forEach(track=>track.stop());micStream=null;wakeVisualControls();
+            setMicLabel();updateVisualTransport();
+            syncRendering();
+        }
+        let analysisBus=null;
         async function prepareAudio() {
             if (visualizerFailed) return;
             try {
@@ -245,6 +815,8 @@
                     audioContext = new AudioContextClass();
                     audioSource = audioContext.createMediaElementSource(media);
                     audioSource.connect(audioContext.destination);
+                    analysisBus=audioContext.createGain();audioSource.connect(analysisBus);
+                    if(newMiniVariants.has(p.dataset.miniVariant)){meterAnalyser=audioContext.createAnalyser();meterAnalyser.fftSize=256;meterAnalyser.smoothingTimeConstant=.75;analysisBus.connect(meterAnalyser);drawMeter();}
                 }
                 if (audioContext.state === 'suspended') await audioContext.resume();
                 if (!visualizer) {
@@ -252,18 +824,20 @@
                     visualizer = butterchurn.default.createVisualizer(audioContext, canvas, {
                         width, height, pixelRatio: 1, textureSize: 1024
                     });
-                    visualizer.connectAudio(audioSource);
-                    if (presets[sel.value]) visualizer.loadPreset(presets[sel.value], 0);
+                    visualizer.connectAudio(analysisBus);
+                    if(presets[activePreset]?.native){if(convertedPresets[lastConverted])visualizer.loadPreset(convertedPresets[lastConverted],0);void activatePreset(activePreset);}
+                    else if(presets[activePreset])visualizer.loadPreset(presets[activePreset],0);
                 }
                 syncRendering();
             } catch (error) {
                 visualizerFailed = true;
                 canvas.hidden = true;
-                notify('无法启动可视化，媒体播放将继续。', true);
+                notify(lang==='en'?"MilkDrop could not start; media playback will continue.":'无法启动可视化，媒体播放将继续。', true);
             }
         }
 
         function importFiles(files) {
+            if(micStream)stopMicrophone();
             let added = 0;
             let skipped = 0;
             const wasPaused = media.paused;
@@ -273,10 +847,12 @@
                 if (!video && !audio) { skipped++; continue; }
                 const url = URL.createObjectURL(file);
                 try {
+                    mediaFiles.set(url,file);
                     p.addToPlaylist({src: url, audio_only: !video, metadata: {title: file.name}});
                     objectURLs.add(url);
                     added++;
                 } catch (error) {
+                    mediaFiles.delete(url);
                     URL.revokeObjectURL(url);
                     skipped++;
                 }
@@ -284,41 +860,30 @@
             f.value = '';
             if (added) {
                 welcome.hidden = true;
-                if (!visualizerFailed) notify(skipped ? `已添加 ${added} 个文件，跳过 ${skipped} 个不支持的文件。` : '');
+                if (!visualizerFailed) notify(skipped ? (lang==='en'?`Added ${added} files; skipped ${skipped} unsupported files.`:`已添加 ${added} 个文件，跳过 ${skipped} 个不支持的文件。`) : '');
                 if (wasPaused) p.play();
             } else if (skipped) {
-                notify('未添加媒体，请选择音频或视频文件。', true);
+                notify(lang==='en'?"No media added. Select an audio or video file.":'未添加媒体，请选择音频或视频文件。', true);
             }
         }
         root.getElementById('add-media').addEventListener('click', () => f.click());
         root.getElementById('welcome-add').addEventListener('click', () => f.click());
-        playlistButton.addEventListener('click', () => {
-            if (immersive) {
-                immersive = false;
-                immersiveButton.setAttribute('aria-pressed', 'false');
-                p.classList.remove('immersive');
-            }
-            p.togglePlaylist();
-            showChrome();
-        });
+        playlistButton.addEventListener('click', () => {showSide(sideMode, !p.classList.contains('show-playlist'));playlistButton.focus();});
         f.addEventListener('change', () => importFiles(Array.from(f.files)));
-        sel.addEventListener('change', () => {
-            if (!visualizer || !presets[sel.value] || visualizerFailed) return;
-            try { visualizer.loadPreset(presets[sel.value], 1.5); }
-            catch (error) { notify('此预设加载失败，请尝试其他预设。', true); }
-        });
+        sel.addEventListener('change',()=>{void activatePreset(sel.value);});
         media.addEventListener('play', () => {
             welcome.hidden = true;
             if (!visualizerFailed) notify('');
+            if(micStream)stopMicrophone();
             if (p.classList.contains('audio-mode')) prepareAudio();
         });
         media.addEventListener('playing', syncRendering);
         for (const event of ['pause', 'ended', 'emptied']) media.addEventListener(event, syncRendering);
-        p.addEventListener('fullscreen-error', () => notify('无法进入全屏，请在浏览器中重试。', true));
-        p.addEventListener('playback-error', () => notify('播放失败，请重新播放或选择其他媒体文件。', true));
+        p.addEventListener('fullscreen-error', () => notify(lang==='en'?"Unable to enter full screen. Try again in your browser.":'无法进入全屏，请在浏览器中重试。', true));
+        p.addEventListener('playback-error', () => notify(lang==='en'?"Playback failed. Try again or choose another file.":'播放失败，请重新播放或选择其他媒体文件。', true));
         media.addEventListener('error', () => {
             syncRendering();
-            notify('无法播放此文件，文件可能损坏或格式不受浏览器支持。', true);
+            notify(lang==='en'?"Unable to play this file. It may be damaged or unsupported.":'无法播放此文件，文件可能损坏或格式不受浏览器支持。', true);
         });
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden && !media.paused && p.classList.contains('audio-mode')) prepareAudio();
@@ -328,40 +893,88 @@
             const open = p.classList.contains('show-playlist');
             playlistButton.setAttribute('aria-pressed', String(open));
             playlistButton.setAttribute('aria-expanded', String(open));
+            if (!isFullscreen()) {presetMenu.hidden = !open || sideMode !== 'visual';presetToggle.setAttribute('aria-expanded',String(open && sideMode==='visual'));presetToggle.setAttribute('aria-pressed',String(open && sideMode==='visual'));}
             drawerBackdrop.hidden = !narrow.matches || !open;
+            playlistButton.title=open?tr('hide'):tr('show');playlistButton.setAttribute('aria-label',playlistButton.title);
             scheduleResize();
+            updateTransportFit();
             syncRendering();
         });
         classObserver.observe(p, {attributes: true, attributeFilter: ['class']});
         playlistButton.setAttribute('aria-pressed', String(p.classList.contains('show-playlist')));
         playlistButton.setAttribute('aria-expanded', String(p.classList.contains('show-playlist')));
         document.addEventListener('fullscreenchange', () => {
-            const fullscreen = document.fullscreenElement === p;
+            const fullscreen = isFullscreen();
+            fullscreenManualHidden=false;content.classList.remove('visual-idle');
+            if(!document.fullscreenElement)expandedMini=false;
+            applyLayout();
             if (fullscreen && !wasFullscreen) {
-                restorePlaylist = p.classList.contains('show-playlist');
-                p.classList.remove('show-playlist');
-            } else if (!fullscreen && wasFullscreen && restorePlaylist) {
-                p.classList.add('show-playlist');
+                beforeFullscreenMode = sideMode;
+                beforeFullscreenOpen = p.classList.contains('show-playlist');
+                fullscreenTools.prepend(presetGroup);
+                content.append(presetMenu);presetMenu.classList.add('fullscreen-preset-panel');
+                presetMenu.hidden = true;
+                presetToggle.setAttribute('aria-expanded','false');
+                fullscreenTools.hidden = false;
+            } else if (!fullscreen && wasFullscreen) {
+                fullscreenTools.prepend(presetGroup);
+                presetMenu.classList.remove('fullscreen-preset-panel');sidePanel.append(presetMenu);
+                fullscreenTools.hidden = true;
+                showSide(beforeFullscreenMode,beforeFullscreenOpen);
+                fullscreenButton.focus({preventScroll:true});
             }
+            keyboardMode = false;
+            chromeHovered = false;
             wasFullscreen = fullscreen;
+            fullscreenButton.title=fullscreen?tr('exit'):tr('full');fullscreenButton.setAttribute('aria-label',fullscreenButton.title);
             showChrome();
             scheduleResize();
         });
+        // Public embedding API. An iframe isolates each renderer and audio graph.
+        const validSource=value=>{try{const url=new URL(value,location.href);return ['http:','https:','blob:'].includes(url.protocol)?url.href:null;}catch{return null;}};
+        function addSource(item){
+            if(micStream)stopMicrophone();
+            const src=validSource(item?.src);if(!src)throw Error('Unsupported media URL');
+            media.crossOrigin='anonymous';
+            p.addToPlaylist({src,audio_only:item.audio!==false,metadata:{title:String(item.title||new URL(src).pathname.split('/').pop()||'Media')}});
+            welcome.hidden=true;return true;
+        }
+        const api={
+            addSource,play:()=>p.play(),pause:()=>p.pause(),next:()=>p.toNextMedia(),previous:()=>p.toPrevMedia(),seek:t=>{if(Number.isFinite(t))p.currentTime=Math.max(0,t);},
+            setVolume:v=>{if(Number.isFinite(v))media.volume=Math.max(0,Math.min(1,v));},
+            setPreset:name=>activatePreset(String(name)),getPresets:()=>Object.keys(presets).sort(),getState:()=>({paused:media.paused,time:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,preset:activePreset,layout:p.dataset.layout}),
+            openPresets:()=>showSide('visual',true)
+        };
+        window.MilkdropPlayer=api;
+        // Only the embedding parent may command this instance; replies target that origin.
+        window.addEventListener('message',async event=>{
+            const msg=event.data;if(event.source!==window.parent||window.parent===window||!msg||msg.type!=='milkdrop:command'||typeof msg.id!=='string'||!Object.hasOwn(api,msg.method))return;
+            try{const result=await api[msg.method](...(Array.isArray(msg.args)?msg.args:[]));event.source.postMessage({type:'milkdrop:reply',id:msg.id,result},event.origin==='null'?'*':event.origin);}
+            catch(error){event.source.postMessage({type:'milkdrop:reply',id:msg.id,error:String(error.message||error)},event.origin==='null'?'*':event.origin);}
+        });
+        if(query.has('preset') && Object.hasOwn(presets,query.get('preset')))void activatePreset(query.get('preset'));
+        if(query.has('src')){try{addSource({src:query.get('src'),title:query.get('title'),audio:query.get('media')!=='video'});}catch(error){notify(error.message,true);}}
+        applyLanguage();
+        applyLayout();
+        if(window.parent!==window)window.parent.postMessage({type:'milkdrop:ready'},'*');
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();
             visualizerFailed = true;
             canvas.hidden = true;
             syncRendering();
-            notify('可视化图形上下文已丢失，请刷新页面重试。媒体播放不受影响。', true);
+            notify(lang==='en'?"MilkDrop graphics context was lost. Refresh to retry. Media playback is unaffected.":'可视化图形上下文已丢失，请刷新页面重试。媒体播放不受影响。', true);
         });
         window.addEventListener('pagehide', event => {
             if (event.persisted) return;
-            clearTimeout(idleTimer);
+            clearTimeout(idleTimer);clearTimeout(visualIdleTimer);if(meterFrame)cancelAnimationFrame(meterFrame);
             if (animation) cancelAnimationFrame(animation);
             if (sizeFrame) cancelAnimationFrame(sizeFrame);
+            hostResize.disconnect();
+            stopMicrophone();
             resizeObserver.disconnect();
             classObserver.disconnect();
             for (const url of objectURLs) URL.revokeObjectURL(url);
+            nativeEngine?.embeddedDispose();
             if (audioContext) audioContext.close().catch(() => {});
         });
     });

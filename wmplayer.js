@@ -24,6 +24,7 @@ class WMPlayerElement extends HTMLElement {
    })();
    
    #playlist = new WMPlaylist();
+   #playlist_durations = new WeakMap();
    #autoplay = false;
    #loop     = false;
    #shuffle  = false;
@@ -89,6 +90,7 @@ class WMPlayerElement extends HTMLElement {
    
    static #HTML = `
 <link rel="stylesheet" href="wmplayer.buttons.css" />
+<link rel="stylesheet" href="vendor/7.scoped.css" />
 <link rel="stylesheet" href="wmplayer.css" />
 <div class="main">
    <div class="content">
@@ -115,12 +117,14 @@ class WMPlayerElement extends HTMLElement {
    </div>
    <div class="gutter-right">
       <div class="rearrangeables">
-         <button class="basic-button fullscreen" title="View full screen"></button>
+         <button class="basic-button fullscreen" title="全屏显示画面" aria-label="全屏显示画面"></button>
       </div>
    </div>
    <aside class="playlist-container" id="playlist-panel" aria-label="播放列表">
-      <div class="playlist-header"><span>播放列表</span><span class="playlist-count" aria-label="曲目数量">0</span><button class="playlist-close" type="button" aria-label="关闭播放列表" title="关闭播放列表"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="playlist-header"><div class="side-tabs" role="tablist" aria-label="右侧窗格"><button class="chrome-tab" id="side-list-tab" role="tab" aria-selected="true" type="button" data-label="playlist">播放列表</button><button class="chrome-tab" id="side-visual-tab" role="tab" aria-selected="false" type="button">MilkDrop</button></div><button class="playlist-close caption-button" type="button" aria-label="关闭播放列表" title="关闭播放列表"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6"/></svg></button></div>
+      <div class="playlist-columns" aria-hidden="true"><span data-label="number">序号</span><span data-label="filename">名称</span><span data-label="length">时长</span></div>
       <div class="list-content"></div>
+      <div class="playlist-footer"><span data-label="localList">本地播放列表</span><span class="playlist-count" aria-label="媒体数量">0</span></div>
    </aside>
 </div>
    `.trim();
@@ -1111,7 +1115,10 @@ class WMPlayerElement extends HTMLElement {
          indicator.className = "playing-indicator";
          indicator.setAttribute("aria-hidden", "true");
          indicator.innerHTML = "<i></i><i></i><i></i>";
-         div.append(number, name, indicator);
+         const duration = document.createElement("span");
+         duration.className = "playlist-duration";
+         duration.textContent = this.#format_playlist_duration(this.#playlist_durations.get(item));
+         div.append(number, name, indicator, duration);
          div.title = title;
          if (index === currentIndex) div.setAttribute("aria-current", "true");
          div.style.cursor = 'pointer';
@@ -1237,21 +1244,13 @@ class WMPlayerElement extends HTMLElement {
    //
    
    #on_fullscreen_change(e) {
-      let entering = !!document.fullscreenElement;
-      if (this.contains(e.target)) {
-         this.#fullscreen_button.removeAttribute("disabled");
-      } else {
-         this.#fullscreen_button.setAttribute("disabled", "disabled");
-      }
-      if (entering) {
-         this.#fullscreen_button.setAttribute("title", "Exit full-screen mode");
-         this.#fullscreen_button.classList.add("exit");
-      } else {
-         this.#fullscreen_button.setAttribute("title", "View full screen");
-         this.#fullscreen_button.classList.remove("exit");
-      }
+      const entering = this.#shadow.fullscreenElement === this.#shadow.querySelector(".content");
+      this.#fullscreen_button.disabled = !!document.fullscreenElement && !entering;
+      this.#fullscreen_button.title = entering ? "退出全屏 (Esc)" : "全屏显示画面";
+      this.#fullscreen_button.setAttribute("aria-label", this.#fullscreen_button.title);
+      this.#fullscreen_button.classList.toggle("exit", entering);
    }
-   
+
    //
    // Media events
    //
@@ -1263,8 +1262,19 @@ class WMPlayerElement extends HTMLElement {
       this.#media.height = this.#media.videoHeight || 0;
       this.#update_content_type_classes(); // we rely on metadata for older browsers
    }
+   #format_playlist_duration(value) {
+      if (!Number.isFinite(value) || value < 0) return "--:--";
+      const seconds = Math.floor(value), hours = Math.floor(seconds / 3600);
+      return (hours ? hours + ":" : "") + String(Math.floor(seconds / 60) % (hours ? 60 : Infinity)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+   }
    #on_duration_change(e) {
       let duration = this.#media.duration;
+      const item = this.#playlist.currentItem;
+      if (item && Number.isFinite(duration)) {
+         this.#playlist_durations.set(item, duration);
+         const cell = this.#shadow.querySelector(".playlist-item.active .playlist-duration");
+         if (cell) cell.textContent = this.#format_playlist_duration(duration);
+      }
       this.#seek_slider.maximum = duration;
       this.#seek_slider.keyStep = duration / 5;
    }
@@ -1328,20 +1338,14 @@ class WMPlayerElement extends HTMLElement {
    //
    
    #on_fullscreen_click(e) {
-      let subject = document.fullscreenElement;
-      if (subject) {
-         if (!this.contains(subject)) {
-            e.preventDefault();
-            return;
-         }
-         document.exitFullscreen();
-      } else {
-         this.requestFullscreen().catch(error => {
-            this.dispatchEvent(new CustomEvent("fullscreen-error", {detail: error}));
-         });
-      }
+      const content = this.#shadow.querySelector(".content");
+      let action;
+      if (this.#shadow.fullscreenElement === content) action = document.exitFullscreen();
+      else if (!document.fullscreenElement) action = content.requestFullscreen();
+      else return;
+      action.catch(error => this.dispatchEvent(new CustomEvent("fullscreen-error", {detail: error})));
    }
-   
+
    //
    // Loop
    //

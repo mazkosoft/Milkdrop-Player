@@ -1,61 +1,63 @@
-# Milkdrop-Player
+# MilkDrop Player
 
-A browser media player with glassy WMP-inspired controls and music-reactive Butterchurn visuals. Select your own audio or video files and play them locally.
+**Bring the classic Windows media experience back to the web.**
 
-[简体中文](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Licensing status](docs/LICENSING.md)
+A customizable, embeddable retro media player that combines the visual identity of classic Windows Media Player with the expressive music visualizations of MilkDrop. Created by [Mazko / Mazkosoft](https://max-os.netlify.app).
 
-![Milkdrop-Player playing a generated test tone](docs/images/desktop.png)
+Use it as a full media player, a mini music widget in a personal website, or an independent visual canvas for digital art, creative coding and live visual experiences.
 
-**Publication status:** the application and repository tooling are prepared locally. Redistribution permission for the upstream WMP component and SVG assets is still being verified. The MIT license covers Mazko's original contributions only. See [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.
+[简体中文](README.zh-CN.md) · [Embedding & API](docs/EMBEDDING.md) · [Development](docs/ARCHITECTURE.md) · [Credits](THIRD_PARTY_NOTICES.md)
 
-## Run
+**Release status:** development candidate. The root MIT notice applies only to original contributions; permission for upstream wmp-svg components remains unconfirmed. See [licensing review](docs/LICENSING.md).
 
-Download the whole project and open `index.html` in a recent desktop Chrome or Edge. Keep the JavaScript, CSS, SVG and `vendor/` files beside it. No build or package installation is required to play local files.
+## Try it
 
-For a local web server with Node.js 22 or newer:
+Keep the project files together and open `index.html` in a recent Chrome or Edge. Select a local audio/video file. No account or media upload is required.
+
+For development, install Node.js 22+ and run:
 
 ```sh
-node scripts/serve.mjs
+npm ci
+npm run dev
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). `PORT` can override the default port.
+Open http://127.0.0.1:8080 or `examples.html` on the same server for the embedded component demo.
 
-## Use
+## Put it on your website
 
-1. Choose **添加媒体** (Add media) and select one or more audio/video files.
-2. Click a playlist entry to change tracks. Use the transport controls for playback, seeking, volume, shuffle and repeat.
-3. Select a visualization preset for audio. The included preset bundle provides 100 choices.
-4. Use **沉浸模式** (Immersive mode) to expand the picture. During playback the controls fade after 3.5 seconds of inactivity; pointer movement or keyboard focus restores them. Exit the mode to restore the previous playlist state.
-5. On narrow screens the playlist starts closed and opens as a drawer. Close it with its close button, the backdrop or Escape. The footer shows the selected filename and actual elapsed/total time.
-6. Enter fullscreen using the bottom-right control. The playlist is hidden on entry and restored on exit if it was previously open.
+Copy the generated `dist/` directory into your site, e.g. /milkdrop/. Load embed.js once:
 
-The interface is currently in Simplified Chinese. Playlist entries, toolbar buttons and native select controls support keyboard focus. Fullscreen and media playback remain subject to browser permissions.
+```html
+<script defer src="/milkdrop/embed.js"></script>
 
-## What is included
+<milkdrop-player style="width:100%;height:480px"></milkdrop-player>
 
-- Local audio/video playback through the browser's media decoder.
-- Butterchurn audio visualizations, loaded from local fixed-version files.
-- Playlist selection, seek/volume controls, shuffle and repeat.
-- Responsive toolbar and playlist layout, checked at 320px and 390px widths.
-- Visualization rendering stops on pause and on page visibility changes. Video playback does not run the audio visualization loop.
-- Playback and dependency failure messages. Audio playback remains available when the visualization library cannot load.
+<milkdrop-player mode="mini" style="width:260px;height:86px"
+  src="/music/song.mp3" title="My track"></milkdrop-player>
 
-The page has no media upload, account, analytics or persistence feature. Files and the playlist are kept for the current page session. Refreshing clears them. See [privacy](PRIVACY.md).
+<milkdrop-visualizer style="width:100%;height:320px"></milkdrop-visualizer>
+```
 
-## Compatibility and limits
+The components adapt to their own allocated dimensions rather than the surrounding website viewport. Each instance has an isolated media session and rendering context. Mini mode preserves artwork, title, transport, progress; the optional visual variant adds a MilkDrop popover. Visual mode has local media, microphone, preset and fullscreen controls; use controls="0" for a clean canvas controlled by your own code.
 
-Desktop Microsoft Edge on Windows was used for local runtime verification. CI is configured for Chromium on Linux. Other browsers and mobile devices need further testing, especially for Web Audio, WebGL, fullscreen, CSS nesting and `ElementInternals.states`.
+The API is ready after the `ready` event. See [embedding guide](docs/EMBEDDING.md) for complete working examples, URL and CORS requirements, methods, microphone permissions, and size guidance.
 
-A filename extension does not guarantee codec support. WAV audio and WebM video were checked locally. MP3, AAC, FLAC, MP4 and other formats depend on the browser, operating system and codecs. DRM media, streaming services, lyrics, metadata extraction and playlist persistence are outside the current feature set.
+## The experience
 
-The app can run offline after the whole project has been downloaded. A GitHub Pages visit still requests the static application files from GitHub. This project has no service worker or installable PWA support.
+- Original-style transport, artwork extraction, seek, volume, audio/video playback and playlist.
+- Historical MilkDrop collections, preset search, original .milk and texture import, and automatic WebGL/WebGPU rendering selection.
+- Full, compact and mini layouts, plus a standalone visualization surface.
+- One audio graph per instance; preset switching does not interrupt playback. Audio pause keeps the visualization running with silent input.
+- English and Simplified Chinese, with an internationally recognizable Language menu.
+- Local media and imported presets stay in the browser session. Remote media is fetched from the URL supplied by the embedding developer.
 
-## Development
+## Presets and compatibility
 
-Node.js 22+ and npm are required only for development:
+The converted classic and community collections retain author names. The original Winamp collection may be installed as a private local library or imported by the user; it is not included in public builds. Matching original presets can fall back to converted versions when supported. WebGPU, Web Audio, decoding, microphone permission and fullscreen depend on the browser/device. Chrome and Edge are recommended; real mobile hardware and individual presets may vary.
+
+## Build and contribute
 
 ```sh
-npm ci --ignore-scripts
 npm run check
 npm test
 npx playwright install chromium
@@ -63,24 +65,21 @@ npm run test:browser
 npm run build
 ```
 
-On Linux, Playwright may require `npx playwright install --with-deps chromium` instead. To use an installed Microsoft Edge for local tests, set `PLAYWRIGHT_CHANNEL=msedge` in your shell. Browser tests generate their own audio. They do not include commercial music.
+The build produces dist/ using an explicit asset allowlist. See [architecture](docs/ARCHITECTURE.md), [tests](docs/TESTING.md) and [contribution guide](CONTRIBUTING.md). Preserve third-party notices and original source terms when redistributing. Independent project inspired by Windows Media Player, not affiliated with Microsoft or Winamp.
 
-`npm run build` recreates `dist/` from an explicit player-asset allowlist. It excludes backups, development dependencies, tests and repository metadata. `npm run release:check` is a separate release-readiness check and intentionally fails until upstream permission and repository metadata have been recorded.
+### Mini variants / 迷你样式
 
-See [architecture and file map](docs/ARCHITECTURE.md), [testing](docs/TESTING.md), [release instructions](docs/RELEASING.md) and the [changelog](CHANGELOG.md).
+`mode="mini" variant="classic"` (default, 260 × 86 recommended); `variant="strip"` (220 × 70); `variant="visual"` (260 × 86, click the visual icon to open a MilkDrop overlay). The visual overlay does not change host dimensions, and omits fullscreen controls. The host page must allow visible overflow in its ancestors for the overlay to be visible. / 三种样式独立选择，默认不展示视觉入口；视觉版浮层不改变网页排版。Avoid forcing a smaller height than recommended.
 
-## Credits and licensing
+## Mini layout collection / 迷你组件布局收藏
 
-Project integration and maintenance: [Mazko / mazkosoft](https://github.com/mazkosoft).
+- `mode="mini" variant="ultra"` — Ultra Strip, 320 × 34px. 极窄横向 · 时间与进度.
+- `mode="mini" variant="capsule"` — Web 2.0 Capsule, 360 × 52px. 深灰玻璃横条 · 歌名与实时频谱.
+- `mode="mini" variant="transport"` — Transport Bar, 300 × 46px. 纯播放控制.
+- `mode="mini" variant="lcd"` — LCD Player, 300 × 118px. 数字显示 · 频谱与控制分区.
+- `mode="mini" variant="square"` — Square Player, 220 × 220px. 封面优先 · 方形布局.
+- `mode="mini" variant="desktop"` — Desktop Widget, 320 × 154px. 封面与信息并排 · 实时波形.
 
-- Player components and WMP-style SVG/CSS: [DavidJCobb/wmp-svg](https://github.com/DavidJCobb/wmp-svg), including locally modified player/layout code. An explicit redistribution license has not yet been located at the reviewed upstream revision.
-- Visualizer: [jberg/butterchurn](https://github.com/jberg/butterchurn), version 2.6.7, MIT.
-- Presets: [jberg/butterchurn-presets](https://github.com/jberg/butterchurn-presets), package version 2.4.7, distributed with its upstream MIT notice.
+The capsule, LCD and square meters show real analyser frequency data; the desktop display shows the waveform. Transport intentionally omits seek and metadata. Existing classic, strip and visual variants remain available. Recommended sizes are layout-specific. / 频谱和波形使用真实音频数据；保留已有组件接口。
 
-[LICENSE](LICENSE) applies to Mazko's original contributions. It does not grant rights to upstream WMP code, SVGs, other third-party content or trademarks. Preserve [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the bundled vendor license files.
-
-This is an independent project. Windows Media Player and Microsoft names describe the visual inspiration and are not a claim of affiliation or endorsement. No sample songs or videos are distributed.
-
-## UI
-
-The selected UI combines a compact black navigation strip and blue active label with the original wmp-svg dark playback controls and curved tray. [UI source details](docs/DESIGN_REFERENCE.md).
+The full player uses the original 69px WMP tray asset. Secondary controls adapt to the usable playback area (excluding a docked sidebar); the component gallery groups horizontal strips first. / 原版底栏与可用宽度自适应，横条组件优先展示。

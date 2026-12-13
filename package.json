@@ -2,7 +2,7 @@
   "name": "milkdrop-player",
   "version": "0.1.0",
   "private": true,
-  "description": "A local media player with WMP-inspired controls and Butterchurn visualizations.",
+  "description": "Embeddable retro web media player and MilkDrop visualizer with nine mini layouts.",
   "author": "Mazko (https://github.com/mazkosoft)",
   "license": "UNLICENSED",
   "engines": {
@@ -18,5 +18,9 @@
   },
   "devDependencies": {
     "playwright": "1.62.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mazkosoft/Milkdrop-Player.git"
   }
 }

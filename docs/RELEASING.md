@@ -5,7 +5,7 @@
 1. 阅读 [LICENSING.md](LICENSING.md)。取得 `wmp-svg` 所需文件及修改版的再分发授权，保留完整条款与证据。当前不能把这些文件直接视作 MIT。
 2. 在 `release-status.json` 填入已创建的真实仓库地址；记录授权证据文件，并在确实确认授权后更新对应状态。根据完整授权关系更新 `package.json` 的 `license` 字段及第三方声明。
 3. 保留根目录 MIT 声明中的 `Copyright (c) 2026 Mazko`。它只覆盖原创贡献。若上游条款不同，应按条款调整分发方式。
-4. GitHub 用户名已确认为 `mazkosoft`。本地仓库名为 `Milkdrop-Player`，当前尚未配置 GitHub 远端或在线演示地址。创建后再向 README 添加真实的仓库/演示链接，避免预先宣称链接可用。
+4. 已确认现有仓库：https://github.com/mazkosoft/Milkdrop-Player 。使用既有 main 历史进行更新，不重复建仓、不强制推送。授权完成前不公开推送新候选版本或部署 Pages。
 5. 在 GitHub 启用 Issues、私密漏洞报告与适当的分支保护。主分支建议命名 `main`，要求 CI 通过，禁止强制推送。若 GitHub 方案不支持某项设置，记录实际配置。
 
 ## 本地检查

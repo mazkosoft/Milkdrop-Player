@@ -10,7 +10,7 @@ const server = createDevServer(); server.listen(0, '127.0.0.1'); await once(serv
 let browser;
 try {
     browser = await chromium.launch({headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? {channel: process.env.PLAYWRIGHT_CHANNEL} : {}), args: ['--autoplay-policy=no-user-gesture-required']});
-    const page = await browser.newPage({viewport: {width: 1280, height: 800}});
+    const page = await browser.newPage({locale: 'zh-CN', viewport: {width: 1280, height: 800}});
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     const base = `http://127.0.0.1:${server.address().port}`;
@@ -36,25 +36,19 @@ try {
     await page.locator('.seek').click({position: {x: seek.width / 2, y: seek.height / 2}});
     await page.waitForFunction(() => document.querySelector('wm-player').currentTime > 10);
     await page.locator('.play-pause').click();
-    assert.equal(await page.locator('#track-state').innerText(), '已暂停');
+    await page.waitForFunction(()=>document.querySelector('wm-player').shadowRoot.getElementById('track-state').textContent==='已暂停');
     await page.locator('.play-pause').click();
-    await page.locator('#immersive-toggle').click();
-    assert.equal(await page.locator('#immersive-toggle').getAttribute('aria-pressed'), 'true');
-    await page.waitForFunction(() => document.querySelector('wm-player').shadowRoot.getElementById('canvas').height === innerHeight);
-    assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-expanded'), 'false');
+    await page.locator('.fullscreen').click();
+    await page.waitForFunction(() => { const r=document.querySelector('wm-player').shadowRoot; return r.fullscreenElement === r.querySelector('.content'); });
+    await page.waitForFunction(() => { const r=document.querySelector('wm-player').shadowRoot; return r.getElementById('canvas').height === r.querySelector('.content').clientHeight; });
     await page.mouse.move(600, 350);
-    await page.waitForFunction(() => document.querySelector('wm-player').classList.contains('is-idle'), null, {timeout: 6000});
-    await page.waitForFunction(() => getComputedStyle(document.querySelector('wm-player').shadowRoot.getElementById('top-actions')).opacity === '0');
-    if (process.argv.includes('--screenshots')) {
-        await mkdir(join(root, 'docs/images'), {recursive: true});
-        await page.screenshot({path: join(root, 'docs/images/immersive.png')});
-    }
+    await page.waitForFunction(() => document.querySelector('wm-player').shadowRoot.querySelector('.content').classList.contains('visual-idle'), null, {timeout: 6000});
     await page.keyboard.press('Tab');
-    await page.waitForFunction(() => !document.querySelector('wm-player').classList.contains('is-idle'));
-    await page.waitForTimeout(3700);
-    assert.equal(await page.evaluate(() => document.querySelector('wm-player').classList.contains('is-idle')), false);
-    await page.locator('#immersive-toggle').click();
+    await page.waitForFunction(() => !document.querySelector('wm-player').shadowRoot.querySelector('.content').classList.contains('visual-idle'));
+    await page.locator('#fullscreen-exit').click();
+    await page.waitForFunction(() => !document.fullscreenElement);
     assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.playlist-duration').innerText(), '00:30');
     await page.locator('.playlist-close').click();
     assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-expanded'), 'false');
     await page.locator('#playlist-toggle').click();
@@ -68,7 +62,7 @@ try {
     await page.locator('#playlist-toggle').click();
     await page.locator('#drawer-backdrop').click({position: {x: 5, y: 20}});
     assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-expanded'), 'false');
-    const mobile = await browser.newPage({viewport: {width: 320, height: 640}, isMobile: true, hasTouch: true});
+    const mobile = await browser.newPage({locale: 'zh-CN', viewport: {width: 320, height: 640}, isMobile: true, hasTouch: true});
     await mobile.goto(base);
     assert.equal(await mobile.locator('#playlist-toggle').getAttribute('aria-expanded'), 'false');
     await mobile.locator('#playlist-toggle').tap();

@@ -23,7 +23,7 @@ await once(server, 'listening');
 let browser;
 try {
     browser = await chromium.launch({headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? {channel: process.env.PLAYWRIGHT_CHANNEL} : {}), args: ['--autoplay-policy=no-user-gesture-required']});
-    const page = await browser.newPage({viewport: {width: 1280, height: 800}});
+    const page = await browser.newPage({locale: 'zh-CN', viewport: {width: 1280, height: 800}});
     const errors = [], externalRequests = [];
     page.on('pageerror', error => errors.push(error.message));
     const base = `http://127.0.0.1:${server.address().port}`;
@@ -31,8 +31,8 @@ try {
         if (!request.url().startsWith(base) && !/^(blob:|data:)/.test(request.url())) externalRequests.push(request.url());
     });
     await page.goto(base);
-    assert.equal(await page.locator('#pSel option').count(), 100);
-    assert.match(await page.locator('.playlist-empty').innerText(), /暂无/);
+    assert.equal(await page.locator('#pSel option').count(), 87);
+    assert.match(await page.locator('.playlist-empty').innerText(), /没有媒体/);
     const screenshots = process.argv.includes('--screenshots');
     if (screenshots) {
         await mkdir(join(root, 'docs/images'), {recursive: true});
@@ -64,7 +64,7 @@ try {
     await page.waitForTimeout(100);
     const frames = await page.evaluate(() => visualStats.frames);
     await page.waitForTimeout(200);
-    assert.equal(await page.evaluate(() => visualStats.frames), frames);
+    assert.ok(await page.evaluate(() => visualStats.frames) > frames, 'Paused audio should leave visualization rendering silent frames');
     await page.locator('.play-pause').click();
     await page.waitForFunction(count => visualStats.frames > count, frames);
     // Simulate visibility events because headless tab focus is platform-dependent.
@@ -75,17 +75,19 @@ try {
     assert.equal(await page.evaluate(() => visualStats.frames), hiddenFrames);
     await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
     await page.waitForFunction(count => visualStats.frames > count, hiddenFrames);
-    await page.locator('#pSel').selectOption({index: 1});
+    await page.locator('#side-visual-tab').click();
+    await page.locator('.preset-row').nth(1).click();
+    await page.locator('#side-list-tab').click();
     assert.equal(await page.evaluate(() => visualStats.presets.at(-1)), 1.5);
     await page.locator('#playlist-toggle').click();
     await checkGeometry();
     assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-pressed'), 'false');
     await page.locator('#playlist-toggle').click();
     await page.locator('.fullscreen').click();
-    await page.waitForFunction(() => document.fullscreenElement === document.querySelector('wm-player'));
+    await page.waitForFunction(() => {const r=document.querySelector('wm-player').shadowRoot; return r.fullscreenElement === r.querySelector('.content');});
     assert.ok(await page.locator('#canvas').isVisible());
-    assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-pressed'), 'false');
-    await page.locator('.fullscreen').click();
+    assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-pressed'), 'true');
+    await page.locator('#fullscreen-exit').click();
     await page.waitForFunction(() => !document.fullscreenElement && document.querySelector('wm-player').classList.contains('show-playlist'));
     assert.equal(await page.locator('#playlist-toggle').getAttribute('aria-pressed'), 'true');
     await page.locator('.playlist-item').nth(1).click();
@@ -129,7 +131,7 @@ try {
     await page.locator('.playlist-item').first().click();
     await page.waitForFunction(count => visualStats.frames > count, videoFrames);
 
-    const fallback = await browser.newPage();
+    const fallback = await browser.newPage({locale:'zh-CN'});
     fallback.on('pageerror', error => errors.push(error.message));
     await fallback.route('**/vendor/**', route => route.abort());
     await fallback.goto(base);

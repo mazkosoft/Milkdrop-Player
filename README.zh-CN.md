@@ -1,86 +1,72 @@
-# Milkdrop-Player
+# MilkDrop Player
 
-一个采用复古 WMP 玻璃控件的浏览器媒体播放器。选择本地音频或视频即可播放，音乐可驱动 Butterchurn 可视化。
+**发布状态：** 开发候选版本。根目录 MIT 声明仅覆盖原创贡献；wmp-svg 上游文件的再分发授权尚未确认。详见[授权核对](docs/LICENSING.md)。
 
-[English](README.md) · [参与贡献](CONTRIBUTING.md) · [授权状态](docs/LICENSING.md)
+**让经典 Windows 媒体体验回到现代网页。**
 
-![播放合成测试音频的实际界面](docs/images/desktop.png)
+由 [Mazko / Mazkosoft](https://max-os.netlify.app) 制作的可嵌入、可定制的复古网页媒体播放器，融合经典 Windows Media Player 的拟物化界面与 MilkDrop 音乐视觉艺术。
 
-**发布状态：** 应用与仓库配套文件已在本地准备。上游 WMP 组件和 SVG 素材的再分发授权仍需确认。MIT 仅覆盖 Mazko 的原创贡献，分发前请阅读[第三方声明](THIRD_PARTY_NOTICES.md)。
+它不仅可以作为完整的播放器使用，也可以成为个人网站里的迷你音乐组件，或成为数字艺术、创意编程及现场视觉创作中的独立画面。项目希望让早期数字界面富有个性与表现力的体验，以灵活、开放的形式融入现代网页。
 
-## 启动
+[English](README.md) · [嵌入与 API 指南](docs/EMBEDDING.md) · [开发指南](docs/ARCHITECTURE.md) · [鸣谢](THIRD_PARTY_NOTICES.md)
 
-下载完整目录，用较新的桌面 Chrome 或 Edge 打开 `index.html`。保留相邻的 JavaScript、CSS、SVG 和 `vendor/` 文件。日常播放不需要安装依赖或构建。
+## 快速体验
 
-安装 Node.js 22 或更新版本后，也可以启动本地服务：
+保留完整项目文件，用 Chrome 或 Edge 打开 index.html，选择本地音频或视频即可使用。无需注册和上传文件。
 
-```sh
-node scripts/serve.mjs
-```
-
-访问 [http://127.0.0.1:8080](http://127.0.0.1:8080)。可通过环境变量 `PORT` 调整端口。
-
-## 使用方法
-
-1. 点击“添加媒体”，选择一个或多个本地音频/视频文件。
-2. 点击播放列表条目切歌，使用底部控件播放、暂停、调整进度/音量、随机或循环播放。
-3. 音频播放时可以选择可视化预设。当前附带的预设包包含 100 个选项。
-4. 点击“沉浸模式”展开画面，播放时闲置 3.5 秒后淡出控件，鼠标移动或键盘聚焦时恢复；退出后还原先前列表状态。
-5. 手机端默认收起列表，可打开抽屉，通过关闭按钮、遮罩或 Escape 关闭。底栏显示真实文件名和已播放/总时长。
-6. 点击右下角控件进入全屏。全屏时自动隐藏列表，退出后恢复先前的列表显示状态。
-
-当前界面为简体中文。列表条目、工具栏和原生下拉框支持键盘聚焦。媒体播放及全屏仍受浏览器权限限制。
-
-## 当前功能
-
-- 通过浏览器原生解码器播放本地音视频。
-- 使用本地固定版本依赖运行 Butterchurn 音频可视化。
-- 播放列表、进度、音量、随机和循环控制。
-- 响应式工具栏及播放列表，已检查 320px / 390px 窄屏布局。
-- 暂停及页面可见性变化时停止可视化渲染；视频播放时不运行音频可视化循环。
-- 播放/依赖失败提示。可视化库缺失时仍能导入和播放音频。
-
-页面没有媒体上传、账号、统计或持久化功能。文件引用和播放列表只保存在当前页面会话中，刷新后清空。详见[隐私说明](PRIVACY.md)。
-
-## 兼容性与限制
-
-本地运行验证使用 Windows 桌面 Microsoft Edge，CI 配置为 Linux Chromium。其他浏览器及真实移动设备仍需验证，尤其是 Web Audio、WebGL、全屏、CSS 嵌套和 `ElementInternals.states`。
-
-扩展名不代表浏览器一定支持文件中的编码。本地检查过 WAV 音频和 WebM 视频，MP3、AAC、FLAC、MP4 等格式取决于浏览器、系统及编码支持。目前不提供 DRM 解码、流媒体平台接入、歌词、标签解析或播放列表持久化。
-
-完整下载后可离线运行。访问 GitHub Pages 时仍会向 GitHub 请求页面资源；项目没有 Service Worker，也没有可安装 PWA 功能。
-
-## 开发与验证
-
-开发需要 Node.js 22+ 和 npm，播放页面本身不需要这些工具。
+开发者安装 Node.js 22+ 后运行：
 
 ```sh
-npm ci --ignore-scripts
-npm run check
-npm test
-npx playwright install chromium
-npm run test:browser
-npm run build
+npm ci
+npm run dev
 ```
 
-Linux 可能需要使用 `npx playwright install --with-deps chromium` 安装浏览器和系统依赖。本地使用已安装的 Edge 测试时，在 shell 中设置 `PLAYWRIGHT_CHANNEL=msedge`。测试自动生成音频，不包含商业歌曲。
+访问 http://127.0.0.1:8080；也可以打开同一服务下的 examples.html 查看三种实际组件示例。
 
-构建命令会重新生成 `dist/`，只复制播放器及必要授权文件，排除备份、开发依赖、测试和仓库元数据。`npm run release:check` 单独检查发布信息，在上游授权及仓库信息未填写完成前会按预期失败。
+## 嵌入个人网站
 
-相关文档：[架构与文件职责](docs/ARCHITECTURE.md)、[测试说明](docs/TESTING.md)、[发布步骤](docs/RELEASING.md)、[变更记录](CHANGELOG.md)。
+将构建生成的 dist/ 文件夹放进站点，例如 /milkdrop/，加载一次 embed.js：
 
-## 来源与许可
+```html
+<script defer src="/milkdrop/embed.js"></script>
+<milkdrop-player style="width:100%;height:480px"></milkdrop-player>
+<milkdrop-player mode="mini" style="width:260px;height:86px"
+  src="/music/song.mp3" title="My track"></milkdrop-player>
+<milkdrop-visualizer style="width:100%;height:320px"></milkdrop-visualizer>
+```
 
-项目集成和维护：[Mazko / mazkosoft](https://github.com/mazkosoft)。
+播放器按自身分配到的空间切换布局，并非只看整个浏览器窗口的宽度。迷你模式保留封面、名称、播放控制、进度；可选视觉样式提供不挤占网页布局的 MilkDrop 浮窗。独立视觉模式支持文件、麦克风、预设和全屏；controls="0" 可提供仅由外部代码控制的纯画面。
 
-- 播放器组件和 WMP 风格 SVG/CSS 来自 [DavidJCobb/wmp-svg](https://github.com/DavidJCobb/wmp-svg)，其中播放器和布局已做本地修改。当前检查的上游版本未找到明确的再分发许可证。
-- 可视化引擎：[jberg/butterchurn](https://github.com/jberg/butterchurn)，2.6.7，MIT。
-- 可视化预设：[jberg/butterchurn-presets](https://github.com/jberg/butterchurn-presets)，2.4.7，附上游 MIT 声明。
+详细的接入方法、尺寸、属性、API、媒体来源及跨域限制见[嵌入指南](docs/EMBEDDING.md)。
 
-[LICENSE](LICENSE) 仅适用于 Mazko 的原创贡献，不授予上游 WMP 代码、SVG、其他第三方内容及商标的权利。请保留[第三方声明](THIRD_PARTY_NOTICES.md)及 `vendor/` 中的许可证。
+## 功能与兼容性
 
-这是独立项目。Windows Media Player 和 Microsoft 名称只用于说明视觉灵感，不代表关联或官方认可。仓库不附带歌曲和视频文件。
+- 经典 Windows 播放界面，音视频、封面读取、播放列表与进度控制。
+- 历史 MilkDrop 预设、作者搜索、原始 .milk 和纹理导入，双引擎自动选择。
+- 完整、紧凑、迷你、独立视觉四种使用形态，各实例独立。
+- 暂停音乐时维持静音输入下的视觉运算；切换预设不重置音乐。
+- 中英文界面，Language 入口在不同语言中均可识别。
+- 本地媒体及导入预设只在当前会话中使用；开发者指定的远程媒体会从指定 URL 加载。
 
-## UI
+原版 Winamp 收藏可作为私人本地收藏安装，也可手动导入，不随公开构建分发。浏览器的 WebGPU、编解码、麦克风及全屏权限存在差异，建议使用新版 Chrome/Edge。真实移动设备和个别预设仍需按实际使用环境验证。
 
-当前界面保留黑色紧凑导航和蓝色选中标签，底部使用 wmp-svg 原版深色播放控件与弧形底座。[UI 来源说明](docs/DESIGN_REFERENCE.md)。
+## 开发与构建
+
+运行 npm run check、npm test、npm run test:browser、npm run build。浏览器测试需先安装 Playwright Chromium。dist/ 仅包含允许发布的静态运行资源，勿公开私人收藏和备份。参见[架构](docs/ARCHITECTURE.md)、[测试](docs/TESTING.md)及[贡献指南](CONTRIBUTING.md)。保留原作者及第三方许可证。
+
+### Mini variants / 迷你样式
+
+`mode="mini" variant="classic"` (default, 260 × 86 recommended); `variant="strip"` (220 × 70); `variant="visual"` (260 × 86, click the visual icon to open a MilkDrop overlay). The visual overlay does not change host dimensions, and omits fullscreen controls. The host page must allow visible overflow in its ancestors for the overlay to be visible. / 三种样式独立选择，默认不展示视觉入口；视觉版浮层不改变网页排版。Avoid forcing a smaller height than recommended.
+
+## Mini layout collection / 迷你组件布局收藏
+
+- `mode="mini" variant="ultra"` — Ultra Strip, 320 × 34px. 极窄横向 · 时间与进度.
+- `mode="mini" variant="capsule"` — Web 2.0 Capsule, 360 × 52px. 深灰玻璃横条 · 歌名与实时频谱.
+- `mode="mini" variant="transport"` — Transport Bar, 300 × 46px. 纯播放控制.
+- `mode="mini" variant="lcd"` — LCD Player, 300 × 118px. 数字显示 · 频谱与控制分区.
+- `mode="mini" variant="square"` — Square Player, 220 × 220px. 封面优先 · 方形布局.
+- `mode="mini" variant="desktop"` — Desktop Widget, 320 × 154px. 封面与信息并排 · 实时波形.
+
+The capsule, LCD and square meters show real analyser frequency data; the desktop display shows the waveform. Transport intentionally omits seek and metadata. Existing classic, strip and visual variants remain available. Recommended sizes are layout-specific. / 频谱和波形使用真实音频数据；保留已有组件接口。
+
+The full player uses the original 69px WMP tray asset. Secondary controls adapt to the usable playback area (excluding a docked sidebar); the component gallery groups horizontal strips first. / 原版底栏与可用宽度自适应，横条组件优先展示。

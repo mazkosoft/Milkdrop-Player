@@ -2,11 +2,16 @@
 
 ## Unreleased
 
+- Nine independently structured mini player variants, a component gallery, isolated embed API, optional square visual overlay, real audio meters and adaptive original transport controls.
+- Restored original tray geometry and shared glass chrome; corrected Capsule seek track alignment and behavior.
+- Dual visualization engine integration, metadata extraction, bilingual menus and revised embedding documentation.
+
+
 ### Added
 
-- Compact black navigation strip with a blue active label and dense light playlist, visually informed by WMPotify.
+- Aero Now Playing shell, compact navigation strip, dense light playlist and unified glass player bar, visually informed by WMPotify.
 
-- Milkdrop-Player identity with the original wmp-svg dark playback controls and curved tray.
+- Milkdrop-Player identity with a unified WMP-inspired glass toolbar and metal/glass transport area.
 - Actual track title, elapsed/total time, playlist count and current-track indicator.
 - Immersive mode with idle chrome hiding and keyboard/pointer recovery.
 - Mobile playlist drawer with close, backdrop and Escape interactions.
@@ -30,3 +35,17 @@
 
 - No version has been published. `0.1.0` is the initial development package version.
 - Redistribution permission for the WMP component and SVG/CSS assets is pending verification.
+
+## 2026-12-13 — Retro library and responsive polish
+
+- Unified historical preset categories and automatic native/converted routing; folder import and optional private stock collection.
+- Restored toolbar icons, international Language entry, passive caption controls, cohesive modal and pane chrome, responsive touch layout.
+- Rewrote bilingual user documentation and developer/testing/contribution guides.
+
+## Embeddable retro media components
+
+- Repositioned as a customizable retro media experience for the web.
+- Added mini and standalone visual modes, isolated custom-element embedding and media/preset API.
+- Restored original slider visual proportions, compact volume popover and unified caption/dialog controls.
+- Removed redundant Now Playing navigation; preserved current media status.
+- Added embedding guide and working multi-component examples.

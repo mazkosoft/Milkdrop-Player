@@ -13,3 +13,9 @@ backup-*/
 Thumbs.db
 work/
 outputs/
+
+/local-preset-library/
+
+# Local one-off development scripts and downloaded package archives
+/*.mjs
+/*.tgz

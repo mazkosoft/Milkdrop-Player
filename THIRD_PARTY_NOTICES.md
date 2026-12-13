@@ -44,4 +44,20 @@ No commercial songs, videos, album covers or extracted Microsoft raster assets a
 
 ## UI design reference
 
-The compact top navigation was visually informed by [Ingan121/WMPotify](https://github.com/Ingan121/WMPotify). No WMPotify resources, compiled theme, screenshots or source snippets are bundled. See [design reference](docs/DESIGN_REFERENCE.md).
+The Aero layout was visually informed by [Ingan121/WMPotify](https://github.com/Ingan121/WMPotify). No WMPotify resources, compiled theme, screenshots or source snippets are bundled. See [design reference](docs/DESIGN_REFERENCE.md).
+
+## Classic MilkDrop preset packs
+
+`vendor/milkdropClassicPacks.js` packages the MD1, Extra and Extra2 converted presets from butterchurn-presets 2.4.7, with author names retained. The package MIT license is in `vendor/LICENSE-butterchurn-presets`; individual community preset terms may differ. Source: https://github.com/jberg/butterchurn-presets. Original MilkDrop by Ryan Geiss.
+
+## Embedded media artwork
+
+jsmediatags 3.9.7, BSD-3-Clause license (`vendor/LICENSE-jsmediatags`), https://github.com/aadsm/jsmediatags. Reads embedded artwork from local ID3, MP4 and FLAC tags.
+
+## 7.css
+
+7.css 0.21.1 by khang-nd, MIT. https://github.com/khang-nd/7.css. The unmodified scoped distribution and its license are retained in `vendor/7.scoped.css` and `vendor/LICENSE-7.css`. Used for Windows 7 dialog controls and caption buttons.
+
+## MilkDrop 2 Web (embedded adaptation)
+
+Ryan Geiss / Nullsoft / Cockos. Source snapshot downloaded from https://www.geisswerks.com/milkdrop2web/ . Web port and Geiss HDR portions Apache-2.0, MilkDrop 2.25c portions BSD-3-Clause, NS-EEL evaluator under its original license. Full original LICENSE.txt, MILKDROP-LICENSE.txt, NOTICE.txt, NS-EEL-LICENSE.txt and OUTPUTS.txt retained in vendor/md2web-source. Modified host integration, local-only texture handling and bundling are marked in source. The original community preset/texture archive is not bundled; raw .milk files and images may be imported by the user. Two simple original demonstration presets are provided. Individual third-party presets retain their own rights. Rebuild the bundle with `npm exec --package esbuild -- esbuild vendor/md2web-source/embedded-entry.js --bundle --format=iife --minify --legal-comments=inline --outfile=vendor/md2web-embedded.js`.
