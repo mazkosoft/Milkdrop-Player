@@ -14,7 +14,7 @@
 | Mini Strip | 220 × 70 | 无封面紧凑组件 |
 | Mini Visual | 260 × 86 | 可展开的方形可视化浮层 |
 | LCD Player | 300 × 118 | 数字显示、频谱与控制区 |
-| Square Player | 220 × 220 | 封面优先的方形布局 |
+| Artwork Player | 220 × 322 | 正方形封面，顶部与左右等距的竖向布局 |
 | Desktop Widget | 320 × 154 | 封面、信息及实时波形 |
 | MilkDrop Visualizer | 320 × 240 或更大 | 独立可视化画布 |
 

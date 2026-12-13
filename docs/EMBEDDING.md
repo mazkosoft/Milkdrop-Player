@@ -86,7 +86,7 @@ Local imports are session-only; refresh clears them. The Winamp library includes
 - `mode="mini" variant="capsule"` — Web 2.0 Capsule, 360 × 52px. 深灰玻璃横条 · 歌名与实时频谱.
 - `mode="mini" variant="transport"` — Transport Bar, 300 × 46px. 纯播放控制.
 - `mode="mini" variant="lcd"` — LCD Player, 300 × 118px. 数字显示 · 频谱与控制分区.
-- `mode="mini" variant="square"` — Square Player, 220 × 220px. 封面优先 · 方形布局.
+- `mode="mini" variant="square"` — Artwork Player, 220 × 322px. Square artwork with equal outer insets in a portrait player.
 - `mode="mini" variant="desktop"` — Desktop Widget, 320 × 154px. 封面与信息并排 · 实时波形.
 
 The capsule, LCD and square meters show real analyser frequency data; the desktop display shows the waveform. Transport intentionally omits seek and metadata. Existing classic, strip and visual variants remain available. Recommended sizes are layout-specific. / 频谱和波形使用真实音频数据；保留已有组件接口。

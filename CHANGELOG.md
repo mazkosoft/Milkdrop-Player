@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Artwork Player (variant=square): portrait layout with equal cover insets; preserve the original variant identifier.
+
 - Refine compact player artwork proportions and balance vertical spacing.
 - Normalize creator display to mazko and add public website, email and verified social links.
 
