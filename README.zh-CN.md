@@ -79,4 +79,4 @@ Mazko 独立制作的公开预览。原创集成使用 MIT，第三方资源遵�
 
 [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing](docs/LICENSING.md) · [Changelog](CHANGELOG.md)
 
-<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a></p>
+<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">关于创作者</a></p>

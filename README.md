@@ -79,4 +79,4 @@ Independent public preview by Mazko. Original integrations use MIT; upstream com
 
 [Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing](docs/LICENSING.md) · [Changelog](CHANGELOG.md)
 
-<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a></p>
+<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/about.html">About the creator</a></p>
