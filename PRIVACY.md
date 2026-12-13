@@ -1,19 +1,15 @@
 # Privacy / 隐私说明
 
-## Application behavior
+## Local processing
 
-Media files are selected through the browser's file picker and referenced using temporary Blob URLs. Audio/video decoding and visualization run in the browser. This code contains no media upload endpoint, analytics, advertising, account system or remote media library.
+Media and microphone input are processed in the browser. There is no media upload endpoint, account or analytics service. Remote media is requested from its supplied address. Hosted pages request static application assets.
 
-The selected filenames are displayed in the playlist during the current session. The application does not write the playlist or selected media to localStorage, IndexedDB or cookies. Refreshing or closing the page clears that session. The browser and operating system may independently keep downloads, caches, history or file-picker history.
+## Storage
 
-Butterchurn and its preset bundle are served from `vendor/`, rather than a runtime CDN. A hosted copy still makes normal requests to the hosting provider for application assets. GitHub Pages and other hosts may retain request logs under their own policies. Local operation using the downloaded folder does not need an internet connection.
+Favorites use localStorage. Save stores local media blobs, titles and supported media URLs in IndexedDB. This is opt-in, device- and origin-specific, subject to quotas and eviction. Clear removes the current and saved playlist. Browser site-data settings remove local records. Favorites can be exported as JSON. External textures may need separate import.
 
-This document describes the checked-in application. Browser extensions, modified forks, injected scripts and hosting configuration can change its behavior. This is not a guarantee about those separate systems.
+Microphone access requires browser permission and is not monitored to speakers. Browser extensions and hosting-provider logs are outside this application’s control.
 
 ## 中文
 
-所选媒体通过临时 Blob URL 在浏览器中解码与播放，音频可视化也在本地执行。本项目代码不提供媒体上传接口、统计、广告或账号系统。
-
-文件名仅显示于当前会话的播放列表。应用不通过 localStorage、IndexedDB 或 Cookie 保存列表和媒体，刷新或关闭后会清空。浏览器和操作系统可能自行保存历史、缓存或文件选择记录。
-
-依赖由本地 `vendor/` 提供。线上访问仍会向静态托管服务请求应用资源，托管方可能保留访问日志；完整下载后本地运行不需要联网。扩展、修改版和托管配置不在本说明覆盖范围内。
+媒体与麦克风音频在本机浏览器处理，不上传文件。收藏使用 localStorage；主动保存的播放列表使用 IndexedDB（含本地文件），清空可删除当前及已保存的列表。清理网站数据可删除全部记录。浏览器决定存储容量与保留时间；收藏可导出 JSON，外部纹理可能需另行导入。麦克风需要浏览器授权，不回放至扬声器。

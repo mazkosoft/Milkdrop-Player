@@ -124,7 +124,7 @@ class WMPlayerElement extends HTMLElement {
       <div class="playlist-header"><div class="side-tabs" role="tablist" aria-label="右侧窗格"><button class="chrome-tab" id="side-list-tab" role="tab" aria-selected="true" type="button" data-label="playlist">播放列表</button><button class="chrome-tab" id="side-visual-tab" role="tab" aria-selected="false" type="button">MilkDrop</button></div><button class="playlist-close caption-button" type="button" aria-label="关闭播放列表" title="关闭播放列表"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6"/></svg></button></div>
       <div class="playlist-columns" aria-hidden="true"><span data-label="number">序号</span><span data-label="filename">名称</span><span data-label="length">时长</span></div>
       <div class="list-content"></div>
-      <div class="playlist-footer"><span data-label="localList">本地播放列表</span><span class="playlist-count" aria-label="媒体数量">0</span></div>
+      <div class="playlist-footer"><span data-label="localList">本地播放列表</span><span class="playlist-count" aria-label="媒体数量">0</span><div class="playlist-storage win7"><button id="playlist-save" type="button">保存</button><button id="playlist-clear" type="button">清空</button></div></div>
    </aside>
 </div>
    `.trim();
@@ -1056,6 +1056,7 @@ class WMPlayerElement extends HTMLElement {
    }
    
    addToPlaylist(item) { this.#playlist.add(item); }
+   playlistSnapshot(){return this.#playlist.toArray().map(item=>({src:item.src,audio:item.audio_only,title:item.metadata?.title||"Media"}));}
    clearPlaylist() { this.#playlist.clear(); }
    
    toPrevMedia() {

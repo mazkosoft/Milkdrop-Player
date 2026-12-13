@@ -110,8 +110,22 @@ Use the gallery palette to preview all player components live and copy their con
   style="width:260px;height:86px"></milkdrop-player>
 ```
 
-### Refined color materials / 配色材质
+The color picker uses locally hosted iro.js (MPL-2.0). The built-in disc placeholder, title-bar mark and welcome emblem follow the accent, while actual media artwork is untouched. / 默认封面和标志跟随高亮色，真实媒体封面保持原色；通过二维色板直接选择饱和度和亮度。
 
-The local iro.js picker provides a two-dimensional saturation/value field, hue slider and HEX entry. Shell color uses HSV-aware saturation and a material luminance ramp. Accent color controls playback highlights; the built-in disc artwork uses a neutral grayscale base with restrained accent tint. The welcome emblem uses shell color for its circular base and accent color for the mark. Actual media artwork and visualization are unchanged.
 
-外壳色使用更灵敏的明度映射与 HSV 饱和度；重点色控制播放高亮。默认光盘采用中性银灰底色与轻微染色，欢迎图形的底座和标志分别跟随外壳色与重点色。取色器为本地 iro.js，支持二维色板、色相及 HEX。真实媒体不染色。
+
+## Presets, favorites and saved playlists / 预设、收藏与播放列表
+
+The library is organized as Classic, Winamp, Curated, Community, Windows, Imported, Favorites and All. The Windows catalog contains 192 screened WMP Legacy Visualizers entries plus two built-in waveform presets. Screening excluded 102 entries without visible output under the synthetic input, and collapsed 104 duplicate historical versions; it is not a fidelity or universal compatibility certification. Winamp originals and textures are available through their source links and local import, not bundled. The star saves the current preset in browser storage; Favorites supports JSON import/export. Imported raw preset text is included where available, but external textures must be imported separately. Random respects the current group and search. The microphone sits next to fullscreen on the main transport; full-screen and standalone visual tools share microphone, random, preset selection and media controls. Save stores the current list and local file blobs in IndexedDB; Clear removes the current and saved list. Browser storage is device/origin-specific, subject to quota and eviction; media is not uploaded. Restoring does not autoplay. Automatic preset scheduling is not implemented.
+
+分类：经典、Winamp、精选、社区、Windows、已导入、收藏、全部。Windows 库保留 192 项筛选后的移植效果和两个内置效果。点击星标收藏；在收藏分类导入、导出 JSON。外部纹理需另行导入。随机仅在当前分类与搜索结果内选择。麦克风位于底栏全屏按钮旁；独立画面和全屏菜单均可调整预设、随机及麦克风。播放列表保存至本机浏览器 IndexedDB，包含本地文件；清空会删除已保存列表。浏览器存储有容量限制，也可能被清理；文件不上传，恢复后不自动播放。暂未加入自动切换规则。
+
+## MilkDrop 3 compatibility / MilkDrop 3 兼容
+
+Lactea is an additional on-demand WebAssembly/WebGPU renderer, not the native MilkDrop 3 executable. It shares the existing audio analysis bus and uses its own canvas; switching back to MilkDrop or WMP does not recreate the media source. The MilkDrop 3 group initially includes six .milk2 double presets and accepts local .milk2 files; external textures must be imported separately. WebGPU and AudioWorklet support are required; on engine startup or rendering failure, the player restores a classic preset without stopping audio. Six bundled presets and representative engine round-trips were tested in desktop Edge. This is not a guarantee of all MilkDrop 3 features or presets.
+
+MilkDrop 3 分类含六个双预设，支持导入 .milk2。Lactea 引擎独立按需加载，与原有引擎共享音频，不重新播放媒体。需要 WebGPU 和 AudioWorklet；失败时恢复经典预设。麦克风按钮在底栏、独立画面和全屏中统一使用原有 SVG 玻璃底板及图标状态。
+
+## Documentation pages
+
+The component gallery links to rendered guide.html, credits.html, privacy.html and licensing.html. Version labels and sources appear below the preset selector. The Other category includes nine M0Rf30 MilkDrop 2 additions and uncategorized presets. MilkDrop 3 is a selected six-preset library; add compatible .milk2 files locally. Direct file use is supported when WebGPU is available; localhost or HTTPS is recommended.

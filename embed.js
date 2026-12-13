@@ -52,6 +52,7 @@
    next(){return this.command('next');} previous(){return this.command('previous');}
    seek(time){return this.command('seek',time);} setVolume(volume){return this.command('setVolume',volume);}
    setPreset(name){return this.command('setPreset',name);} getPresets(){return this.command('getPresets');}
+   randomPreset(){return this.command('randomPreset');} savePlaylist(){return this.command('savePlaylist');} clearPlaylist(){return this.command('clearPlaylist');}
    getState(){return this.command('getState');} openPresets(){return this.command('openPresets');}
  }
  if(!customElements.get('milkdrop-player'))customElements.define('milkdrop-player',MilkdropEmbed);

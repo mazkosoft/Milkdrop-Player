@@ -1,4 +1,3 @@
-﻿MilkDrop Player - public preview
-Source commit: 1f4bf47
-Upstream wmp-svg permission remains pending: https://github.com/DavidJCobb/wmp-svg/issues/1
-No additional redistribution rights are granted. See THIRD_PARTY_NOTICES.md and docs/LICENSING.md.
+Public preview from source commit 77d3934.
+Original wmp-svg authorization remains pending: https://github.com/DavidJCobb/wmp-svg/issues/1
+See THIRD_PARTY_NOTICES.md and licensing.html for terms.

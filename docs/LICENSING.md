@@ -18,7 +18,7 @@ No LICENSE, COPYING or equivalent license file was found in the reviewed upstrea
 
 Before publishing the combined repository or demo, obtain an applicable upstream license or written permission covering the actual JS/CSS/SVG files, modifications, public source distribution and hosted use. Preserve the terms and attribution in the repository and downloads. If prior permission already exists, record that evidence instead of requesting it again.
 
-The draft in `PERMISSION_REQUEST.md` has not been sent. If permission is unavailable, remove/replace these upstream files under a separately approved implementation scope. A credit line alone is not a license.
+The maintainer submitted the permission request at https://github.com/DavidJCobb/wmp-svg/issues/1; permission remains pending. If permission is unavailable, remove/replace these upstream files under a separately approved implementation scope. A credit line alone is not a license.
 
 ## Visualizer dependencies
 
@@ -26,7 +26,7 @@ The bundled Butterchurn 2.6.7 and butterchurn-presets 2.4.7 packages include ups
 
 ## Current release state
 
-`release-status.json` records the unresolved permission and repository URL. `npm run release:check` intentionally fails while those records remain incomplete. The Pages workflow is manual and runs that check before deployment. The local preparation archive is for maintainer review, not a statement that the combined project is cleared for public redistribution.
+`release-status.json` records the unresolved permission and repository URL. `npm run release:check` intentionally fails while those records remain incomplete. The Pages workflow is manual and runs that check before deployment. The maintainer has elected to host a public preview while permission is pending. This is not a statement that the combined project is cleared for redistribution.
 
 ## 中文
 
