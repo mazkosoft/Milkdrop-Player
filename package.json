@@ -17,6 +17,7 @@
     "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
+    "markdown-it": "^14.1.0",
     "playwright": "1.62.1"
   },
   "repository": {

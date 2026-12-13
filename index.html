@@ -9,12 +9,13 @@
     <script defer src="vendor/butterchurn.min.js"></script>
     <script defer src="vendor/butterchurnPresets.min.js"></script>
     <script defer src="vendor/milkdropClassicPacks.js"></script>
+    <script defer src="vendor/wmp-legacy-catalog.js"></script>
     <script defer src="vendor/jsmediatags.min.js"></script>
     <script defer src="vendor/md2web-embedded.js"></script>
     <script defer src="wmplayer.playlist.js"></script>
     <script defer src="wmplayer.slider.js"></script>
     <script defer src="wmplayer.js"></script>
-    <script defer src="player-theme.js"></script>
+    <script defer src="player-theme.js"></script><script defer src="player-storage.js"></script><script defer src="md3-adapter.js"></script><script defer src="vendor/lactea/presets.js"></script>
     <style>
         html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
         wm-player { display: block; width: 100%; height: 100%; }
@@ -23,7 +24,7 @@
 <body>
     <wm-player id="wmP" data-theme="dark" class="show-playlist audio-mode"></wm-player>
     <template id="visual-ui">
-        <canvas id="canvas" aria-hidden="true"></canvas><canvas id="native-canvas" aria-hidden="true"></canvas>
+        <canvas id="canvas" aria-hidden="true"></canvas><canvas id="native-canvas" aria-hidden="true"></canvas><canvas id="wmp-canvas" aria-hidden="true"></canvas><canvas id="md3-canvas" aria-hidden="true"></canvas>
         <div id="window-title"><div class="title-bar active"><div class="app-brand">
                 <svg class="app-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 13v6m6-13v20m6-16v12m6-8v4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
                 <span class="app-name">Milkdrop-Player</span>
@@ -33,13 +34,14 @@
             <div class="preset-group">
                 <button type="button" class="visual-icon" id="preset-toggle" aria-expanded="false" aria-controls="preset-menu" title="MilkDrop" aria-label="MilkDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-10 2 3h3"/></svg><span class="sr-label">MilkDrop</span></button>
                 <div id="preset-menu" hidden>
-                    <div class="preset-current"><span>当前预设</span><strong id="current-preset-name">—</strong></div>
+                    <div class="preset-current"><span>当前预设</span><strong id="current-preset-name">—</strong><button id="preset-favorite" type="button" aria-pressed="false" aria-label="收藏当前预设" title="收藏当前预设">☆</button></div>
                     <label for="preset-pack">预设库</label>
-                    <select id="preset-pack"><option value="MD1">经典 MilkDrop 1</option><option value="stock" hidden disabled>Winamp 原版收藏</option><option value="base">精选 MilkDrop 2</option><option value="Extra">社区精选</option><option value="local">本地收藏</option><option value="all">全部预设</option></select>
+                    <select id="preset-pack"><option value="MD1">经典</option><option value="stock">Winamp</option><option value="base">精选</option><option value="Extra">社区</option><option value="windows">Windows</option><option value="md3">MilkDrop 3</option><option value="local">已导入</option><option value="favorites">收藏</option><option value="other">其他</option><option value="all">全部</option></select>
+                    <p id="library-description"></p>
                     <input id="preset-search" type="search" placeholder="搜索预设或作者" aria-label="搜索预设或作者">
                     <select id="pSel" hidden aria-label="可视化预设" disabled><option>正在加载预设…</option></select>
-                    <div class="preset-import win7"><button type="button" id="import-presets">导入预设…</button><a id="preset-download" href="https://www.geisswerks.com/milkdrop2web/md2web_presets_and_textures.zip" target="_blank" rel="noopener noreferrer" title="MilkDrop 2 Web">获取预设</a><input type="file" id="preset-files" multiple accept=".milk,.png,.jpg,.jpeg" hidden><input type="file" id="preset-folder" webkitdirectory multiple hidden><button type="button" id="import-folder" title="Import folder" aria-label="Import folder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h7l2 2h9v12H3z"/><path d="M12 10v7m-3-3h6"/></svg></button></div><div id="preset-list" role="listbox" aria-label="可视化预设" tabindex="0"></div>
-                    <div class="preset-footer win7"><button type="button" id="preset-prev">‹ 上一个</button><span id="preset-count"></span><button type="button" id="preset-next">下一个 ›</button></div>
+                    <details id="preset-advanced"><summary id="preset-more">导入与获取</summary><div class="preset-import win7"><button type="button" id="import-presets">导入预设…</button><a id="preset-download" href="https://www.geisswerks.com/milkdrop2web/md2web_presets_and_textures.zip" target="_blank" rel="noopener noreferrer" title="MilkDrop 2 Web">获取预设</a><input type="file" id="preset-files" multiple accept=".milk,.milk2,.png,.jpg,.jpeg,.tga,.bmp" hidden><input type="file" id="preset-folder" webkitdirectory multiple hidden><button type="button" id="import-folder" title="Import folder" aria-label="Import folder"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h7l2 2h9v12H3z"/><path d="M12 10v7m-3-3h6"/></svg></button></div></details><div id="favorite-tools" class="win7" hidden><button id="favorite-export" type="button">导出</button><button id="favorite-import" type="button">导入</button><input id="favorite-file" type="file" accept=".json,application/json" hidden></div><div id="stock-help" hidden style="padding:6px;font-size:11px;line-height:1.5"><a href="https://github.com/projectM-visualizer/presets-milkdrop-original" target="_blank" rel="noopener noreferrer" id="stock-link">Winamp 原版预设</a> · <a href="https://github.com/projectM-visualizer/presets-milkdrop-texture-pack" target="_blank" rel="noopener noreferrer" id="texture-link">纹理库</a><div id="stock-instructions">下载 ZIP 并解压，用导入文件夹按钮选择 Milkdrop-Original 和 textures 文件夹。</div></div><div id="preset-list" role="listbox" aria-label="可视化预设" tabindex="0"></div>
+                    <div class="preset-footer win7"><button type="button" id="preset-prev">‹ 上一个</button><span id="preset-count"></span><button type="button" id="preset-random" aria-label="随机选择" title="随机选择" style="min-width:25px;padding:0 4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg></button><button type="button" id="preset-next">下一个 ›</button></div>
                 </div>
             </div>
             <div class="toolbar-actions">
@@ -53,12 +55,12 @@
             <div class="utility-actions"><button class="btn chrome-tab" id="about-button" type="button"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span data-label="about">关于</span></button><button class="btn chrome-tab" id="credits-button" type="button"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span data-label="credits">鸣谢</span></button><div class="language-wrap"><button class="btn chrome-tab" id="language-button" type="button" aria-label="Language / 语言" aria-expanded="false" aria-controls="language-menu" title="Language / 语言"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><span class="language-label">Language</span><span aria-hidden="true"> ▾</span></button><div id="language-menu" hidden><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">简体中文</button></div></div></div>
             <input type="file" id="f" multiple accept="audio/*,video/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.opus,.mp4,.webm,.mov,.mkv" hidden>
         </header>
-        <div id="footer-chrome" aria-hidden="true"></div><div id="volume-panel" hidden><span id="volume-label">Volume</span><div id="volume-slot"></div><span id="volume-mute-slot"></span></div><button id="volume-toggle" type="button" class="basic-button volume-glyph" data-glyph="high" aria-label="Volume" aria-expanded="false" title="Volume"></button><button id="mini-add" class="compact-action" type="button" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg></button><button id="mini-expand" class="compact-action" type="button" aria-label="Open MilkDrop" title="Open MilkDrop" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 12h3l2-4 3 8 2-5 2 1h2"/></svg></button><div id="visual-actions" class="visual-toolbar" hidden><button id="visual-add" class="visual-icon" type="button" title="Add Media" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg><span class="sr-label">Add Media</span></button><button id="visual-mic" class="visual-icon" type="button" title="Microphone" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/></svg><span class="sr-label">Microphone</span></button><button id="visual-pause" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="visual-presets" class="visual-icon" type="button" title="MilkDrop" aria-label="MilkDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-10 2 3h3"/></svg><span class="sr-label">MilkDrop</span></button><button id="visual-full" class="basic-button fullscreen-glyph" type="button" title="Full Screen" aria-label="Full Screen"></button><button id="visual-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div><div id="now-playing" aria-label="当前媒体">
+        <div id="footer-chrome" aria-hidden="true"></div><div id="volume-panel" hidden><span id="volume-label">Volume</span><div id="volume-slot"></div><span id="volume-mute-slot"></span></div><button id="volume-toggle" type="button" class="basic-button volume-glyph" data-glyph="high" aria-label="Volume" aria-expanded="false" title="Volume"></button><button id="mini-add" class="compact-action" type="button" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg></button><button id="mini-expand" class="compact-action" type="button" aria-label="Open MilkDrop" title="Open MilkDrop" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM5 12h3l2-4 3 8 2-5 2 1h2"/></svg></button><div id="visual-actions" class="visual-toolbar" hidden><button id="visual-add" class="visual-icon" type="button" title="Add Media" aria-label="Add Media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg><span class="sr-label">Add Media</span></button><button id="visual-pause" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="visual-presets" class="visual-icon" type="button" title="MilkDrop" aria-label="MilkDrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-10 2 3h3"/></svg><span class="sr-label">MilkDrop</span></button><button id="visual-random" class="visual-icon" type="button" title="Random" aria-label="Random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg><span class="sr-label">Random</span></button><button id="visual-mic" class="basic-button mic-glyph" type="button" title="Microphone" aria-label="Microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12.5" rx="3" fill="currentColor"/><path d="M6 10.5V12a6 6 0 0 0 12 0v-1.5M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-label">Microphone</span></button><button id="visual-full" class="basic-button fullscreen-glyph" type="button" title="Full Screen" aria-label="Full Screen"></button><button id="visual-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div><div id="now-playing" aria-label="当前媒体">
             <span class="track-orb" aria-hidden="true"><img id="track-art" alt="" hidden><svg class="default-art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="disc-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce5ee" style="stop-color:var(--art-dce5ee,#dce5ee)"/><stop offset=".24" stop-color="#7d9db8" style="stop-color:var(--art-7d9db8,#7d9db8)"/><stop offset=".4" stop-color="#f2f7fa" style="stop-color:var(--art-f2f7fa,#f2f7fa)"/><stop offset=".58" stop-color="#7f9bb4" style="stop-color:var(--art-7f9bb4,#7f9bb4)"/><stop offset=".82" stop-color="#d5e8ef" style="stop-color:var(--art-d5e8ef,#d5e8ef)"/><stop offset="1" stop-color="#657b96" style="stop-color:var(--art-657b96,#657b96)"/></linearGradient><radialGradient id="disc-bg"><stop stop-color="#60768e" style="stop-color:var(--art-60768e,#60768e)"/><stop offset="1" stop-color="#192635" style="stop-color:var(--art-192635,#192635)"/></radialGradient></defs><rect width="48" height="48" rx="3" fill="url(#disc-bg)"/><circle cx="24" cy="24" r="19" fill="url(#disc-metal)" stroke="#dbe6f0" style="stroke:var(--art-dbe6f0,#dbe6f0)" stroke-width=".6"/><path d="M24 5 24 19 10 11ZM43 24 29 24 37 38ZM24 43 24 29 10 37Z" fill="#eaf7ff" style="fill:var(--art-eaf7ff,#eaf7ff)" opacity=".45"/><circle cx="24" cy="24" r="8" fill="none" stroke="#526982" style="stroke:var(--art-526982,#526982)" stroke-width=".7"/><circle cx="24" cy="24" r="4.5" fill="#26394e" style="fill:var(--art-26394e,#26394e)" stroke="#e4f1ff" style="stroke:var(--art-e4f1ff,#e4f1ff)" stroke-width=".8"/></svg></span>
             <div class="track-copy"><span id="track-state">等待添加媒体</span><strong id="track-title">尚未选择媒体</strong></div>
             <div class="time-summary" aria-label="播放时间"><time id="elapsed">00:00</time><span>/</span><time id="duration">--:--</time></div>
         </div>
-        <div id="fullscreen-tools" class="visual-toolbar" hidden><button id="fullscreen-play" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="fullscreen-exit" class="basic-button fullscreen-glyph exit" type="button" title="Exit full screen" aria-label="Exit full screen"></button><button id="fullscreen-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div>
+        <div id="fullscreen-tools" class="visual-toolbar" hidden><button id="fullscreen-add" class="visual-icon" type="button" title="Add media" aria-label="Add media"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7"/></svg><span class="sr-label">Add media</span></button><button id="fullscreen-play" class="visual-icon" type="button" title="Play / Pause" aria-label="Play / Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z" fill="currentColor" stroke="none"/></svg><span class="sr-label">Play / Pause</span></button><button id="fullscreen-random" class="visual-icon" type="button" title="Random" aria-label="Random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg><span class="sr-label">Random</span></button><button id="fullscreen-mic" class="basic-button mic-glyph" type="button" title="Microphone" aria-label="Microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12.5" rx="3" fill="currentColor"/><path d="M6 10.5V12a6 6 0 0 0 12 0v-1.5M12 18v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-label">Microphone</span></button><button id="fullscreen-exit" class="basic-button fullscreen-glyph exit" type="button" title="Exit full screen" aria-label="Exit full screen"></button><button id="fullscreen-hide" class="visual-icon" type="button" title="Hide controls" aria-label="Hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 6 7-6"/></svg><span class="sr-label">Hide controls</span></button></div>
         <button id="drawer-backdrop" type="button" tabindex="-1" aria-label="关闭播放列表" hidden></button>
         <div id="welcome">
             <div class="welcome-disc" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 13v6m6-13v20m6-16v12m6-8v4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
@@ -67,7 +69,7 @@
             <button class="btn" id="welcome-add" type="button" hidden tabindex="-1" aria-hidden="true">选择媒体文件</button>
         </div>
         <dialog id="info-dialog" class="win7 window active" aria-labelledby="info-title"><div class="info-titlebar title-bar active"><strong id="info-title" class="title-bar-text"></strong><div class="title-bar-controls"><button id="info-close" class="caption-button" type="button" aria-label="Close"><svg viewBox="0 0 12 12"><path d="m3 3 6 6m0-6-6 6"/></svg></button></div></div><div id="info-body" class="window-body has-space"></div><div class="info-footer"><button type="button" id="info-ok" data-label="ok">确定</button></div></dialog><div id="window-reopen" hidden><button type="button" id="window-restore">Restore Milkdrop-Player</button></div>
-        <p id="status" role="status" aria-live="polite" hidden></p>
+        <section id="status" role="status" aria-live="polite" hidden><div class="status-title"><span id="status-caption">MilkDrop Player</span><button id="status-close" type="button" aria-label="Close" title="Close">×</button></div><div class="status-body"><span class="status-icon" aria-hidden="true"></span><span id="status-message"></span></div></section>
     </template>
     <script>
     document.addEventListener('DOMContentLoaded', async () => {
@@ -96,10 +98,10 @@
         const fullscreenTools = root.getElementById('fullscreen-tools');
         const fullscreenPlay = root.getElementById('fullscreen-play');
         const fullscreenExit = root.getElementById('fullscreen-exit');
-        const fullscreenButton = root.querySelector('.fullscreen');
+        const fullscreenButton = root.querySelector('.fullscreen');fullscreenButton.insertAdjacentHTML('beforebegin',"<button id=\"rail-mic\" class=\"basic-button mic-glyph\" type=\"button\" title=\"Microphone\" aria-label=\"Microphone\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8\"/></svg><span class=\"sr-label\">Microphone</span></button>");
         const isFullscreen = () => root.fullscreenElement === content;
         const canvas = root.getElementById('canvas');
-        const nativeCanvas=root.getElementById('native-canvas');
+        const nativeCanvas=root.getElementById('native-canvas');const wmpCanvas=root.getElementById('wmp-canvas');const md3Canvas=root.getElementById('md3-canvas');
         const media = root.querySelector('video');
         const f = root.getElementById('f');
         const sel = root.getElementById('pSel');
@@ -115,7 +117,7 @@
         const visualTab = root.getElementById('side-visual-tab');
         const listParts = [...sidePanel.querySelectorAll('.playlist-columns, .list-content, .playlist-footer')];
         sidePanel.append(presetMenu);
-        fullscreenTools.prepend(presetGroup);
+        fullscreenTools.insertBefore(presetGroup,root.getElementById('fullscreen-random'));
         for (const button of toolbar.querySelectorAll('.btn')) button.classList.add('chrome-tab');
         let sideMode = 'list';
         let beforeFullscreenMode = 'list';
@@ -176,8 +178,8 @@
         const welcome = root.getElementById('welcome');
 
         const labels = {
-            zh: {now:'正在播放', add:'添加媒体', pane:'侧栏', about:'关于', credits:'鸣谢', ok:'确定', playlist:'播放列表', number:'序号', filename:'名称', length:'时长', localList:'本地播放列表', current:'当前预设', pack:'预设库', search:'搜索预设或作者', prev:'‹ 上一个', next:'下一个 ›', items:' 项', playing:'正在播放', paused:'已暂停', waiting:'等待添加媒体', noMedia:'尚未选择媒体', empty:'没有媒体文件', play:'播放', pause:'暂停', exit:'退出全屏', full:'全屏显示画面', close:'关闭', addFile:'选择媒体文件', welcome:'让音乐成为画面', intro:'选择本地音频，开启 MilkDrop；也可以播放视频。', unavailable:'MilkDrop 不可用', packs:['经典 MilkDrop 1','Winamp 原版收藏','MilkDrop 2 精选','社区精选','本地收藏','全部预设'], show:'显示侧栏', hide:'隐藏侧栏'},
-            en: {now:'Now Playing', add:'Add Media', pane:'Pane', about:'About', credits:'Credits', ok:'OK', playlist:'Playlist', number:'No.', filename:'Name', length:'Length', localList:'Local playlist', current:'Current preset', pack:'Preset library', search:'Search presets or authors', prev:'‹ Previous', next:'Next ›', items:' items', playing:'Playing', paused:'Paused', waiting:'Waiting for media', noMedia:'No media selected', empty:'No media files', play:'Play', pause:'Pause', exit:'Exit Full Screen', full:'Full Screen', close:'Close', addFile:'Choose Media', welcome:'Music in motion', intro:'Select local audio for MilkDrop, or play a video.', unavailable:'MilkDrop unavailable', packs:['Classic MilkDrop 1','Original Winamp collection','MilkDrop 2 selections','Community favorites','Local collection','All presets'], show:'Show side pane', hide:'Hide side pane'}
+            zh: {now:'正在播放', add:'添加媒体', pane:'侧栏', about:'关于', credits:'鸣谢', ok:'确定', playlist:'播放列表', number:'序号', filename:'名称', length:'时长', localList:'本地播放列表', current:'当前预设', pack:'预设库', search:'搜索预设或作者', prev:'‹ 上一个', next:'下一个 ›', items:' 项', playing:'正在播放', paused:'已暂停', waiting:'等待添加媒体', noMedia:'尚未选择媒体', empty:'没有媒体文件', play:'播放', pause:'暂停', exit:'退出全屏', full:'全屏显示画面', close:'关闭', addFile:'选择媒体文件', welcome:'让音乐成为画面', intro:'选择本地音频，开启 MilkDrop；也可以播放视频。', unavailable:'MilkDrop 不可用', packs:['经典','Winamp','精选','社区','Windows','MilkDrop 3','已导入','收藏','其他','全部'], show:'显示侧栏', hide:'隐藏侧栏'},
+            en: {now:'Now Playing', add:'Add Media', pane:'Pane', about:'About', credits:'Credits', ok:'OK', playlist:'Playlist', number:'No.', filename:'Name', length:'Length', localList:'Local playlist', current:'Current preset', pack:'Preset library', search:'Search presets or authors', prev:'‹ Previous', next:'Next ›', items:' items', playing:'Playing', paused:'Paused', waiting:'Waiting for media', noMedia:'No media selected', empty:'No media files', play:'Play', pause:'Pause', exit:'Exit Full Screen', full:'Full Screen', close:'Close', addFile:'Choose Media', welcome:'Music in motion', intro:'Select local audio for MilkDrop, or play a video.', unavailable:'MilkDrop unavailable', packs:['Classic','Winamp','Curated','Community','Windows','MilkDrop 3','Imported','Favorites','Other','All'], show:'Show side pane', hide:'Hide side pane'}
         };
         let lang = /^zh(?:-|$)/i.test(navigator.language || '') ? 'zh' : 'en';
         try { const saved=localStorage.getItem('milkdrop-player-language'); if(saved==='en'||saved==='zh')lang=saved; } catch {}
@@ -194,6 +196,9 @@
                 infoBody.innerHTML='<div class="about-identity"><span class="about-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#d0efff" stroke-width="1.5"/><path d="M8 24h5l3-9 5 18 5-23 5 23 4-9h5" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></span><div><h2>Milkdrop-Player</h2><p>Version 0.1.0 · Mazkosoft</p></div></div><p>'+(en?'An embeddable retro media player for the web, combining the classic Windows Media Player aesthetic with MilkDrop. Use it as a full player, a compact music widget, or a standalone visual canvas.':'由 Mazko 制作的可嵌入、可定制的复古网页媒体播放器，融合经典 Windows Media Player 界面与 MilkDrop 音乐视觉艺术。适用于个人网站、音乐小组件、数字艺术及独立视觉画面。')+'</p><dl><dt>'+(en?'Design & integration':'设计与项目整合')+'</dt><dd>Mazko / Mazkosoft</dd><dt>'+(en?'Personal website':'个人网站')+'</dt><dd>'+external(site,'max-os.netlify.app')+'</dd><dt>GitHub</dt><dd>'+external(profile,'github.com/mazkosoft')+'</dd></dl><p class="info-note">'+(en?'Independent project; not affiliated with Microsoft or Winamp.':'独立项目，与 Microsoft 或 Winamp 无官方隶属关系。')+'</p>';
             } else {
                 const entries=[
+                    ['M0Rf30 / Lactea','https://github.com/M0Rf30/lactea','MIT / Apache-2.0',en?'MilkDrop 3-compatible WebGPU engine and MilkDrop 2/3-compatible presets.':'MilkDrop 3 兼容 WebGPU 引擎及MilkDrop 2/3 兼容预设。'],
+                    ['Ryan Circelli / WMP Legacy Visualizers','https://github.com/ryancircelli/wmp-legacy-visualizers','MIT / LGPL-2.1-only',en?'Port of the classic WMP visualization engines; original visual designs belong to their respective authors.':'经典 Windows Media Player 可视化移植引擎，原视觉效果归各自作者。'],
+                    ['James Daniel / iro.js','https://github.com/jaames/iro.js','MPL-2.0',en?'Color picker.':'二维取色器。'],
                     ['Ryan Geiss / MilkDrop 2 Web','https://www.geisswerks.com/milkdrop2web/','Apache-2.0 + BSD-3-Clause + NS-EEL license',en?'Embedded WebGPU port of MilkDrop 2.25c. Modified host adapter; original notices retained.':'嵌入 MilkDrop 2.25c 的 WebGPU 移植版，修改宿主适配层，保留原始许可声明。'],
                     ['Jordan Berg / Butterchurn 2.6.7','https://github.com/jberg/butterchurn','MIT',en?'WebGL rendering engine.':'WebGL 可视化引擎。'],
                     ['Butterchurn Presets 2.4.7','https://github.com/jberg/butterchurn-presets','MIT (package / 软件包)',en?'Converted classic presets; individual authors retain their rights.':'经典转换预设；保留各预设作者署名及权利。'],
@@ -222,10 +227,11 @@
             [...presetPack.options].forEach((opt,i)=>opt.textContent=tr('packs')[i]);
             root.getElementById('import-presets').textContent=lang==='en'?'Import presets…':'导入预设…';
             root.getElementById('preset-download').textContent=lang==='en'?'Get presets':'获取预设';
+            root.getElementById('stock-link').textContent=lang==='en'?'Original Winamp presets':'Winamp 原版预设';root.getElementById('texture-link').textContent=lang==='en'?'Texture pack':'纹理库';root.getElementById('stock-instructions').textContent=lang==='en'?'Download ZIPs, extract, then use Import folder for Milkdrop-Original and textures.':'下载 ZIP 并解压，用导入文件夹按钮选择 Milkdrop-Original 和 textures 文件夹。';
             root.getElementById('import-folder').title=lang==='en'?'Import preset folder':'导入预设文件夹';
-            root.getElementById('preset-prev').textContent=tr('prev');
-            root.getElementById('preset-next').textContent=tr('next');
-            presetCount.textContent=sel.options.length+tr('items');
+            root.getElementById('preset-prev').textContent='‹';root.getElementById('preset-prev').title=tr('prev');root.getElementById('preset-more').textContent=lang==='en'?'Add preset files':'添加预设文件';root.getElementById('favorite-export').textContent=lang==='en'?'Export favorites':'导出收藏';root.getElementById('favorite-import').textContent=lang==='en'?'Import favorites':'导入收藏';root.getElementById('playlist-save').textContent=lang==='en'?'Save':'保存';root.getElementById('playlist-clear').textContent=lang==='en'?'Clear':'清空';updateFavoriteButton();
+            root.getElementById('preset-next').textContent='›';root.getElementById('preset-next').title=tr('next');const random=root.getElementById('preset-random');random.title=lang==='en'?'Random in current library':'在当前分类随机选择';random.setAttribute('aria-label',random.title);for(const id of ['visual-random','fullscreen-random'])iconLabel(id,random.title);iconLabel('fullscreen-add',tr('add'));
+            presetCount.textContent=sel.options.length+tr('items');updateLibraryDescription();
             root.querySelector('#welcome h1').textContent=tr('welcome');
             root.querySelector('#welcome p').textContent=tr('intro');
             root.getElementById('welcome-add').textContent=tr('addFile');
@@ -361,7 +367,7 @@
         const iconPaths={"add":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h7l2 2h9v12H3zM12 10v7m-3.5-3.5h7\"/></svg>","mic":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 5 10 7-10 7z\" fill=\"currentColor\" stroke=\"none\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5h3v14H8zM14 5h3v14h-3z\" fill=\"currentColor\" stroke=\"none\"/></svg>","preset":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h3l3-7 4 14 3-10 2 3h3\"/></svg>","hide":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 9 7 6 7-6\"/></svg>"};
         function iconLabel(id,label,icon){const node=root.getElementById(id);node.title=label;node.setAttribute('aria-label',label);const span=node.querySelector('.sr-label');if(span)span.textContent=label;if(icon&&node.querySelector('svg'))node.querySelector('svg').outerHTML=iconPaths[icon];}
         function updateVisualTransport(){const paused=media.paused&&!micStream;iconLabel('visual-pause',paused?tr('play'):tr('pause'),paused?'play':'pause');iconLabel('fullscreen-play',paused?tr('play'):tr('pause'),paused?'play':'pause');}
-        function setMicLabel(){iconLabel('visual-mic',micStream?(lang==='en'?'Stop Mic':'停止麦克风'):(lang==='en'?'Microphone':'麦克风'));root.getElementById('visual-mic').setAttribute('aria-pressed',String(!!micStream));}
+        function setMicLabel(){for(const id of ['visual-mic','fullscreen-mic','rail-mic']){const button=root.getElementById(id);if(!button.dataset.micGlyph){button.querySelector('svg').outerHTML="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"2.5\" width=\"6\" height=\"12.5\" rx=\"3\" fill=\"currentColor\"/><path d=\"M6 10.5V12a6 6 0 0 0 12 0v-1.5M12 18v3m-4 0h8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";button.dataset.micGlyph='true';}iconLabel(id,micStream?(lang==='en'?'Stop Mic':'停止麦克风'):(lang==='en'?'Microphone':'麦克风'));root.getElementById(id).setAttribute('aria-pressed',String(!!micStream));}}
         function wakeVisualControls(){if(visualManualHidden)return;p.classList.remove('visual-chrome-idle');clearTimeout(visualIdleTimer);if((p.dataset.layout==='visual'||miniVisualOpen)&&!isFullscreen()&&welcome.hidden&&!p.classList.contains('show-playlist'))visualIdleTimer=setTimeout(()=>{if(!root.getElementById('visual-actions').matches(':hover')&&!root.getElementById('visual-actions').contains(root.activeElement))p.classList.add('visual-chrome-idle');},2800);}
         main.addEventListener('pointermove',wakeVisualControls);main.addEventListener('pointerdown',wakeVisualControls);main.addEventListener('focusin',wakeVisualControls);
         media.addEventListener('play',wakeVisualControls);media.addEventListener('pause',wakeVisualControls);
@@ -471,7 +477,7 @@
         root.getElementById('visual-pause').addEventListener('click',()=>micStream?stopMicrophone():media.paused?p.play():p.pause());
         root.getElementById('visual-presets').addEventListener('click',()=>showSide('visual',!p.classList.contains('show-playlist')));
         root.getElementById('visual-full').addEventListener('click',()=>fullscreenButton.click());
-        root.getElementById('visual-mic').addEventListener('click',()=>micStream?stopMicrophone():startMicrophone());
+        for(const id of ['visual-mic','fullscreen-mic','rail-mic'])root.getElementById(id).addEventListener('click',()=>micStream?stopMicrophone():startMicrophone());root.getElementById('fullscreen-add').addEventListener('click',()=>f.click());
         root.getElementById('visual-hide').addEventListener('click',()=>{visualManualHidden=true;showSide(sideMode,false);clearTimeout(visualIdleTimer);root.activeElement?.blur();p.classList.add('visual-chrome-idle');});
         root.getElementById('fullscreen-hide').addEventListener('click',()=>{fullscreenManualHidden=true;setPresetMenu(false);clearTimeout(idleTimer);root.activeElement?.blur();keyboardMode=false;content.classList.add('visual-idle');});
         document.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='h'&&!event.composedPath().some(n=>n instanceof Element&&n.matches('input,textarea,select'))){if(isFullscreen()){if(content.classList.contains('visual-idle')){fullscreenManualHidden=false;showChrome();}else root.getElementById('fullscreen-hide').click();}else if(p.dataset.layout==='visual'||miniVisualOpen){if(p.classList.contains('visual-chrome-idle')){visualManualHidden=false;wakeVisualControls();}else root.getElementById('visual-hide').click();}}});
@@ -524,7 +530,7 @@
             if (!infoDialog.open && !event.composedPath().some(node => node instanceof Element && node.matches('button, select, input, a, dialog, #welcome, #fullscreen-tools, #preset-menu'))) fullscreenButton.click();
         });
         fullscreenExit.addEventListener('click', () => fullscreenButton.click());
-        fullscreenPlay.addEventListener('click', () => media.paused ? p.play() : p.pause());
+        fullscreenPlay.addEventListener('click', () => micStream?stopMicrophone():media.paused ? p.play() : p.pause());
         document.addEventListener('keydown', event => {
             if (event.key === 'Tab' && isFullscreen()) { fullscreenManualHidden=false;keyboardMode = true; showChrome(); }
             if(event.key==='Tab'&&(p.dataset.layout==='visual'||miniVisualOpen)){visualManualHidden=false;wakeVisualControls();}
@@ -547,17 +553,24 @@
         for (const event of ['play', 'pause', 'ended']) media.addEventListener(event, () => { updateTrack(); showChrome(); });
         updateTrack();
 
+        root.getElementById('status-close').addEventListener('click',()=>notify(''));
         function notify(message, error = false) {
-            status.textContent = message;
+            root.getElementById('status-message').textContent=message;root.getElementById('status-caption').textContent=error?(lang==='en'?'MilkDrop Player — Notice':'MilkDrop Player — 提示'):'MilkDrop Player';
             status.hidden = !message;
             status.classList.toggle('error', error);
             showChrome();
         }
 
         let presets = {}, presetGroups = {}, activePreset = "", convertedPresets = {};
+        let md3Mode=false,md3Engine=null,md3Pending=null,md3Textures=[];
+        let wmpMode=false,wmpEngine=null,wmpSource=null,wmpLevel=null,wmpLoad=null,wmpFrameTime=0;
         let nativeMode=false,nativeReady=false,nativeInit=null,nativeBroken=false,nativeTicket=0,lastConverted="",nativeAudio=null;
         const nativeEngine=window.MilkdropWebEngine;
         const rawExample=(fields)=>({native:true,text:"[preset00]\n"+fields.join("\n")+"\n"});
+        const favoriteKey='milkdrop-favorites-v1';let favorites=new Map();try{const saved=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(Array.isArray(saved))for(const entry of saved)if(entry&&typeof entry.name==='string')favorites.set(entry.name,entry);}catch{}
+        function saveFavorites(){try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites.values()]));return true;}catch{notify(lang==='en'?'Browser storage unavailable. Export your favorites.':'浏览器存储不可用，请导出收藏。',true);return false;}}
+        function updateFavoriteButton(){const b=root.getElementById('preset-favorite');const yes=favorites.has(activePreset);b.textContent=yes?'★':'☆';b.setAttribute('aria-pressed',String(yes));b.disabled=!activePreset;b.title=(yes?(lang==='en'?'Remove favorite':'取消收藏'):(lang==='en'?'Add favorite':'收藏当前预设'));b.setAttribute('aria-label',b.title);}
+        function toggleFavorite(){if(!activePreset||!presets[activePreset])return;if(favorites.has(activePreset))favorites.delete(activePreset);else{const item=presets[activePreset];favorites.set(activePreset,{name:activePreset,...(item.md3&&!Object.hasOwn(window.Milkdrop3Presets||{},activePreset)?{text:item.text,format:'milk2'}:item.native&&(Object.hasOwn(presetGroups.local||{},activePreset)||Object.hasOwn(presetGroups.stock||{},activePreset))?{text:item.text}:{})});}saveFavorites();populatePresets();}
         const nativePresets={
             "Built-in - Silver waveform":rawExample(["fDecay=0.965","zoom=1.012","rot=0.013","nWaveMode=7","fWaveAlpha=0.85","fWaveScale=1.1","bWaveThick=1","bAdditiveWaves=1","wave_r=0.65","wave_g=0.85","wave_b=1","per_frame_1=rot=0.012+0.014*sin(time*0.55);zoom=1.008+0.012*bass;"]),
             "Built-in - Blue spiral":rawExample(["fDecay=0.98","zoom=1.025","rot=0.035","nWaveMode=0","fWaveAlpha=0.8","bAdditiveWaves=1","wave_r=0.2","wave_g=0.55","wave_b=1","per_frame_1=rot=0.03+0.015*sin(time*0.45);zoom=1.02+0.015*bass;wave_g=0.55+0.15*sin(time);"])
@@ -568,10 +581,11 @@
             }
             const packs=window.milkdropClassicPacks || {};
             const base=butterchurnPresets.getPresets();
+            const windows=Object.fromEntries((window.WmpLegacyCatalog||[]).map(e=>['WMP / '+e.group+' - '+e.name,{wmp:true,...e}]));
             convertedPresets=Object.assign({},base,packs.Extra,packs.Extra2,packs.MD1);
-            presetGroups={MD1:{...packs.MD1},stock:{},base:{...base},Extra:{...packs.Extra,...packs.Extra2},local:{...nativePresets}};
+            presetGroups={MD1:{...packs.MD1},stock:{},base:{...base},Extra:{...packs.Extra,...packs.Extra2},windows:{...windows,...nativePresets},md3:{...(window.Milkdrop3Presets||{})},local:{},favorites:{},other:{}};
             // A preset may have both a converted and original implementation.
-            presets=Object.assign({},convertedPresets,nativePresets);
+            presets=Object.assign({},convertedPresets,nativePresets,windows,presetGroups.md3,window.OtherMilkdropPresets||{});
             if(window.localMilkdropLibrary){
                 const local=window.localMilkdropLibrary;
                 for(const [name,text] of local.items){if(/^\s*\[preset\d+\]/im.test(text)){const key=addRawPreset(name,text);presetGroups.stock[key]=presets[key];delete presetGroups.local[key];}}
@@ -583,6 +597,7 @@
             const classic = Object.keys(presetGroups.MD1 || {});
             activePreset = classic.find(name => /^_?geiss\b/i.test(name)) || classic[0] || Object.keys(presets)[0];
             lastConverted=activePreset;
+            for(const entry of favorites.values())restoreFavoritePreset(entry);
             populatePresets();
         } catch (error) {
             sel.replaceChildren(new Option(tr('unavailable'), ''));
@@ -590,14 +605,16 @@
             notify(lang==='en'?"MilkDrop dependencies failed to load. Media playback is still available; check the vendor folder.":'可视化依赖加载失败，仍可正常播放媒体。请检查 vendor 文件夹。', true);
         }
 
-        function populatePresets() {
+        function updateLibraryDescription(){const data={"MD1":["MilkDrop 1 · 早期经典 Winamp 预设，保留原作者名称。","MilkDrop 1 · Early classic Winamp presets, original author names retained."],"stock":["MilkDrop 1/2 · Winamp 原版文件及纹理，下载后导入。","MilkDrop 1/2 · Original Winamp files and textures; download and import."],"base":["MilkDrop 2 · Butterchurn 精选移植预设。","MilkDrop 2 · Curated Butterchurn ports."],"Extra":["MilkDrop 2 · 社区扩展收藏。","MilkDrop 2 · Community expansion packs."],"windows":["WMP 7–12 及扩展 · 经典 Windows 效果移植，已筛选可见画面。","WMP 7–12 and extensions · Screened legacy visualization ports."],"md3":["MilkDrop 3 · Lactea WebGPU，M0Rf30 双预设，支持 .milk2。","MilkDrop 3 · Lactea WebGPU, M0Rf30 double presets (.milk2)."],"local":["本次导入的 .milk 预设。","Imported .milk presets in this session."],"favorites":["浏览器收藏，支持 JSON 导入导出。","Browser favorites; import or export JSON."],"other":["MilkDrop 2 · M0Rf30 原创扩展及其他未归类预设。","Presets not covered by other libraries."],"all":["所有可用预设，包含不同引擎。","All available presets across engines."]};root.getElementById("library-description").textContent=(data[presetPack.value]||data.all)[lang==="en"?1:0];}
+        function populatePresets() {const categorized=new Set(Object.entries(presetGroups).filter(([k])=>k!=="other"&&k!=="favorites").flatMap(([,v])=>Object.keys(v)));presetGroups.other=Object.fromEntries(Object.entries(presets).filter(([n])=>!categorized.has(n)));updateLibraryDescription();
+            root.getElementById('stock-help').hidden=presetPack.value!=='stock';root.getElementById('favorite-tools').hidden=presetPack.value!=='favorites';root.getElementById('preset-advanced').hidden=!['stock','local','md3'].includes(presetPack.value);presetGroups.favorites=Object.fromEntries([...favorites.keys()].filter(n=>Object.hasOwn(presets,n)).map(n=>[n,presets[n]]));
             const collection = presetPack.value === 'all' ? presets : (presetGroups[presetPack.value] || {});
             const query = presetSearch.value.trim().toLowerCase();
             const names = Object.keys(collection).sort((a,b)=>a.localeCompare(b)).filter(name=>name.toLowerCase().includes(query));
             sel.replaceChildren(...names.map(name=>new Option(name,name)));
-            presetList.replaceChildren(...names.map(name => {const row=document.createElement('button');row.type='button';row.className='preset-row';row.setAttribute('role','option');row.dataset.name=name;row.title=name;row.textContent=name;row.setAttribute('aria-selected',String(name===activePreset));row.addEventListener('click',()=>{sel.value=name;sel.dispatchEvent(new Event('change'));});return row;}));
+            presetList.replaceChildren(...names.map(name => {const row=document.createElement('button');row.type='button';row.className='preset-row';row.setAttribute('role','option');row.dataset.name=name;row.title=name;row.textContent=(favorites.has(name)?'★  ':'')+name;row.setAttribute('aria-selected',String(name===activePreset));row.addEventListener('click',()=>{sel.value=name;sel.dispatchEvent(new Event('change'));});return row;}));
             sel.selectedIndex = names.indexOf(activePreset);
-            sel.disabled = !names.length;
+            sel.disabled = !names.length;for(const id of ['preset-random','visual-random','fullscreen-random'])root.getElementById(id).disabled=!names.some(n=>n!==activePreset);updateFavoriteButton();
             presetCount.textContent = names.length + tr('items');
             presetToggle.title = activePreset || 'MilkDrop';
             currentPresetLabel.textContent = activePreset || '—';
@@ -616,6 +633,7 @@
         });
         root.getElementById('import-presets').addEventListener('click',()=>root.getElementById('preset-files').click());
         function canonicalPreset(name){return name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
+        function restoreFavoritePreset(item){if(!item||typeof item.name!=='string'||!item.name||item.name.length>512||Object.hasOwn(presets,item.name)||typeof item.text!=='string'||item.text.length>2097152)return;if(item.format==='milk2'){const p={md3:true,text:item.text};presets[item.name]=p;presetGroups.md3[item.name]=p;}else if(/^\s*\[preset\d+\]/im.test(item.text))addRawPreset(item.name,item.text);}
         function addRawPreset(name,text) {
             const match=Object.keys(convertedPresets).find(key=>canonicalPreset(key)===canonicalPreset(name));
             const key=match||name;
@@ -628,10 +646,10 @@
         }
         async function importPresetFiles(event){
             const input=event.currentTarget, files=[...input.files], images=files.filter(f=>/\.(png|jpe?g)$/i.test(f.name));let count=0;
-            if(images.length&&nativeEngine)nativeEngine.embeddedTextures(images);
-            for(const file of files){if(!/\.milk$/i.test(file.name)||file.size>2*1024*1024)continue;try{const text=await file.text();if(!/^\s*\[preset\d+\]/im.test(text))continue;const key=addRawPreset(file.name.slice(0,-5),text);if(/(?:^|\/)Milkdrop-Original\//i.test(file.webkitRelativePath||'')){presetGroups.stock[key]=presets[key];delete presetGroups.local[key];const option=presetPack.querySelector('[value=stock]');option.hidden=false;option.disabled=false;}count++;}catch{}}
+            if(images.length&&nativeEngine)nativeEngine.embeddedTextures(images);for(const file of images){if(file.size>20*1024*1024)continue;const bytes=new Uint8Array(await file.arrayBuffer());md3Textures.push([file.name,bytes]);if(md3Engine)try{md3Engine.texture(file.name,bytes);}catch{}}
+            for(const file of files){if(/\.milk2$/i.test(file.name)&&file.size<=2*1024*1024){const text=await file.text();const name=file.name.replace(/\.milk2$/i,'');if(!Object.hasOwn(presets,name)){const item={md3:true,text};presets[name]=item;presetGroups.md3[name]=item;count++;}continue;}if(!/\.milk$/i.test(file.name)||file.size>2*1024*1024)continue;try{const text=await file.text();if(!/^\s*\[preset\d+\]/im.test(text))continue;const key=addRawPreset(file.name.slice(0,-5),text);if(/(?:^|\/)Milkdrop-Original\//i.test(file.webkitRelativePath||'')){presetGroups.stock[key]=presets[key];delete presetGroups.local[key];const option=presetPack.querySelector('[value=stock]');option.hidden=false;option.disabled=false;}count++;}catch{}}
             input.value='';
-            if(count){presetPack.value='all';presetSearch.value='';populatePresets();}
+            if(count){presetPack.value=files.some(f=>/\.milk2$/i.test(f.name))?'md3':files.some(f=>/(?:^|\/)Milkdrop-Original\//i.test(f.webkitRelativePath||''))?'stock':'all';presetSearch.value='';populatePresets();}
             notify(lang==='en'?('Imported '+count+' presets and '+images.length+' textures. Files stay in this session.'):('已导入 '+count+' 个预设及 '+images.length+' 张纹理；仅在本次会话中保留。'));
         }
         root.getElementById('preset-files').addEventListener('change',importPresetFiles);
@@ -648,6 +666,12 @@
         }
         root.getElementById('preset-prev').addEventListener('click',()=>stepPreset(-1));
         root.getElementById('preset-next').addEventListener('click',()=>stepPreset(1));
+        function randomPreset(){const names=[...sel.options].map(o=>o.value).filter(n=>n!==activePreset);if(!names.length)return;sel.value=names[Math.floor(Math.random()*names.length)];sel.dispatchEvent(new Event('change'));}
+        for(const id of ['preset-random','visual-random','fullscreen-random'])root.getElementById(id).addEventListener('click',randomPreset);
+        root.getElementById('preset-favorite').addEventListener('click',toggleFavorite);
+        root.getElementById('favorite-export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({format:'milkdrop-favorites',version:1,items:[...favorites.values()]},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='milkdrop-favorites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+        root.getElementById('favorite-import').addEventListener('click',()=>root.getElementById('favorite-file').click());root.getElementById('favorite-file').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file||file.size>20*1024*1024)throw Error('size');const data=JSON.parse(await file.text());if(data.format!=='milkdrop-favorites'||data.version!==1||!Array.isArray(data.items)||data.items.length>4000)throw Error('format');let count=0;for(const item of data.items){if(!item||typeof item.name!=='string'||!item.name||item.name.length>512||favorites.has(item.name))continue;const entry={name:item.name};if(typeof item.text==='string'&&item.text.length<=2097152&&(item.format==='milk2'||/^\s*\[preset\d+\]/im.test(item.text))){entry.text=item.text;if(item.format==='milk2')entry.format='milk2';restoreFavoritePreset(entry);}favorites.set(item.name,entry);count++;}saveFavorites();presetPack.value='favorites';presetSearch.value='';populatePresets();notify(lang==='en'?'Imported '+count+' favorites':'已导入 '+count+' 项收藏');}catch{notify(lang==='en'?'Invalid favorites file.':'收藏文件无效。',true);}finally{root.getElementById('favorite-file').value='';}});
+        window.addEventListener('storage',e=>{if(e.key!==favoriteKey)return;try{const data=JSON.parse(e.newValue||'[]');if(!Array.isArray(data))return;favorites=new Map(data.filter(x=>x&&typeof x.name==='string').map(x=>[x.name,x]));for(const item of favorites.values())restoreFavoritePreset(item);populatePresets();}catch{}});
         function resizeVisualizer() {
             sizeFrame = 0;
             const nextWidth = Math.max(1, Math.round(content.clientWidth));
@@ -657,7 +681,7 @@
             width = nextWidth;
             height = nextHeight;
             canvas.width = width;
-            canvas.height = height;
+            canvas.height = height;if(md3Engine)md3Engine.resize(width,height);if(wmpEngine)wmpEngine.resize(width,height);
             if (visualizer) {
                 visualizer.setRendererSize(width, height);
                 // Butterchurn 2.6.7 resamples the old feedback texture on resize.
@@ -681,7 +705,7 @@
                         gl.clearColor(...color);
                         gl.colorMask(...mask);
                         if (scissor) gl.enable(gl.SCISSOR_TEST);
-                        if (!nativeMode && shouldRender()) visualizer.render();
+                        if (!nativeMode && !wmpMode && !md3Mode && shouldRender()) visualizer.render();
                     }
                 }
             }
@@ -694,17 +718,17 @@
         resizeVisualizer();
 
         function shouldRender() {
-            return (nativeMode ? nativeReady : visualizer) && !visualizerFailed && (p.dataset.layout!=='mini'||miniVisualOpen||isFullscreen()) && !p.classList.contains('window-collapsed') &&
+            return (md3Mode ? md3Engine : wmpMode ? wmpEngine : nativeMode ? nativeReady : visualizer) && !visualizerFailed && (p.dataset.layout!=='mini'||miniVisualOpen||isFullscreen()) && !p.classList.contains('window-collapsed') &&
                 !document.hidden && p.classList.contains('audio-mode');
         }
         function render() {
             animation = 0;
             if (!shouldRender()) return;
             try {
-                if(nativeMode) nativeEngine.embeddedRender(performance.now()); else visualizer.render();
+                if(md3Mode){md3Engine.render(performance.now());}else if(wmpMode){const now=performance.now();if(now-wmpFrameTime>=32){wmpFrameTime=now;wmpSource.fill(wmpLevel);wmpLevel.state=micStream||!media.paused?2:1;wmpEngine.render(wmpLevel);wmpEngine.present();}}else if(nativeMode) nativeEngine.embeddedRender(performance.now()); else visualizer.render();
                 animation = requestAnimationFrame(render);
             } catch (error) {
-                if(nativeMode){fallbackNative(error);return;}
+                if(md3Mode){showMd3(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'MilkDrop 3 rendering failed; restored MilkDrop.':'MilkDrop 3 渲染失败，已恢复经典效果。',true);return;}if(wmpMode){showWmp(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'WMP effect failed; restored MilkDrop.':'Windows 效果渲染失败，已恢复 MilkDrop。',true);return;}if(nativeMode){fallbackNative(error);return;}
                 visualizerFailed = true;
                 canvas.hidden = true;
                 notify(lang==='en'?"MilkDrop rendering failed; media playback will continue.":'可视化渲染失败，媒体播放将继续。', true);
@@ -737,10 +761,15 @@
             sel.value=name;
             presetToggle.title=name;
             currentPresetLabel.textContent=name;
-            currentPresetLabel.title=name;
+            currentPresetLabel.title=name;updateFavoriteButton();for(const id of ['preset-random','visual-random','fullscreen-random'])root.getElementById(id).disabled=![...sel.options].some(o=>o.value!==activePreset);
             for(const row of presetList.children)row.setAttribute('aria-selected',String(row.dataset.name===name));
             scrollActivePreset();
         }
+        function showMd3(enabled){md3Mode=enabled;md3Engine?.setActive(enabled);p.classList.toggle('md3-renderer',enabled);syncRendering();}
+        async function activateMd3(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{if(!md3Engine){md3Pending||=Milkdrop3Adapter.create(md3Canvas,audioContext,analysisBus,width,height).then(engine=>{md3Engine=engine;for(const [name,bytes] of md3Textures)try{engine.texture(name,bytes);}catch{}return engine;}).finally(()=>md3Pending=null);await md3Pending;}if(ticket!==nativeTicket)return;md3Engine.resize(width,height);md3Engine.load(preset.text,name+'.'+(preset.extension||'milk2'));md3Engine.render(performance.now());nativeEngine?.embeddedCancel();showWmp(false);showNative(false);updatePresetName(name);showMd3(true);notify('');}catch(error){if(ticket!==nativeTicket)return;console.warn('MilkDrop 3:',error);showMd3(false);if(lastConverted)await activatePreset(lastConverted);notify((lang==='en'?'MilkDrop 3 could not start. Audio continues. ':'MilkDrop 3 无法启动，音乐仍可播放。 ')+((error.code==='GPU'||!navigator.gpu)?(lang==='en'?'Enable browser hardware acceleration and use a WebGPU-capable browser.':'请开启浏览器硬件加速，并使用支持 WebGPU 的浏览器。'):(location.protocol==='file:'?(lang==='en'?'Open with the local server or the HTTPS demo.':'请使用本地服务器或 HTTPS 在线版打开。'):(lang==='en'?'Graphics initialization failed; try refreshing.':'图形引擎初始化失败，请刷新重试。'))),true);}}
+        function showWmp(enabled){wmpMode=enabled;p.classList.toggle('wmp-renderer',enabled);syncRendering();}
+        function loadWmp(){if(window.WmpLegacy)return Promise.resolve(window.WmpLegacy);return wmpLoad||=(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='vendor/wmp-legacy-engine.js';script.onload=()=>window.WmpLegacy?resolve(window.WmpLegacy):reject(Error('WMP engine missing'));script.onerror=()=>reject(Error('WMP engine failed to load'));document.head.append(script);})).catch(e=>{wmpLoad=null;throw e;});}
+        async function activateWmp(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{const w=await loadWmp();if(ticket!==nativeTicket)return;nativeEngine?.embeddedCancel();if(!wmpSource){wmpSource=w.createAnalyserSource({context:audioContext});analysisBus.connect(wmpSource.input);wmpLevel=w.makeLevel();}const version=/\(WMP (\d+)/.exec(preset.name);wmpSource.setBuild('wmp'+(version?version[1]:12));if(wmpEngine?.kind===preset.vis)wmpEngine.setPreset(preset.preset);else wmpEngine=w.createEngine(preset.vis,wmpCanvas,{preset:preset.preset,scale:'original'});wmpEngine.resize(width,height);showNative(false);wmpFrameTime=0;updatePresetName(name);showWmp(true);notify('');}catch(error){if(ticket!==nativeTicket)return;showWmp(false);console.warn('WMP activation:',error);if(lastConverted)await activatePreset(lastConverted);notify(lang==='en'?'WMP effect could not start.':'Windows 效果启动失败。',true);}}
         function showNative(enabled){
             nativeMode=enabled;
             p.classList.toggle('native-renderer',enabled);
@@ -762,6 +791,10 @@
         async function activatePreset(name){
             const preset=presets[name];if(!preset||visualizerFailed)return;
             const ticket=++nativeTicket;
+            if(preset.md3){await activateMd3(preset,name,ticket);return;}
+            if(md3Mode)showMd3(false);
+            if(preset.wmp){await activateWmp(preset,name,ticket);return;}
+            if(wmpMode)showWmp(false);
             if(!preset.native){
                 nativeEngine?.embeddedCancel();
                 try{if(visualizer)visualizer.loadPreset(preset,1.5);lastConverted=name;updatePresetName(name);showNative(false);notify('');}
@@ -828,7 +861,7 @@
                         width, height, pixelRatio: 1, textureSize: 1024
                     });
                     visualizer.connectAudio(analysisBus);
-                    if(presets[activePreset]?.native){if(convertedPresets[lastConverted])visualizer.loadPreset(convertedPresets[lastConverted],0);void activatePreset(activePreset);}
+                    if(presets[activePreset]?.native||presets[activePreset]?.wmp||presets[activePreset]?.md3){if(convertedPresets[lastConverted])visualizer.loadPreset(convertedPresets[lastConverted],0);void activatePreset(activePreset);}
                     else if(presets[activePreset])visualizer.loadPreset(presets[activePreset],0);
                 }
                 syncRendering();
@@ -914,13 +947,13 @@
             if (fullscreen && !wasFullscreen) {
                 beforeFullscreenMode = sideMode;
                 beforeFullscreenOpen = p.classList.contains('show-playlist');
-                fullscreenTools.prepend(presetGroup);
+                fullscreenTools.insertBefore(presetGroup,root.getElementById('fullscreen-random'));
                 content.append(presetMenu);presetMenu.classList.add('fullscreen-preset-panel');
                 presetMenu.hidden = true;
                 presetToggle.setAttribute('aria-expanded','false');
                 fullscreenTools.hidden = false;
             } else if (!fullscreen && wasFullscreen) {
-                fullscreenTools.prepend(presetGroup);
+                fullscreenTools.insertBefore(presetGroup,root.getElementById('fullscreen-random'));
                 presetMenu.classList.remove('fullscreen-preset-panel');sidePanel.append(presetMenu);
                 fullscreenTools.hidden = true;
                 showSide(beforeFullscreenMode,beforeFullscreenOpen);
@@ -942,8 +975,14 @@
             p.addToPlaylist({src,audio_only:item.audio!==false,metadata:{title:String(item.title||new URL(src).pathname.split('/').pop()||'Media')}});
             welcome.hidden=true;return true;
         }
+        const playlistKey='playlist-v1:'+location.pathname+(query.has('embed')?':embed:'+requestedMode:':page');
+        let playlistBusy=false;
+        async function savePlaylist(){if(playlistBusy)return false;playlistBusy=true;try{const items=p.playlistSnapshot().map(item=>{const blob=mediaFiles.get(item.src);return {title:item.title,audio:item.audio,blob:blob||null,src:blob?null:item.src};}).filter(item=>item.blob||/^https?:\/\//i.test(item.src||''));await MilkdropLocal.put(playlistKey,{items,index:p.currentPlaylistIndex});notify(lang==='en'?'Saved '+items.length+' tracks in this browser.':'已在本浏览器保存 '+items.length+' 首媒体。');return true;}catch(error){notify(lang==='en'?'Unable to save playlist (storage unavailable or full).':'无法保存播放列表，浏览器存储不可用或已满。',true);return false;}finally{playlistBusy=false;}}
+        async function clearSavedPlaylist(){if(playlistBusy)return false;playlistBusy=true;try{await MilkdropLocal.remove(playlistKey);if(micStream)stopMicrophone();p.pause();p.clearPlaylist();for(const url of objectURLs)URL.revokeObjectURL(url);objectURLs.clear();mediaFiles.clear();welcome.hidden=false;notify(lang==='en'?'Playlist cleared.':'播放列表已清空。');return true;}catch{notify(lang==='en'?'Could not clear saved playlist.':'无法清空已保存的列表。',true);return false;}finally{playlistBusy=false;}}
+        async function restorePlaylist(){try{const saved=await MilkdropLocal.get(playlistKey);if(!saved||!Array.isArray(saved.items)||p.playlistSnapshot().length)return;for(const item of saved.items){let src=item.src;if(item.blob instanceof Blob){src=URL.createObjectURL(item.blob);objectURLs.add(src);mediaFiles.set(src,item.blob);}else if(!/^https?:\/\//i.test(src||''))continue;p.addToPlaylist({src,audio_only:item.audio!==false,metadata:{title:String(item.title||'Media')}});}if(p.playlistSnapshot().length){p.currentPlaylistIndex=Math.min(Math.max(0,Number(saved.index)||0),p.playlistSnapshot().length-1);p.pause();welcome.hidden=true;}}catch(error){console.warn('Playlist restore:',error);}}
+        root.getElementById('playlist-save').addEventListener('click',savePlaylist);root.getElementById('playlist-clear').addEventListener('click',()=>{if(confirm(lang==='en'?'Clear current and saved playlist?':'清空当前及已保存的播放列表？'))void clearSavedPlaylist();});
         const api={
-            setTheme,addSource,play:()=>p.play(),pause:()=>p.pause(),next:()=>p.toNextMedia(),previous:()=>p.toPrevMedia(),seek:t=>{if(Number.isFinite(t))p.currentTime=Math.max(0,t);},
+            setTheme,addSource,savePlaylist,clearPlaylist:clearSavedPlaylist,randomPreset,play:()=>p.play(),pause:()=>p.pause(),next:()=>p.toNextMedia(),previous:()=>p.toPrevMedia(),seek:t=>{if(Number.isFinite(t))p.currentTime=Math.max(0,t);},
             setVolume:v=>{if(Number.isFinite(v))media.volume=Math.max(0,Math.min(1,v));},
             setPreset:name=>activatePreset(String(name)),getPresets:()=>Object.keys(presets).sort(),getState:()=>({paused:media.paused,time:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,preset:activePreset,layout:p.dataset.layout,theme:currentTheme}),
             openPresets:()=>showSide('visual',true)
@@ -959,7 +998,7 @@
         if(query.has('preset') && Object.hasOwn(presets,query.get('preset')))void activatePreset(query.get('preset'));
         if(query.has('src')){try{addSource({src:query.get('src'),title:query.get('title'),audio:query.get('media')!=='video'});}catch(error){notify(error.message,true);}}
         applyLanguage();
-        applyLayout();
+        applyLayout();if(!query.has('src')&&(!query.has('embed')||requestedMode==='full'))void restorePlaylist();
         if(window.parent!==window)window.parent.postMessage({type:'milkdrop:ready'},'*');
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();
@@ -978,7 +1017,7 @@
             resizeObserver.disconnect();
             classObserver.disconnect();
             for (const url of objectURLs) URL.revokeObjectURL(url);
-            nativeEngine?.embeddedDispose();
+            nativeEngine?.embeddedDispose();md3Engine?.dispose();
             if (audioContext) audioContext.close().catch(() => {});
         });
     });

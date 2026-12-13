@@ -1,3 +1,4 @@
+import './render-docs.mjs';
 import { cp, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { root, distributionFiles } from './files.mjs';

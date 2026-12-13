@@ -69,3 +69,19 @@ The optional `player-theme.js` palette engine contains color-adjustable copies o
 ### iro.js 5.5.2
 
 Unmodified color picker by James Daniel, MPL-2.0. License: vendor/LICENSE-iro. Corresponding source: https://github.com/jaames/iro.js/tree/v5.5.2 (or the package repository at https://github.com/jaames/iro.js). Distributed locally; no CDN requests are required.
+
+## WMP legacy visualizers (ported)
+
+Ryan Circelli, https://github.com/ryancircelli/wmp-legacy-visualizers, revision cc79d5f28640d6c00926e9a90c039f645f59b03f. The upstream implementation is MIT except its Goom subsystem (LGPL-2.1-only). The original visual designs remain their authors’ work; some image assets and TwistedPixel scripts are recreated by upstream. See vendor/LICENSE-wmp-legacy and vendor/LICENSE-wmp-goom. The engine is loaded only when a WMP effect is selected. The upstream source at the pinned revision and the adapter build recipe are needed for redistribution review. This is a local integration, not a claim of independent byte-exact verification or clearance to redistribute all original artwork.
+
+## Lactea
+
+M0Rf30, https://github.com/M0Rf30/lactea (MIT OR Apache-2.0), with additional third-party notices in vendor/lactea/THIRD_PARTY_NOTICES.md. Local development uses the public upstream browser deployment JS/WASM retrieved 2026-12-13; exact deployed build revision has not been independently verified against the cloned source revision cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac. The six .milk2 examples are from that source checkout. See vendor/manifest.json for checksums and docs/MD3.md for scope. Public release needs source/artifact provenance verification.
+
+## WMP corresponding source
+
+[Source archive](vendor/wmp-legacy-source.zip) and [rebuild adapter](vendor/wmp-legacy-rebuild.ts) are provided. See [rebuild instructions](docs/WMP_LEGACY.md) for replacing the separately loaded engine. Original visual design rights and wmp-svg authorization remain unresolved.
+
+## M0Rf30 additional presets
+
+Nine original MilkDrop 2 presets from https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a , MIT, copyright 2026 Gianluca Boiano. Unmodified preset text packaged in the catalog. License: vendor/lactea/LICENSE-M0Rf30-presets.

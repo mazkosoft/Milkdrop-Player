@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Third-party notices / 鸣谢与许可 · MilkDrop Player</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="docs.css"></head><body><header><a class="brand" href="index.html"><img src="logo.svg" alt="">MilkDrop Player</a><nav><a href="examples.html">Components</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy</a></nav></header><main><div class="window"><div class="titlebar">Third-party notices / 鸣谢与许可</div><article><h1>Third-party notices</h1>
+<p>The root MIT license applies only to original contributions owned by Mazko. It does not relicense the following third-party components. Keep this file and the notices below in redistributed copies.</p>
+<h2>DavidJCobb / wmp-svg</h2>
+<ul>
+<li>Project: <a href="https://github.com/DavidJCobb/wmp-svg">https://github.com/DavidJCobb/wmp-svg</a></li>
+<li>Author credited by upstream: DavidJCobb.</li>
+<li>Reviewed revision: <code>84df38f3cebcc0d6d34547b60afd1beb5dbec3d7</code>.</li>
+<li>Files: <code>wmplayer.js</code>, <code>wmplayer.playlist.js</code>, <code>wmplayer.slider.js</code>, <code>wmplayer.css</code>, <code>wmplayer.buttons.css</code>, <code>wmplayer.slider.css</code>, and all ten <code>spritesheet-*.svg</code> files.</li>
+<li>Local modifications: playlist layout and UI, fullscreen integration, playback promise handling, responsive styling, now-playing metadata, immersive controls, slider stylesheet URL normalization and related player integration. Some modifications predate this preparation.</li>
+<li>Permission status: unresolved. No explicit license was located in the reviewed tree. These files are not covered by Mazko's MIT grant. Resolve permission before public redistribution or deployment.</li>
+<li>Evidence and next steps: <a href="licensing.html">licensing review</a>, <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/provenance.json">per-file provenance</a>.</li>
+</ul>
+<h2>Butterchurn 2.6.7</h2>
+<ul>
+<li>Project: <a href="https://github.com/jberg/butterchurn">https://github.com/jberg/butterchurn</a></li>
+<li>Bundled file: <code>vendor/butterchurn.min.js</code>.</li>
+<li>License: MIT, copyright (c) 2013-2018 Jordan Berg, as stated in the upstream notice.</li>
+<li>Full notice: <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/LICENSE-butterchurn">vendor/LICENSE-butterchurn</a>.</li>
+<li>Bundle is preserved without local edits.</li>
+</ul>
+<h2>butterchurn-presets 2.4.7</h2>
+<ul>
+<li>Project: <a href="https://github.com/jberg/butterchurn-presets">https://github.com/jberg/butterchurn-presets</a></li>
+<li>Bundled file: <code>vendor/butterchurnPresets.min.js</code>.</li>
+<li>Package license: MIT, copyright (c) 2013-2018 Jordan Berg, as stated in the upstream notice.</li>
+<li>Full notice: <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/LICENSE-butterchurn-presets">vendor/LICENSE-butterchurn-presets</a>.</li>
+<li>The package provides 100 presets in this bundled version. The supplied package notice is preserved; this is not a new authorship claim over individual presets.</li>
+</ul>
+<p>Fixed download URLs and checksums are recorded in <code>vendor/manifest.json</code>.</p>
+<h2>Development tooling</h2>
+<p>Playwright and playwright-core 1.62.1 are development-only dependencies under Apache-2.0. Sources: <a href="https://github.com/microsoft/playwright">https://github.com/microsoft/playwright</a>. Installed packages include their own license/notice files. They are excluded from the player build. Dependency versions and integrity values are recorded in <code>package-lock.json</code>.</p>
+<p>Official GitHub Actions are pinned to full commit IDs in the workflows. They run in GitHub's CI environment and are not bundled into the player.</p>
+<h2>Names and media</h2>
+<p>Windows Media Player and Microsoft names are used to describe the visual inspiration. This is an independent project and does not claim Microsoft affiliation, endorsement or trademark rights.</p>
+<p>No commercial songs, videos, album covers or extracted Microsoft raster assets are added by this project preparation. Documentation screenshots show the real application playing a programmatically generated test tone. The WMP-inspired SVG assets retain the permission status described above.</p>
+<h2>UI design reference</h2>
+<p>The Aero layout was visually informed by <a href="https://github.com/Ingan121/WMPotify">Ingan121/WMPotify</a>. No WMPotify resources, compiled theme, screenshots or source snippets are bundled. See <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/DESIGN_REFERENCE.md">design reference</a>.</p>
+<h2>Classic MilkDrop preset packs</h2>
+<p><code>vendor/milkdropClassicPacks.js</code> packages the MD1, Extra and Extra2 converted presets from butterchurn-presets 2.4.7, with author names retained. The package MIT license is in <code>vendor/LICENSE-butterchurn-presets</code>; individual community preset terms may differ. Source: <a href="https://github.com/jberg/butterchurn-presets">https://github.com/jberg/butterchurn-presets</a>. Original MilkDrop by Ryan Geiss.</p>
+<h2>Embedded media artwork</h2>
+<p>jsmediatags 3.9.7, BSD-3-Clause license (<code>vendor/LICENSE-jsmediatags</code>), <a href="https://github.com/aadsm/jsmediatags">https://github.com/aadsm/jsmediatags</a>. Reads embedded artwork from local ID3, MP4 and FLAC tags.</p>
+<h2>7.css</h2>
+<p>7.css 0.21.1 by khang-nd, MIT. <a href="https://github.com/khang-nd/7.css">https://github.com/khang-nd/7.css</a>. The unmodified scoped distribution and its license are retained in <code>vendor/7.scoped.css</code> and <code>vendor/LICENSE-7.css</code>. Used for Windows 7 dialog controls and caption buttons.</p>
+<h2>MilkDrop 2 Web (embedded adaptation)</h2>
+<p>Ryan Geiss / Nullsoft / Cockos. Source snapshot downloaded from <a href="https://www.geisswerks.com/milkdrop2web/">https://www.geisswerks.com/milkdrop2web/</a> . Web port and Geiss HDR portions Apache-2.0, MilkDrop 2.25c portions BSD-3-Clause, NS-EEL evaluator under its original license. Full original LICENSE.txt, MILKDROP-LICENSE.txt, NOTICE.txt, NS-EEL-LICENSE.txt and OUTPUTS.txt retained in vendor/md2web-source. Modified host integration, local-only texture handling and bundling are marked in source. The original community preset/texture archive is not bundled; raw .milk files and images may be imported by the user. Two simple original demonstration presets are provided. Individual third-party presets retain their own rights. Rebuild the bundle with <code>npm exec --package esbuild -- esbuild vendor/md2web-source/embedded-entry.js --bundle --format=iife --minify --legal-comments=inline --outfile=vendor/md2web-embedded.js</code>.</p>
+<h3>Color skin derivation</h3>
+<p>The optional <code>player-theme.js</code> palette engine contains color-adjustable copies of the original credited WMP SVG spritesheets. The underlying vector geometry, masks and gradient structure remain derived from the original assets; their upstream terms apply. No new redistribution permission is implied. The original files remain in place for the default skin.</p>
+<h3>iro.js 5.5.2</h3>
+<p>Unmodified color picker by James Daniel, MPL-2.0. License: vendor/LICENSE-iro. Corresponding source: <a href="https://github.com/jaames/iro.js/tree/v5.5.2">https://github.com/jaames/iro.js/tree/v5.5.2</a> (or the package repository at <a href="https://github.com/jaames/iro.js">https://github.com/jaames/iro.js</a>). Distributed locally; no CDN requests are required.</p>
+<h2>WMP legacy visualizers (ported)</h2>
+<p>Ryan Circelli, <a href="https://github.com/ryancircelli/wmp-legacy-visualizers">https://github.com/ryancircelli/wmp-legacy-visualizers</a>, revision cc79d5f28640d6c00926e9a90c039f645f59b03f. The upstream implementation is MIT except its Goom subsystem (LGPL-2.1-only). The original visual designs remain their authors’ work; some image assets and TwistedPixel scripts are recreated by upstream. See vendor/LICENSE-wmp-legacy and vendor/LICENSE-wmp-goom. The engine is loaded only when a WMP effect is selected. The upstream source at the pinned revision and the adapter build recipe are needed for redistribution review. This is a local integration, not a claim of independent byte-exact verification or clearance to redistribute all original artwork.</p>
+<h2>Lactea</h2>
+<p>M0Rf30, <a href="https://github.com/M0Rf30/lactea">https://github.com/M0Rf30/lactea</a> (MIT OR Apache-2.0), with additional third-party notices in vendor/lactea/THIRD_PARTY_NOTICES.md. Local development uses the public upstream browser deployment JS/WASM retrieved 2026-12-13; exact deployed build revision has not been independently verified against the cloned source revision cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac. The six .milk2 examples are from that source checkout. See vendor/manifest.json for checksums and docs/MD3.md for scope. Public release needs source/artifact provenance verification.</p>
+<h2>WMP corresponding source</h2>
+<p><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-source.zip">Source archive</a> and <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-rebuild.ts">rebuild adapter</a> are provided. See <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/WMP_LEGACY.md">rebuild instructions</a> for replacing the separately loaded engine. Original visual design rights and wmp-svg authorization remain unresolved.</p>
+<h2>M0Rf30 additional presets</h2>
+<p>Nine original MilkDrop 2 presets from <a href="https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a">https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a</a> , MIT, copyright 2026 Gianluca Boiano. Unmodified preset text packaged in the catalog. License: vendor/lactea/LICENSE-M0Rf30-presets.</p>
+</article></div><footer><a href="examples.html">← Back to components / 返回组件展示</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player">GitHub</a></footer></main></body></html>

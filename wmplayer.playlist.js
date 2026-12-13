@@ -58,6 +58,7 @@ class WMPlaylistItem {
    }
    
    get audio_only() { return this.#audio_only; }
+   get src() { return this.#src; }
    get empty() {
       if (this.#src)
          return false;

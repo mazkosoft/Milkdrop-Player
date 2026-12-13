@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Embedding guide / 嵌入指南 · MilkDrop Player</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="docs.css"></head><body><header><a class="brand" href="index.html"><img src="logo.svg" alt="">MilkDrop Player</a><nav><a href="examples.html">Components</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy</a></nav></header><main><div class="window"><div class="titlebar">Embedding guide / 嵌入指南</div><article><h1>Embedding &amp; creative use / 嵌入及创作指南</h1>
+<h2>Choose a presentation</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Typical container</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>milkdrop-player</td>
+<td>960 × 540 or larger</td>
+<td>Full player with docked pane</td>
+</tr>
+<tr>
+<td>milkdrop-player</td>
+<td>480–900 × 300 or taller</td>
+<td>Compact player and drawer</td>
+</tr>
+<tr>
+<td>milkdrop-player</td>
+<td>320–479 × 400 or taller</td>
+<td>Mobile player</td>
+</tr>
+<tr>
+<td>milkdrop-player mode=&quot;mini&quot;</td>
+<td>240–319 × 86</td>
+<td>Music widget</td>
+</tr>
+<tr>
+<td>milkdrop-visualizer</td>
+<td>320 × 240 or larger</td>
+<td>Music-reactive visual canvas</td>
+</tr>
+</tbody>
+</table>
+<p>Auto mode chooses mini when width is below 320px or height below 205px, otherwise compact at &lt;=900px and full above 900px. Use at least 240×86 for a comfortable mini layout. Mini supports classic (cover, 86px), strip (no cover, 70px) and visual (86px, optional overlay) variants. The visual overlay expands the iframe over the page without changing its host layout or restarting playback. These are layout guidelines, not fixed aspect ratios.</p>
+<h2>Install</h2>
+<p>Host the dist/ output under any static path (HTTPS recommended). Keep adjacent runtime files. Load embed.js from the same directory as index.html. Each custom element owns an iframe so the media graph, styles, renderer, identifiers and fullscreen state do not collide with your site or other players. CSS on the custom element defines the allocated viewport. No framework dependency.</p>
+<pre><code class="language-html">&lt;script defer src=&quot;/milkdrop/embed.js&quot;&gt;&lt;/script&gt;
+&lt;milkdrop-player id=&quot;player&quot; style=&quot;width:100%;height:460px&quot;
+  src=&quot;/media/music.mp3&quot; title=&quot;My song&quot;&gt;&lt;/milkdrop-player&gt;
+&lt;milkdrop-visualizer id=&quot;vj&quot; controls=&quot;0&quot; style=&quot;width:100%;height:300px&quot;&gt;&lt;/milkdrop-visualizer&gt;
+</code></pre>
+<p>You may also embed index.html?mode=mini or index.html?mode=visual in an iframe with allow=&quot;autoplay; fullscreen; microphone&quot; and allowfullscreen. The host must grant microphone access for microphone use. Embed.js provides the convenient JavaScript bridge. File URLs work for local file selection, but serve over HTTPS or localhost for cross-origin media and microphone features.</p>
+<h2>Attributes</h2>
+<ul>
+<li>mode: auto (default), mini, visual, full (responsive full player presentation).</li>
+<li>src: optional HTTP(S) media URL; relative URLs resolve against the embedding page.</li>
+<li>title: display name for the initial source.</li>
+<li>media: audio (default) or video.</li>
+<li>preset: exact preset name, optional.</li>
+<li>controls: 0 hides the visual overlay controls; otherwise they auto-hide during playback and return on pointer interaction.</li>
+</ul>
+<p>Changing an attribute reloads that instance. Use methods for live state changes. The visualizer tag always selects visual mode.</p>
+<h2>API</h2>
+<p>Listen for ready before sending commands; each method returns a Promise.</p>
+<pre><code class="language-js">const player = document.querySelector('#player');
+player.addEventListener('ready', async () =&gt; {
+  await player.addSource({src: '/media/another.mp3', title: 'Another track'});
+  const names = await player.getPresets();
+  console.log(names, await player.getState());
+});
+document.querySelector('#play-button').onclick = () =&gt; player.play();
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>addSource({src,title,audio})</td>
+<td>Append media URL; audio:false selects video</td>
+</tr>
+<tr>
+<td>play(), pause()</td>
+<td>Transport</td>
+</tr>
+<tr>
+<td>next(), previous()</td>
+<td>Navigate playlist</td>
+</tr>
+<tr>
+<td>seek(seconds)</td>
+<td>Seek current media</td>
+</tr>
+<tr>
+<td>setVolume(0..1)</td>
+<td>Media volume</td>
+</tr>
+<tr>
+<td>getPresets()</td>
+<td>Exact preset names</td>
+</tr>
+<tr>
+<td>setPreset(name)</td>
+<td>Request a preset; rendering availability depends on the device</td>
+</tr>
+<tr>
+<td>getState()</td>
+<td>paused, time, duration, preset, layout</td>
+</tr>
+<tr>
+<td>openPresets()</td>
+<td>Open preset browser</td>
+</tr>
+</tbody>
+</table>
+<p>Browser autoplay policies may require clicking the embedded play button; the parent click does not guarantee user activation transfers into an iframe. Remote media needs appropriate CORS headers for Web Audio; do not use unsupported or protected streams. Audio URLs are fetched by the browser, not proxied. Multiple visualizers increase CPU/GPU usage.</p>
+<h2>Standalone visuals and VJ</h2>
+<p>Use mode=visual, or the milkdrop-visualizer component. Pick local audio, or select Microphone to react to a live input with no microphone monitoring through the speakers. Microphone requires browser permission, a secure context and a compatible device. Stop Mic releases the input. Select a preset via MilkDrop or use setPreset(name). Full Screen maximizes the canvas, and double-click also requests fullscreen when supported. For an artwork installation, use controls=&quot;0&quot; and operate playback/preset selection through the host API. This is a browser-based creative tool, not a guarantee of professional live-performance latency or hardware compatibility.</p>
+<h2>Styling</h2>
+<p>The surrounding page owns the component width, height and placement. Player chrome is isolated from your site's CSS. For deeper skin customization, fork the project and edit wmplayer.css and the original SVG sprite assets, retaining upstream terms. The embed wrapper deliberately does not expose arbitrary internal DOM styling as a stable public API.</p>
+<h2>Limits</h2>
+<p>Local imports are session-only; refresh clears them. Original Winamp stock files remain optional personal assets excluded from dist/. Actual device performance, microphone behavior and fullscreen permissions vary. Use browser developer tools to check media/network errors; see <a href="http://TESTING.md">TESTING.md</a>.</p>
+<h3>Mini variants / 迷你样式</h3>
+<p><code>mode=&quot;mini&quot; variant=&quot;classic&quot;</code> (default, 260 × 86 recommended); <code>variant=&quot;strip&quot;</code> (220 × 70); <code>variant=&quot;visual&quot;</code> (260 × 86, click the visual icon to open a MilkDrop overlay). The visual overlay does not change host dimensions, and omits fullscreen controls. The host page must allow visible overflow in its ancestors for the overlay to be visible. / 三种样式独立选择，默认不展示视觉入口；视觉版浮层不改变网页排版。Avoid forcing a smaller height than recommended.</p>
+<h2>Mini layout collection / 迷你组件布局收藏</h2>
+<ul>
+<li><code>mode=&quot;mini&quot; variant=&quot;ultra&quot;</code> — Ultra Strip, 320 × 34px. 极窄横向 · 时间与进度.</li>
+<li><code>mode=&quot;mini&quot; variant=&quot;capsule&quot;</code> — Web 2.0 Capsule, 360 × 52px. 深灰玻璃横条 · 歌名与实时频谱.</li>
+<li><code>mode=&quot;mini&quot; variant=&quot;transport&quot;</code> — Transport Bar, 300 × 46px. 纯播放控制.</li>
+<li><code>mode=&quot;mini&quot; variant=&quot;lcd&quot;</code> — LCD Player, 300 × 118px. 数字显示 · 频谱与控制分区.</li>
+<li><code>mode=&quot;mini&quot; variant=&quot;square&quot;</code> — Square Player, 220 × 220px. 封面优先 · 方形布局.</li>
+<li><code>mode=&quot;mini&quot; variant=&quot;desktop&quot;</code> — Desktop Widget, 320 × 154px. 封面与信息并排 · 实时波形.</li>
+</ul>
+<p>The capsule, LCD and square meters show real analyser frequency data; the desktop display shows the waveform. Transport intentionally omits seek and metadata. Existing classic, strip and visual variants remain available. Recommended sizes are layout-specific. / 频谱和波形使用真实音频数据；保留已有组件接口。</p>
+<p>The full player uses the original 69px WMP tray asset. Secondary controls adapt to the usable playback area (excluding a docked sidebar); the component gallery groups horizontal strips first. / 原版底栏与可用宽度自适应，横条组件优先展示。</p>
+<p>The dark tray retains the original SVG end-cap slices (110px at full scale) and the middle is extended to fit the transport; the shell radius is 6px, with 4px for the ultra strip and smaller inset/button radii. LCD uses a cool blue monochrome display. / 底栏保留原始矢量曲线比例，组件外壳统一适度圆角。</p>
+<h2>Interactive gallery / 交互式组件教程</h2>
+<p>Open <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/examples.html">examples.html</a> on the local server for live components, a three-step guide and configurable copyable HTML. Set the real hosting folder before copying. / 打开组件展示页可试用组件、阅读三步教程并生成嵌入代码；复制前请填写实际部署目录。</p>
+<h2>Player colors / 播放器配色</h2>
+<p>Use the gallery palette to preview all player components live and copy their configured markup. Optional <code>color=&quot;#356c50&quot;</code> and <code>accent=&quot;#77c83b&quot;</code> attributes accept six-digit hex colors; omit both for the original skin. <code>color</code> changes the chrome and <code>accent</code> changes the play jewel, seek/volume fills and meter. The original vector geometry, media artwork and visualizer canvas remain unchanged. Set attributes dynamically or call <code>await player.setTheme({color:&quot;#356c50&quot;, accent:&quot;#77c83b&quot;})</code> after ready. Pass null to restore a channel; changing colors does not reload playback.</p>
+<p>组件展示页提供实时调色与预设，复制代码时自动保留配色。外壳 <code>color</code> 和播放键/进度 <code>accent</code> 分别接受六位 HEX 色值；省略属性即可恢复原版。动态调色不重新加载播放会话，不改变封面、视频或 MilkDrop 画面。</p>
+<pre><code class="language-html">&lt;milkdrop-player mode=&quot;mini&quot; variant=&quot;classic&quot; color=&quot;#356c50&quot; accent=&quot;#77c83b&quot;
+  style=&quot;width:260px;height:86px&quot;&gt;&lt;/milkdrop-player&gt;
+</code></pre>
+<p>The color picker uses locally hosted iro.js (MPL-2.0). The built-in disc placeholder, title-bar mark and welcome emblem follow the accent, while actual media artwork is untouched. / 默认封面和标志跟随高亮色，真实媒体封面保持原色；通过二维色板直接选择饱和度和亮度。</p>
+<h2>Presets, favorites and saved playlists / 预设、收藏与播放列表</h2>
+<p>The library is organized as Classic, Winamp, Curated, Community, Windows, Imported, Favorites and All. The Windows catalog contains 192 screened WMP Legacy Visualizers entries plus two built-in waveform presets. Screening excluded 102 entries without visible output under the synthetic input, and collapsed 104 duplicate historical versions; it is not a fidelity or universal compatibility certification. Winamp originals and textures are available through their source links and local import, not bundled. The star saves the current preset in browser storage; Favorites supports JSON import/export. Imported raw preset text is included where available, but external textures must be imported separately. Random respects the current group and search. The microphone sits next to fullscreen on the main transport; full-screen and standalone visual tools share microphone, random, preset selection and media controls. Save stores the current list and local file blobs in IndexedDB; Clear removes the current and saved list. Browser storage is device/origin-specific, subject to quota and eviction; media is not uploaded. Restoring does not autoplay. Automatic preset scheduling is not implemented.</p>
+<p>分类：经典、Winamp、精选、社区、Windows、已导入、收藏、全部。Windows 库保留 192 项筛选后的移植效果和两个内置效果。点击星标收藏；在收藏分类导入、导出 JSON。外部纹理需另行导入。随机仅在当前分类与搜索结果内选择。麦克风位于底栏全屏按钮旁；独立画面和全屏菜单均可调整预设、随机及麦克风。播放列表保存至本机浏览器 IndexedDB，包含本地文件；清空会删除已保存列表。浏览器存储有容量限制，也可能被清理；文件不上传，恢复后不自动播放。暂未加入自动切换规则。</p>
+<h2>MilkDrop 3 compatibility / MilkDrop 3 兼容</h2>
+<p>Lactea is an additional on-demand WebAssembly/WebGPU renderer, not the native MilkDrop 3 executable. It shares the existing audio analysis bus and uses its own canvas; switching back to MilkDrop or WMP does not recreate the media source. The MilkDrop 3 group initially includes six .milk2 double presets and accepts local .milk2 files; external textures must be imported separately. WebGPU and AudioWorklet support are required; on engine startup or rendering failure, the player restores a classic preset without stopping audio. Six bundled presets and representative engine round-trips were tested in desktop Edge. This is not a guarantee of all MilkDrop 3 features or presets.</p>
+<p>MilkDrop 3 分类含六个双预设，支持导入 .milk2。Lactea 引擎独立按需加载，与原有引擎共享音频，不重新播放媒体。需要 WebGPU 和 AudioWorklet；失败时恢复经典预设。麦克风按钮在底栏、独立画面和全屏中统一使用原有 SVG 玻璃底板及图标状态。</p>
+<h2>Documentation pages</h2>
+<p>The component gallery links to rendered guide.html, credits.html, privacy.html and licensing.html. Version labels and sources appear below the preset selector. The Other category includes nine M0Rf30 MilkDrop 2 additions and uncategorized presets. MilkDrop 3 is a selected six-preset library; add compatible .milk2 files locally. Direct file use is supported when WebGPU is available; localhost or HTTPS is recommended.</p>
+</article></div><footer><a href="examples.html">← Back to components / 返回组件展示</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player">GitHub</a></footer></main></body></html>

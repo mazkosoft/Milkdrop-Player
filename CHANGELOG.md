@@ -2,16 +2,18 @@
 
 ## Unreleased
 
-- Refined shell and accent materials, neutral placeholder disc, independently themed welcome emblem and unified site logo.
-- Added locally hosted iro.js 5.5.2 picker with two-dimensional color field, hue slider and HEX entry.
+- Six selected MilkDrop 3 double presets; remove the 10 CaYaDev additions; retain 9 M0Rf30 extensions and retain the uncategorized library.
+- File-compatible WASM loader, clearer GPU fallback notices and WMP-style status windows.
+- Rendered HTML guide, credits and privacy pages; refreshed bilingual README screenshots.
 
 
-- Live color customization across all 11 gallery components, independent shell/accent colors, six presets, HEX input and theme export without playback reload.
+- Lactea MilkDrop 3-compatible on-demand renderer with six tested double presets and .milk2 import.
+- Restore the original shared SVG glass button styling for microphone in all visual layouts; keep microphone adjacent to fullscreen.
 
 
-- Nine independently structured mini player variants, a component gallery, isolated embed API, optional square visual overlay, real audio meters and adaptive original transport controls.
-- Restored original tray geometry and shared glass chrome; corrected Capsule seek track alignment and behavior.
-- Dual visualization engine integration, metadata extraction, bilingual menus and revised embedding documentation.
+- Curated WMP legacy library, 192 visible screened entries plus two built-in effects; local audio analyzer and on-demand rendering.
+- Short library labels, favorites JSON import/export, local playlist persistence and clearing.
+- Consistent microphone, random and preset controls in full and standalone visuals; microphone beside fullscreen.
 
 
 ### Added

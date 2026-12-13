@@ -1,106 +1,82 @@
-# MilkDrop Player
+<p align="center"><img src="logo.svg" alt="MilkDrop Player logo" width="76"></p>
+<h1 align="center">MilkDrop Player</h1>
+<p align="center"><strong>The classic Windows media experience, brought back to the web.</strong></p>
+<p align="center">Retro media playback, real-time visualizers, customizable glass chrome and embeddable components.</p>
+<p align="center"><a href="https://mazkosoft.github.io/Milkdrop-Player/"><img alt="Live preview" src="https://img.shields.io/badge/Live%20Preview-Open-345b89"></a> <a href="https://mazkosoft.github.io/Milkdrop-Player/examples.html"><img alt="Components" src="https://img.shields.io/badge/Components-11-536681"></a></p>
+<p align="center"><a href="https://mazkosoft.github.io/Milkdrop-Player/">Open player</a> · <a href="https://mazkosoft.github.io/Milkdrop-Player/examples.html">Component gallery</a> · <a href="docs/EMBEDDING.md">Embedding guide</a> · <a href="THIRD_PARTY_NOTICES.md">Credits</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
-**Bring the classic Windows media experience back to the web.**
+![Actual MilkDrop Player rendering a generated tone](docs/images/player-md3.png)
 
-A customizable, embeddable retro media player that combines the visual identity of classic Windows Media Player with the expressive music visualizations of MilkDrop. Created by [Mazko / Mazkosoft](https://max-os.netlify.app).
+## Features
 
-Use it as a full media player, a mini music widget in a personal website, or an independent visual canvas for digital art, creative coding and live visual experiences.
+- WMP-inspired vector glass and transport, audio/video playback and playlists.
+- MilkDrop 1/2, Windows legacy visualizations and MilkDrop 3-compatible rendering.
+- Six selected MilkDrop 3 double presets; import additional compatible .milk2 files.
+- Browser favorites with JSON import/export and saved local playlists.
+- 11 embeddable layouts, live shell/accent colors, microphone and fullscreen.
 
-[简体中文](README.zh-CN.md) · [Embedding & API](docs/EMBEDDING.md) · [Development](docs/ARCHITECTURE.md) · [Credits](THIRD_PARTY_NOTICES.md)
+![Component gallery and live color controls](docs/images/components.png)
 
-**Release status:** development candidate. The root MIT notice applies only to original contributions; permission for upstream wmp-svg components remains unconfirmed. See [licensing review](docs/LICENSING.md).
+## Quick start
 
-## Try it
-
-Keep the project files together and open `index.html` in a recent Chrome or Edge. Select a local audio/video file. No account or media upload is required.
-
-For development, install Node.js 22+ and run:
+Try the online preview or start a local server. Use a modern Chromium browser with hardware acceleration; MilkDrop 3 requires a working WebGPU adapter.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:8080 or `examples.html` on the same server for the embedded component demo.
+http://127.0.0.1:8080 · http://127.0.0.1:8080/examples.html
 
-## Put it on your website
+## Embed on your website
 
-Copy the generated `dist/` directory into your site, e.g. /milkdrop/. Load embed.js once:
+Host the complete dist folder on your website, for example under /milkdrop/. Load the script once. The gallery generates copyable markup and color options.
 
 ```html
 <script defer src="/milkdrop/embed.js"></script>
-
-<milkdrop-player style="width:100%;height:480px"></milkdrop-player>
-
-<milkdrop-player mode="mini" style="width:260px;height:86px"
-  src="/music/song.mp3" title="My track"></milkdrop-player>
+<milkdrop-player mode="mini" variant="classic"
+  style="width:260px;height:86px"
+  color="#59647d" accent="#387bc9"
+  src="/music/song.mp3"></milkdrop-player>
 
 <milkdrop-visualizer style="width:100%;height:320px"></milkdrop-visualizer>
 ```
 
-The components adapt to their own allocated dimensions rather than the surrounding website viewport. Each instance has an isolated media session and rendering context. Mini mode preserves artwork, title, transport, progress; the optional visual variant adds a MilkDrop popover. Visual mode has local media, microphone, preset and fullscreen controls; use controls="0" for a clean canvas controlled by your own code.
+[Embedding guide](docs/EMBEDDING.md) · [Component gallery](https://mazkosoft.github.io/Milkdrop-Player/examples.html)
 
-The API is ready after the `ready` event. See [embedding guide](docs/EMBEDDING.md) for complete working examples, URL and CORS requirements, methods, microphone permissions, and size guidance.
+## Visualization libraries
 
-## The experience
+| Library | Source and version |
+| --- | --- |
+| Classic | MilkDrop 1 classics |
+| Winamp | Original MilkDrop 1/2 imports and textures |
+| Curated | Selected MilkDrop 2 ports |
+| Community | MilkDrop 2 expansion packs |
+| Windows | Screened WMP legacy ports and two demos |
+| MilkDrop 3 | Lactea; six double presets |
+| Other | 9 M0Rf30 MilkDrop 2 additions and uncategorized presets |
+| Imported / Favorites / All | Local imports, personal favorites, all available effects |
 
-- Original-style transport, artwork extraction, seek, volume, audio/video playback and playlist.
-- Historical MilkDrop collections, preset search, original .milk and texture import, and automatic WebGL/WebGPU rendering selection.
-- Full, compact and mini layouts, plus a standalone visualization surface.
-- One audio graph per instance; preset switching does not interrupt playback. Audio pause keeps the visualization running with silent input.
-- English and Simplified Chinese, with an internationally recognizable Language menu.
-- Local media and imported presets stay in the browser session. Remote media is fetched from the URL supplied by the embedding developer.
+![Preset library in the actual player](docs/images/preset-library.png)
 
-## Presets and compatibility
+## Privacy and compatibility
 
-The converted classic and community collections retain author names. The original Winamp collection may be installed as a private local library or imported by the user; it is not included in public builds. Matching original presets can fall back to converted versions when supported. WebGPU, Web Audio, decoding, microphone permission and fullscreen depend on the browser/device. Chrome and Edge are recommended; real mobile hardware and individual presets may vary.
+The file-mode loader supports compatible local devices, but cannot provide missing GPU support. HTTPS or localhost is recommended for microphone access. Files are processed locally. Favorites and explicitly saved media stay in browser storage; clear site data to remove them.
 
-## Build and contribute
+[Privacy](PRIVACY.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md)
+
+## Build
 
 ```sh
 npm run check
 npm test
-npx playwright install chromium
-npm run test:browser
 npm run build
 ```
 
-The build produces dist/ using an explicit asset allowlist. See [architecture](docs/ARCHITECTURE.md), [tests](docs/TESTING.md) and [contribution guide](CONTRIBUTING.md). Preserve third-party notices and original source terms when redistributing. Independent project inspired by Windows Media Player, not affiliated with Microsoft or Winamp.
+## Credits and release status
 
-### Mini variants / 迷你样式
+Independent public preview by Mazko. Original integrations use MIT; upstream components retain their terms. Permission for the original wmp-svg assets remains pending. The combined preview is not a fully cleared open-source release.
 
-`mode="mini" variant="classic"` (default, 260 × 86 recommended); `variant="strip"` (220 × 70); `variant="visual"` (260 × 86, click the visual icon to open a MilkDrop overlay). The visual overlay does not change host dimensions, and omits fullscreen controls. The host page must allow visible overflow in its ancestors for the overlay to be visible. / 三种样式独立选择，默认不展示视觉入口；视觉版浮层不改变网页排版。Avoid forcing a smaller height than recommended.
+[Third-party notices](THIRD_PARTY_NOTICES.md) · [Licensing](docs/LICENSING.md) · [Changelog](CHANGELOG.md)
 
-## Mini layout collection / 迷你组件布局收藏
-
-- `mode="mini" variant="ultra"` — Ultra Strip, 320 × 34px. 极窄横向 · 时间与进度.
-- `mode="mini" variant="capsule"` — Web 2.0 Capsule, 360 × 52px. 深灰玻璃横条 · 歌名与实时频谱.
-- `mode="mini" variant="transport"` — Transport Bar, 300 × 46px. 纯播放控制.
-- `mode="mini" variant="lcd"` — LCD Player, 300 × 118px. 数字显示 · 频谱与控制分区.
-- `mode="mini" variant="square"` — Square Player, 220 × 220px. 封面优先 · 方形布局.
-- `mode="mini" variant="desktop"` — Desktop Widget, 320 × 154px. 封面与信息并排 · 实时波形.
-
-The capsule, LCD and square meters show real analyser frequency data; the desktop display shows the waveform. Transport intentionally omits seek and metadata. Existing classic, strip and visual variants remain available. Recommended sizes are layout-specific. / 频谱和波形使用真实音频数据；保留已有组件接口。
-
-The full player uses the original 69px WMP tray asset. Secondary controls adapt to the usable playback area (excluding a docked sidebar); the component gallery groups horizontal strips first. / 原版底栏与可用宽度自适应，横条组件优先展示。
-
-## Interactive gallery / 交互式组件教程
-
-Open [examples.html](examples.html) on the local server for live components, a three-step guide and configurable copyable HTML. Set the real hosting folder before copying. / 打开组件展示页可试用组件、阅读三步教程并生成嵌入代码；复制前请填写实际部署目录。
-
-## Player colors / 播放器配色
-
-Use the gallery palette to preview all player components live and copy their configured markup. Optional `color="#356c50"` and `accent="#77c83b"` attributes accept six-digit hex colors; omit both for the original skin. `color` changes the chrome and `accent` changes the play jewel, seek/volume fills and meter. The original vector geometry, media artwork and visualizer canvas remain unchanged. Set attributes dynamically or call `await player.setTheme({color:"#356c50", accent:"#77c83b"})` after ready. Pass null to restore a channel; changing colors does not reload playback.
-
-组件展示页提供实时调色与预设，复制代码时自动保留配色。外壳 `color` 和播放键/进度 `accent` 分别接受六位 HEX 色值；省略属性即可恢复原版。动态调色不重新加载播放会话，不改变封面、视频或 MilkDrop 画面。
-
-```html
-<milkdrop-player mode="mini" variant="classic" color="#356c50" accent="#77c83b"
-  style="width:260px;height:86px"></milkdrop-player>
-```
-
-### Refined color materials / 配色材质
-
-The local iro.js picker provides a two-dimensional saturation/value field, hue slider and HEX entry. Shell color uses HSV-aware saturation and a material luminance ramp. Accent color controls playback highlights; the built-in disc artwork uses a neutral grayscale base with restrained accent tint. The welcome emblem uses shell color for its circular base and accent color for the mark. Actual media artwork and visualization are unchanged.
-
-外壳色使用更灵敏的明度映射与 HSV 饱和度；重点色控制播放高亮。默认光盘采用中性银灰底色与轻微染色，欢迎图形的底座和标志分别跟随外壳色与重点色。取色器为本地 iro.js，支持二维色板、色相及 HEX。真实媒体不染色。
+<p align="center">Made by <a href="https://github.com/mazkosoft">Mazko / Mazkosoft</a></p>

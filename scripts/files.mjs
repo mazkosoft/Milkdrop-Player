@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const runtimeFiles = [
-    'index.html', 'embed.js', 'player-theme.js', 'examples.html', 'logo.svg', 'vendor/iro.min.js', 'vendor/LICENSE-iro', 'chrome-dark.svg', 'wmplayer.js', 'wmplayer.playlist.js', 'wmplayer.slider.js',
+    'index.html', 'embed.js', 'player-theme.js', 'player-storage.js', 'md3-adapter.js', 'md3-pcm-worklet.js', 'vendor/lactea/lactea_web_demo.js', 'vendor/lactea/lactea_web_demo_bg.wasm', 'vendor/lactea/LICENSE-MIT', 'vendor/lactea/LICENSE-APACHE', 'vendor/lactea/THIRD_PARTY_NOTICES.md', 'vendor/lactea/presets.js', 'vendor/lactea/LICENSE-M0Rf30-presets', 'vendor/lactea/file-loader.js', 'vendor/wmp-legacy-catalog.js', 'vendor/wmp-legacy-engine.js', 'vendor/LICENSE-wmp-legacy', 'vendor/LICENSE-wmp-goom', 'examples.html', 'guide.html', 'credits.html', 'privacy.html', 'licensing.html', 'docs.css', 'vendor/wmp-legacy-source.zip', 'vendor/wmp-legacy-rebuild.ts', 'logo.svg', 'vendor/iro.min.js', 'vendor/LICENSE-iro', 'chrome-dark.svg', 'wmplayer.js', 'wmplayer.playlist.js', 'wmplayer.slider.js',
     'wmplayer.css', 'wmplayer.buttons.css', 'wmplayer.slider.css',
     ...readdirSync(root).filter(name => /^spritesheet-[\w-]+\.svg$/.test(name)),
     'vendor/butterchurn.min.js', 'vendor/butterchurnPresets.min.js', 'vendor/milkdropClassicPacks.js',

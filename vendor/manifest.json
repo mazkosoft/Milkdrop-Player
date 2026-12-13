@@ -97,6 +97,90 @@
       "version": "5.5.2",
       "source": "https://www.npmjs.com/package/@jaames/iro/v/5.5.2",
       "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1"
+    },
+    {
+      "path": "vendor/wmp-legacy-catalog.js",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "eb91c2250c5f2910363b457f732e8e5c7857ad174e4b9650f9ba51df6a536287"
+    },
+    {
+      "path": "vendor/wmp-legacy-engine.js",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "293576366f5e271b70a0df99a0413d0c9dcbdc5c2d2bcab1a16167aa307713ed"
+    },
+    {
+      "path": "vendor/LICENSE-wmp-legacy",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "a5a14a51207f53044348c32b65c686ca14354280f35f12839a683b72bb124a69"
+    },
+    {
+      "path": "vendor/LICENSE-wmp-goom",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "b14c366c41cc9f62dc20ec1a0885f278cf9681076d98027012a910fca5e89639"
+    },
+    {
+      "path": "vendor/lactea/lactea_web_demo.js",
+      "version": "upstream deployed web artifact, retrieved 2026-12-13",
+      "source": "https://m0rf30.github.io/lactea/pkg/",
+      "sha256": "fffd5d031c43d6df4457858698fadb428cdae959e16f3eafb3a7968ec61de8fb"
+    },
+    {
+      "path": "vendor/lactea/lactea_web_demo_bg.wasm",
+      "version": "upstream deployed web artifact, retrieved 2026-12-13",
+      "source": "https://m0rf30.github.io/lactea/pkg/",
+      "sha256": "fa2f03af7a2d15219b73054de829e5217d35f7ed2bcf2ad6b3b1e96d15844ef5"
+    },
+    {
+      "path": "vendor/lactea/LICENSE-MIT",
+      "version": "cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac",
+      "source": "https://github.com/M0Rf30/lactea",
+      "sha256": "92044e9dd52638f14a41c3dbc2a2121f3637f86cff2976a9fe552b1da90ca8ba"
+    },
+    {
+      "path": "vendor/lactea/LICENSE-APACHE",
+      "version": "cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac",
+      "source": "https://github.com/M0Rf30/lactea",
+      "sha256": "20fe7b00e904ed690e3b9fd6073784d3fc428141dbd10b81c01fd143d0797f58"
+    },
+    {
+      "path": "vendor/lactea/THIRD_PARTY_NOTICES.md",
+      "version": "cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac",
+      "source": "https://github.com/M0Rf30/lactea",
+      "sha256": "99691e531ebe2e87768154e282a1b67e6598286b2e5e7d7ccc862665ea33e144"
+    },
+    {
+      "path": "vendor/lactea/file-loader.js",
+      "version": "local file-compatible wrapper of deployed Lactea artifacts",
+      "source": "https://github.com/M0Rf30/lactea",
+      "sha256": "639642d405d7ca0208f433f2e4aeea4cdb49fb3d9edfe2c774238d1e7c15ca66"
+    },
+    {
+      "path": "vendor/lactea/presets.js",
+      "version": "Lactea cc02ed3c; projectm-presets 3c2c5170",
+      "source": "https://github.com/M0Rf30/lactea and https://github.com/M0Rf30/projectm-presets",
+      "sha256": "4ffc5b1531518dcd999920a3f9ab605dde17e4bf7be41b34d2f409199f633db9"
+    },
+    {
+      "path": "vendor/wmp-legacy-source.zip",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "06414123622d3c31edd808ea98c13f4c8b8334226751c45fdd8990440db9a44c"
+    },
+    {
+      "path": "vendor/wmp-legacy-rebuild.ts",
+      "version": "cc79d5f28640d6c00926e9a90c039f645f59b03f",
+      "source": "https://github.com/ryancircelli/wmp-legacy-visualizers",
+      "sha256": "bfecab480cf440f6003f496e82ce9bc879470360dd5229444b7ed7e16f6f0a0c"
+    },
+    {
+      "path": "vendor/lactea/LICENSE-M0Rf30-presets",
+      "version": "3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a",
+      "source": "https://github.com/M0Rf30/projectm-presets",
+      "sha256": "d439fb9a4fdc01ba8cff505996ceb368efc0ad1ed0d9538896112105df90c736"
     }
   ]
 }
