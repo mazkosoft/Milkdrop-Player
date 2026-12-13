@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Live color customization across all 11 gallery components, independent shell/accent colors, six presets, HEX input and theme export without playback reload.
+
+
 - Nine independently structured mini player variants, a component gallery, isolated embed API, optional square visual overlay, real audio meters and adaptive original transport controls.
 - Restored original tray geometry and shared glass chrome; corrected Capsule seek track alignment and behavior.
 - Dual visualization engine integration, metadata extraction, bilingual menus and revised embedding documentation.

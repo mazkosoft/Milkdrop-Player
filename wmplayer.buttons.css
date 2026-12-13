@@ -217,7 +217,7 @@
    width:  calc(23px * var(--scale,1));
    height: calc(23px * var(--scale,1));
    
-   --glass-spritesheet:   url(spritesheet-generic.svg);
+   --glass-spritesheet:   var(--skin-svg-spritesheet-generic-svg,url(spritesheet-generic.svg));
    --glass-sprite-width:  58px;
    --glass-sprite-height: 60px;
    --glass-sprite-scale:  2;
@@ -326,7 +326,7 @@
       clip-path: ellipse(var(--radius) var(--radius) at center center);
    }
    
-   --glass-spritesheet:   url(spritesheet-jewel.svg);;
+   --glass-spritesheet:   var(--skin-svg-spritesheet-jewel-svg,url(spritesheet-jewel.svg));;
    --glass-sprite-width:  100px;
    --glass-sprite-height: 100px;
    --glass-sprite-scale:  2;
@@ -387,7 +387,7 @@
       );
    }
    
-   --glass-spritesheet:   url(spritesheet-next.svg);
+   --glass-spritesheet:   var(--skin-svg-spritesheet-next-svg,url(spritesheet-next.svg));
    --glass-sprite-count:  5;
    --glass-sprite-width:  112px;
    --glass-sprite-height:  70px;

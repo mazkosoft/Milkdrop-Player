@@ -2,7 +2,7 @@
 (() => {
  const base=new URL('.',document.currentScript.src);
  class MilkdropEmbed extends HTMLElement {
-   static get observedAttributes(){return ['mode','src','title','media','controls','preset','variant'];}
+   static get observedAttributes(){return ['mode','src','title','media','controls','preset','variant','color','accent'];}
    constructor(){super();this.attachShadow({mode:'open'});this._pending=new Map();this._sequence=0;this._onMessage=this._onMessage.bind(this);}
    connectedCallback(){
      if(this._frame)return;
@@ -11,7 +11,8 @@
      window.addEventListener('message',this._onMessage);this._resizeObserver=new ResizeObserver(()=>this._resizeVisual());this._resizeObserver.observe(this);this._load();
    }
    disconnectedCallback(){this._resizeObserver?.disconnect();this._visualExpanded=false;this.removeAttribute('data-visual-open');window.removeEventListener('message',this._onMessage);for(const pending of this._pending.values()){clearTimeout(pending.timer);pending.reject(new Error('Player disconnected'));}this._pending.clear();this._frame?.remove();this._frame=null;}
-   attributeChangedCallback(name,oldValue,newValue){if(oldValue!==newValue&&this._frame)this._load();}
+   attributeChangedCallback(name,oldValue,newValue){if(oldValue===newValue||!this._frame)return;if(name==='color'||name==='accent'){this._sendTheme();return;}this._load();}
+   _sendTheme(){if(this._ready)this._frame.contentWindow.postMessage({type:'milkdrop:theme',theme:{color:this.getAttribute('color'),accent:this.getAttribute('accent')}},this._origin==='null'?'*':this._origin);}
    _load(){
      this._ready=false;
      if(this._visualExpanded){this._visualExpanded=false;this.removeAttribute('data-visual-open');this._frame.style.removeProperty('height');}
@@ -19,7 +20,7 @@
      const url=new URL('index.html',base);
      url.searchParams.set('embed','1');
      url.searchParams.set('mode',this.localName==='milkdrop-visualizer'?'visual':this.getAttribute('mode')||'auto');
-     for(const key of ['src','title','media','controls','preset','variant'])if(this.hasAttribute(key)){const value=this.getAttribute(key);url.searchParams.set(key,key==='src'?new URL(value,document.baseURI).href:value);}
+     for(const key of ['src','title','media','controls','preset','variant','color','accent'])if(this.hasAttribute(key)){const value=this.getAttribute(key);url.searchParams.set(key,key==='src'?new URL(value,document.baseURI).href:value);}
      this._origin=url.origin;
      this._frame.src=url.href;
    }
@@ -32,7 +33,7 @@
        else if(!msg.open&&this._visualExpanded){this._visualExpanded=false;this.removeAttribute('data-visual-open');this._frame.style.removeProperty('height');}
        return;
      }
-     if(msg?.type==='milkdrop:ready'){this._ready=true;this.dispatchEvent(new Event('ready'));return;}
+     if(msg?.type==='milkdrop:ready'){this._ready=true;this._sendTheme();this.dispatchEvent(new Event('ready'));return;}
      if(msg?.type!=='milkdrop:reply')return;
      const pending=this._pending.get(msg.id);if(!pending)return;
      this._pending.delete(msg.id);clearTimeout(pending.timer);
@@ -45,6 +46,7 @@
        this._pending.set(id,{resolve,reject,timer});this._frame.contentWindow.postMessage({type:'milkdrop:command',id,method,args},this._origin==='null'?'*':this._origin);
      });
    }
+   setTheme(theme={}){for(const key of ['color','accent']){if(theme[key]==null)this.removeAttribute(key);else this.setAttribute(key,String(theme[key]));}return this.command('setTheme',theme);}
    addSource(item){return this.command('addSource',{...item,src:new URL(item.src,document.baseURI).href});}
    play(){return this.command('play');} pause(){return this.command('pause');}
    next(){return this.command('next');} previous(){return this.command('previous');}

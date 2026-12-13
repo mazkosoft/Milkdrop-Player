@@ -11,7 +11,7 @@
    --maximum: 100;
    --value:   0;
    
-   --fill-gradient: linear-gradient(to bottom, #7fc9fa, #014cb6, #619ff2);
+   --fill-gradient: var(--skin-progress,linear-gradient(to bottom, #7fc9fa, #014cb6, #619ff2));
    
    --track-border-color-upper: #A8A8A9;
    --track-border-color-lower: #CECDCF;
@@ -82,14 +82,14 @@
 
 :host(.constant-thumb) .thumb,
 :host(:hover) .thumb {
-   --sprite: url(spritesheet-slider-thumb.svg#normal);
+   --sprite: var(--skin-svg-spritesheet-slider-thumb-svg-normal,url(spritesheet-slider-thumb.svg#normal));
 }
 :host(:hover:not(:active):not(:state(active))) .thumb:hover {
-   --sprite: url(spritesheet-slider-thumb.svg#hover);
+   --sprite: var(--skin-svg-spritesheet-slider-thumb-svg-hover,url(spritesheet-slider-thumb.svg#hover));
 }
 :host(:active) .thumb,
 :host(:state(active)) .thumb {
-   --sprite: url(spritesheet-slider-thumb.svg#active);
+   --sprite: var(--skin-svg-spritesheet-slider-thumb-svg-active,url(spritesheet-slider-thumb.svg#active));
 }
 :host(:disabled) .thumb {
    display: none;

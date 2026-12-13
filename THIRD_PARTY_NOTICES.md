@@ -61,3 +61,7 @@ jsmediatags 3.9.7, BSD-3-Clause license (`vendor/LICENSE-jsmediatags`), https://
 ## MilkDrop 2 Web (embedded adaptation)
 
 Ryan Geiss / Nullsoft / Cockos. Source snapshot downloaded from https://www.geisswerks.com/milkdrop2web/ . Web port and Geiss HDR portions Apache-2.0, MilkDrop 2.25c portions BSD-3-Clause, NS-EEL evaluator under its original license. Full original LICENSE.txt, MILKDROP-LICENSE.txt, NOTICE.txt, NS-EEL-LICENSE.txt and OUTPUTS.txt retained in vendor/md2web-source. Modified host integration, local-only texture handling and bundling are marked in source. The original community preset/texture archive is not bundled; raw .milk files and images may be imported by the user. Two simple original demonstration presets are provided. Individual third-party presets retain their own rights. Rebuild the bundle with `npm exec --package esbuild -- esbuild vendor/md2web-source/embedded-entry.js --bundle --format=iife --minify --legal-comments=inline --outfile=vendor/md2web-embedded.js`.
+
+### Color skin derivation
+
+The optional `player-theme.js` palette engine contains color-adjustable copies of the original credited WMP SVG spritesheets. The underlying vector geometry, masks and gradient structure remain derived from the original assets; their upstream terms apply. No new redistribution permission is implied. The original files remain in place for the default skin.

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const runtimeFiles = [
-    'index.html', 'embed.js', 'examples.html', 'chrome-dark.svg', 'wmplayer.js', 'wmplayer.playlist.js', 'wmplayer.slider.js',
+    'index.html', 'embed.js', 'player-theme.js', 'examples.html', 'chrome-dark.svg', 'wmplayer.js', 'wmplayer.playlist.js', 'wmplayer.slider.js',
     'wmplayer.css', 'wmplayer.buttons.css', 'wmplayer.slider.css',
     ...readdirSync(root).filter(name => /^spritesheet-[\w-]+\.svg$/.test(name)),
     'vendor/butterchurn.min.js', 'vendor/butterchurnPresets.min.js', 'vendor/milkdropClassicPacks.js',

@@ -14,6 +14,7 @@
     <script defer src="wmplayer.playlist.js"></script>
     <script defer src="wmplayer.slider.js"></script>
     <script defer src="wmplayer.js"></script>
+    <script defer src="player-theme.js"></script>
     <style>
         html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
         wm-player { display: block; width: 100%; height: 100%; }
@@ -336,6 +337,8 @@
         const duration = root.getElementById('duration');
         const narrow = window.matchMedia('(max-width: 900px)');
         const query=new URLSearchParams(location.search);
+        let currentTheme=window.MilkdropTheme.apply(p,{color:query.get('color'),accent:query.get('accent')});
+        function setTheme(theme){currentTheme=window.MilkdropTheme.apply(p,theme||{});return currentTheme;}
         const requestedMode=['auto','mini','visual','full'].includes(query.get('mode'))?query.get('mode'):'auto';
         p.dataset.miniVariant=['classic','strip','visual','ultra','capsule','transport','lcd','square','desktop'].includes(query.get('variant'))?query.get('variant'):'classic';
         const newMiniVariants=new Set(['ultra','capsule','transport','lcd','square','desktop']);
@@ -346,8 +349,8 @@
             const ctx=meter.getContext('2d');const bins=new Uint8Array(128),wave=new Uint8Array(256);
             function frame(){meterFrame=0;if(!meterAnalyser||media.paused||document.hidden||p.dataset.layout!=='mini'||!['capsule','lcd','square','desktop'].includes(p.dataset.miniVariant)){ctx.clearRect(0,0,meter.width,meter.height);return;}
                 ctx.clearRect(0,0,180,42);meterAnalyser.getByteFrequencyData(bins);meterAnalyser.getByteTimeDomainData(wave);
-                if(p.dataset.miniVariant==='desktop'){ctx.strokeStyle='#8ed9ec';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<256;i++){let x=i/255*180,y=wave[i]/255*40+1;if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
-                else{for(let i=0;i<24;i++){const level=Math.min(8,Math.round(Math.max(bins[i*3],bins[i*3+1],bins[i*3+2])/255*8));for(let j=0;j<level;j++){ctx.fillStyle=p.dataset.miniVariant==='lcd'?(j>5?'#d7ecff':j>3?'#8fc6f5':'#5295cb'):(j>5?'#c4e4b0':j>3?'#92c6d1':'#6ca7c8');ctx.fillRect(i*7.5+1,39-j*4.6,5.5,3.5);}}}
+                if(p.dataset.miniVariant==='desktop'){ctx.strokeStyle=currentTheme.accent? p.style.getPropertyValue('--skin-meter'):'#8ed9ec';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<256;i++){let x=i/255*180,y=wave[i]/255*40+1;if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
+                else{for(let i=0;i<24;i++){const level=Math.min(8,Math.round(Math.max(bins[i*3],bins[i*3+1],bins[i*3+2])/255*8));for(let j=0;j<level;j++){ctx.fillStyle=p.dataset.miniVariant==='lcd'?(j>5?'#d7ecff':j>3?'#8fc6f5':'#5295cb'):(j>5?'#c4e4b0':j>3?'#92c6d1':'#6ca7c8');if(currentTheme.accent)ctx.fillStyle=p.style.getPropertyValue('--skin-meter');ctx.fillRect(i*7.5+1,39-j*4.6,5.5,3.5);}}}
                 meterFrame=requestAnimationFrame(frame);
             }if(!meterFrame)meterFrame=requestAnimationFrame(frame);
         }
@@ -940,15 +943,16 @@
             welcome.hidden=true;return true;
         }
         const api={
-            addSource,play:()=>p.play(),pause:()=>p.pause(),next:()=>p.toNextMedia(),previous:()=>p.toPrevMedia(),seek:t=>{if(Number.isFinite(t))p.currentTime=Math.max(0,t);},
+            setTheme,addSource,play:()=>p.play(),pause:()=>p.pause(),next:()=>p.toNextMedia(),previous:()=>p.toPrevMedia(),seek:t=>{if(Number.isFinite(t))p.currentTime=Math.max(0,t);},
             setVolume:v=>{if(Number.isFinite(v))media.volume=Math.max(0,Math.min(1,v));},
-            setPreset:name=>activatePreset(String(name)),getPresets:()=>Object.keys(presets).sort(),getState:()=>({paused:media.paused,time:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,preset:activePreset,layout:p.dataset.layout}),
+            setPreset:name=>activatePreset(String(name)),getPresets:()=>Object.keys(presets).sort(),getState:()=>({paused:media.paused,time:media.currentTime,duration:Number.isFinite(media.duration)?media.duration:null,preset:activePreset,layout:p.dataset.layout,theme:currentTheme}),
             openPresets:()=>showSide('visual',true)
         };
         window.MilkdropPlayer=api;
         // Only the embedding parent may command this instance; replies target that origin.
         window.addEventListener('message',async event=>{
-            const msg=event.data;if(event.source!==window.parent||window.parent===window||!msg||msg.type!=='milkdrop:command'||typeof msg.id!=='string'||!Object.hasOwn(api,msg.method))return;
+            const msg=event.data;if(event.source===window.parent&&window.parent!==window&&msg?.type==='milkdrop:theme'){setTheme(msg.theme);return;}
+            if(event.source!==window.parent||window.parent===window||!msg||msg.type!=='milkdrop:command'||typeof msg.id!=='string'||!Object.hasOwn(api,msg.method))return;
             try{const result=await api[msg.method](...(Array.isArray(msg.args)?msg.args:[]));event.source.postMessage({type:'milkdrop:reply',id:msg.id,result},event.origin==='null'?'*':event.origin);}
             catch(error){event.source.postMessage({type:'milkdrop:reply',id:msg.id,error:String(error.message||error)},event.origin==='null'?'*':event.origin);}
         });

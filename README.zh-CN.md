@@ -74,3 +74,14 @@ The full player uses the original 69px WMP tray asset. Secondary controls adapt 
 ## Interactive gallery / 交互式组件教程
 
 Open [examples.html](examples.html) on the local server for live components, a three-step guide and configurable copyable HTML. Set the real hosting folder before copying. / 打开组件展示页可试用组件、阅读三步教程并生成嵌入代码；复制前请填写实际部署目录。
+
+## Player colors / 播放器配色
+
+Use the gallery palette to preview all player components live and copy their configured markup. Optional `color="#356c50"` and `accent="#77c83b"` attributes accept six-digit hex colors; omit both for the original skin. `color` changes the chrome and `accent` changes the play jewel, seek/volume fills and meter. The original vector geometry, media artwork and visualizer canvas remain unchanged. Set attributes dynamically or call `await player.setTheme({color:"#356c50", accent:"#77c83b"})` after ready. Pass null to restore a channel; changing colors does not reload playback.
+
+组件展示页提供实时调色与预设，复制代码时自动保留配色。外壳 `color` 和播放键/进度 `accent` 分别接受六位 HEX 色值；省略属性即可恢复原版。动态调色不重新加载播放会话，不改变封面、视频或 MilkDrop 画面。
+
+```html
+<milkdrop-player mode="mini" variant="classic" color="#356c50" accent="#77c83b"
+  style="width:260px;height:86px"></milkdrop-player>
+```
