@@ -181,6 +181,12 @@
       "version": "3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a",
       "source": "https://github.com/M0Rf30/projectm-presets",
       "sha256": "d439fb9a4fdc01ba8cff505996ceb368efc0ad1ed0d9538896112105df90c736"
+    },
+    {
+      "path": "vendor/winamp-index.js",
+      "version": "e03b83e3338d8f1ed6cbcf908c719f249ef24288 / 6368812f27bc747b517218fbf89d21d59afce4d9",
+      "source": "https://github.com/projectM-visualizer/presets-milkdrop-original and https://github.com/projectM-visualizer/presets-milkdrop-texture-pack",
+      "sha256": "cfe2b4efe2d7a4165506c89992bfe4804b8b42fc663e085cd30a3c47090e17b4"
     }
   ]
 }
