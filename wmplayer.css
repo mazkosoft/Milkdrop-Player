@@ -2180,3 +2180,8 @@ video { position: relative; z-index: 1; }
 :host([data-layout=mini]:is([data-mini-variant=classic],[data-mini-variant=visual])) .mini-assembly>.track-orb{width:100%;height:auto;aspect-ratio:1;max-height:100%;align-self:center;justify-self:stretch;}
 :host([data-layout=mini][data-mini-fit=tight]:is([data-mini-variant=classic],[data-mini-variant=visual])) .mini-assembly{grid-template-columns:min(65px,29%) minmax(0,1fr);}
 :host([data-layout=mini][data-mini-fit=tight]:is([data-mini-variant=classic],[data-mini-variant=visual])) .mini-assembly>.track-orb{width:100%;height:auto;aspect-ratio:1;}
+
+/* Artwork-first panel: equal top/left/right inset, square artwork in a portrait shell. */
+:host([data-layout=mini][data-mini-variant=square]) .mini-assembly #now-playing .track-orb{width:min(100%,max(1px,calc(100vh - 124px)));height:auto;aspect-ratio:1;max-height:100%;align-self:start;justify-self:center;}
+:host([data-layout=mini][data-mini-variant=square]) .mini-assembly .track-copy{box-sizing:border-box;padding:0 29px!important;}
+:host([data-layout=mini][data-mini-variant=square]) .mini-information #mini-add{top:auto!important;bottom:19px!important;right:5px!important;}
