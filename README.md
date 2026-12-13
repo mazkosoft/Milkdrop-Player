@@ -49,7 +49,7 @@ Host the complete dist folder on your website, for example under /milkdrop/. Loa
 | Library | Source and version |
 | --- | --- |
 | Classic | MilkDrop 1 classics |
-| Winamp | Original MilkDrop 1/2 imports and textures |
+| Winamp | 552 original MilkDrop presets, upstream on-demand loading and texture cache |
 | Curated | Selected MilkDrop 2 ports |
 | Community | MilkDrop 2 expansion packs |
 | Windows | Screened WMP legacy ports and two demos |

@@ -1,4 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Third-party notices / 鸣谢与许可 · MilkDrop Player</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="docs.css"></head><body><header><a class="brand" href="index.html"><img src="logo.svg" alt="">MilkDrop Player</a><nav><a href="examples.html">Components</a><a href="guide.html">Guide</a><a href="credits.html">Credits</a><a href="privacy.html">Privacy</a></nav></header><main><div class="window"><div class="titlebar">Third-party notices / 鸣谢与许可</div><article><h1>Third-party notices</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸣谢与许可 · MilkDrop Player</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="docs.css"><script src="site-language.js"></script></head><body><header class="top"><div class="top-inner"><a class="brand" href="index.html"><img src="logo.svg" width="25" height="25" alt="">MilkDrop Player</a><nav><a href="index.html"><span data-en="Full player">完整播放器</span></a><a href="examples.html#palette"><span data-en="Colors">调色</span></a><a href="examples.html#gallery"><span data-en="Gallery">组件展示</span></a><a href="examples.html#generator"><span data-en="Embed code">嵌入代码</span></a><a href="examples.html#help"><span data-en="Help">使用说明</span></a><a href="guide.html"><span data-en="Guide">指南</span></a><a href="credits.html" aria-current="page"><span data-en="Credits">鸣谢</span></a><a href="privacy.html"><span data-en="Privacy">隐私</span></a><button id="language" type="button">English</button></nav></div></header><main class="doc-main"><div class="doc-path"><a href="examples.html"><span data-en="Components">组件展示</span></a> / <span data-en="Third-party notices">鸣谢与许可</span></div><article class="doc-article" data-doc-lang="zh"><h1>鸣谢与第三方许可</h1>
+<p>根目录 MIT 许可证仅适用于 Mazko 拥有的原创贡献，不会重新授权以下第三方素材。分发时请保留相应许可与署名。项目为独立公开预览，与 Microsoft、Winamp 无隶属或背书关系。</p>
+<h2>DavidJCobb / wmp-svg</h2>
+<ul>
+<li>原始项目：<a href="https://github.com/DavidJCobb/wmp-svg">https://github.com/DavidJCobb/wmp-svg</a></li>
+<li>核对版本：84df38f3cebcc0d6d34547b60afd1beb5dbec3d7。</li>
+<li>涉及 wmplayer.js、wmplayer.playlist.js、wmplayer.slider.js、对应 CSS 与十个 spritesheet SVG。</li>
+<li>本项目修改包括布局、播放列表、全屏、响应式、媒体状态与调色；调色引擎沿用原始 SVG 几何及渐变。</li>
+<li><strong>授权仍待确认</strong>：核对版本未找到明确许可证，原始资源不受 Mazko 的 MIT 授权覆盖。授权申请：<a href="https://github.com/DavidJCobb/wmp-svg/issues/1">https://github.com/DavidJCobb/wmp-svg/issues/1</a></li>
+<li><a href="licensing.html">授权审查</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/provenance.json">逐文件来源</a></li>
+</ul>
+<h2>Butterchurn 与预设库</h2>
+<ul>
+<li>Butterchurn 2.6.7，Jordan Berg，MIT，原始包未修改。<a href="https://github.com/jberg/butterchurn">https://github.com/jberg/butterchurn</a></li>
+<li>butterchurn-presets 2.4.7，MIT 包许可；内置 100 个精选预设，保留原作者名称。<a href="https://github.com/jberg/butterchurn-presets">https://github.com/jberg/butterchurn-presets</a></li>
+<li>MD1、Extra、Extra2 来自同一上游包，社区预设个别权利可能不同；不宣称本项目拥有预设版权。</li>
+<li>原始 MilkDrop 由 Ryan Geiss 创作。</li>
+<li><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/LICENSE-butterchurn">Butterchurn 许可</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/LICENSE-butterchurn-presets">预设包许可</a></li>
+</ul>
+<h2>Winamp 原版库</h2>
+<ul>
+<li>原始预设：<a href="https://github.com/projectM-visualizer/presets-milkdrop-original">https://github.com/projectM-visualizer/presets-milkdrop-original</a></li>
+<li>配套纹理：<a href="https://github.com/projectM-visualizer/presets-milkdrop-texture-pack">https://github.com/projectM-visualizer/presets-milkdrop-texture-pack</a></li>
+<li>整套原版资源的统一再分发授权未确认。播放器内置 552 个文件名索引；选中效果时直接从上游获取对应预设，并缓存 67 张配套纹理。不由本项目重新打包原版文件。</li>
+</ul>
+<h2>MilkDrop 2 Web</h2>
+<p>Ryan Geiss / Nullsoft / Cockos。<a href="https://www.geisswerks.com/milkdrop2web/">https://www.geisswerks.com/milkdrop2web/</a> 。Web 移植及 Geiss HDR 部分 Apache-2.0，MilkDrop 2.25c 部分 BSD-3-Clause，NS-EEL 使用原始许可。相关许可保留于 vendor/md2web-source。宿主集成和本地纹理处理有所修改，原社区预设档案不打包。</p>
+<h2>WMP Legacy Visualizers</h2>
+<p>Ryan Circelli，<a href="https://github.com/ryancircelli/wmp-legacy-visualizers">https://github.com/ryancircelli/wmp-legacy-visualizers</a> 。版本 cc79d5f28640d6c00926e9a90c039f645f59b03f。MIT，Goom 子系统 LGPL-2.1-only；原视觉设计归各作者。部分图像与 TwistedPixel 脚本由上游重制，不代表本项目取得所有素材的授权。</p>
+<p><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-source.zip">对应源码压缩包</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-rebuild.ts">重建适配器</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/WMP_LEGACY.md">重建说明</a></p>
+<h2>Lactea 与 M0Rf30</h2>
+<p>M0Rf30，<a href="https://github.com/M0Rf30/lactea">https://github.com/M0Rf30/lactea</a> ，MIT 或 Apache-2.0。采用公开部署的 JS/WASM，获取日期 2026-12-13；与核对的源码版本 cc02ed3cc1bbd7bf03c840b2a8b504cd0fd3e2ac 的精确构建一致性尚未独立核实。六个 .milk2 示例来自该源码版本。</p>
+<p>另外九个原创 MilkDrop 2 扩展来自 <a href="https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a">https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a</a> ，MIT，Copyright 2026 Gianluca Boiano。预设文本未修改。</p>
+<p><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/lactea/THIRD_PARTY_NOTICES.md">第三方声明</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/lactea/LICENSE-MIT">MIT</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/lactea/LICENSE-APACHE">Apache</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/lactea/LICENSE-M0Rf30-presets">扩展预设许可</a></p>
+<h2>其他组件与设计参考</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>用途与许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/jaames/iro.js">iro.js</a> 5.5.2</td>
+<td>James Daniel，二维取色器，MPL-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aadsm/jsmediatags">jsmediatags</a> 3.9.7</td>
+<td>媒体封面读取，BSD-3-Clause</td>
+</tr>
+<tr>
+<td><a href="https://github.com/khang-nd/7.css">7.css</a> 0.21.1</td>
+<td>Windows 7 对话框控件，MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Ingan121/WMPotify">WMPotify</a></td>
+<td>Aero 视觉设计参考；不打包其源码或素材</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/playwright">Playwright</a> 1.62.1</td>
+<td>开发测试，Apache-2.0，不进入播放器构建</td>
+</tr>
+</tbody>
+</table>
+<p>完整资源哈希与来源记录在 <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/manifest.json">vendor/manifest.json</a>。截图来自程序实际运行及合成测试音频，不包含商业音乐、视频或封面。</p>
+<p><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/THIRD_PARTY_NOTICES.md">英文原始许可声明</a></p>
+</article><article class="doc-article" data-doc-lang="en" hidden><h1>Third-party notices</h1>
 <p>The root MIT license applies only to original contributions owned by Mazko. It does not relicense the following third-party components. Keep this file and the notices below in redistributed copies.</p>
 <h2>DavidJCobb / wmp-svg</h2>
 <ul>
@@ -55,4 +122,6 @@
 <p><a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-source.zip">Source archive</a> and <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/vendor/wmp-legacy-rebuild.ts">rebuild adapter</a> are provided. See <a href="https://github.com/mazkosoft/Milkdrop-Player/blob/main/docs/WMP_LEGACY.md">rebuild instructions</a> for replacing the separately loaded engine. Original visual design rights and wmp-svg authorization remain unresolved.</p>
 <h2>M0Rf30 additional presets</h2>
 <p>Nine original MilkDrop 2 presets from <a href="https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a">https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a</a> , MIT, copyright 2026 Gianluca Boiano. Unmodified preset text packaged in the catalog. License: vendor/lactea/LICENSE-M0Rf30-presets.</p>
-</article></div><footer><a href="examples.html">← Back to components / 返回组件展示</a> · <a href="https://github.com/mazkosoft/Milkdrop-Player">GitHub</a></footer></main></body></html>
+<h2>Winamp upstream catalog</h2>
+<p>The filename index contains 552 original presets from <a href="https://github.com/projectM-visualizer/presets-milkdrop-original/tree/e03b83e3338d8f1ed6cbcf908c719f249ef24288">https://github.com/projectM-visualizer/presets-milkdrop-original/tree/e03b83e3338d8f1ed6cbcf908c719f249ef24288</a> and 67 texture file paths from <a href="https://github.com/projectM-visualizer/presets-milkdrop-texture-pack/tree/6368812f27bc747b517218fbf89d21d59afce4d9">https://github.com/projectM-visualizer/presets-milkdrop-texture-pack/tree/6368812f27bc747b517218fbf89d21d59afce4d9</a> . A selected original file and texture files are fetched directly from <a href="http://raw.githubusercontent.com">raw.githubusercontent.com</a> and cached locally; the preset and texture payloads are not redistributed by this project. A collection-wide redistribution license has not been verified. Preserve original authorship and terms.</p>
+</article><footer>MilkDrop Player · Mazko / Mazkosoft · <a href="examples.html"><span data-en="Back to components">返回组件展示</span></a> · <a href="https://github.com/mazkosoft/Milkdrop-Player">GitHub</a></footer></main><script>(()=>{let lang=SiteLanguage.get();const nodes=[...document.querySelectorAll("[data-en]")];for(const n of nodes)n.dataset.zh=n.textContent;function update(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.title=(lang==="zh"?"鸣谢与许可":"Third-party notices")+" · MilkDrop Player";for(const n of nodes)n.textContent=n.dataset[lang];for(const a of document.querySelectorAll("[data-doc-lang]"))a.hidden=a.dataset.docLang!==lang;document.getElementById("language").textContent=lang==="zh"?"English":"简体中文";}document.getElementById("language").onclick=()=>{lang=lang==="zh"?"en":"zh";SiteLanguage.set(lang);update();};update();})();</script></body></html>

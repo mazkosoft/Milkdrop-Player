@@ -1,0 +1,1 @@
+(function(){const key='milkdrop-site-language';window.SiteLanguage={get(){try{const v=localStorage.getItem(key);if(v==='zh'||v==='en')return v;}catch{}return navigator.language.toLowerCase().startsWith('zh')?'zh':'en';},set(v){try{localStorage.setItem(key,v);}catch{}}};})();

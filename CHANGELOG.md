@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 552-entry Winamp original preset index with direct pinned upstream loading and browser cache.
+- Shared sticky gallery/documentation navigation and persistent bilingual document views.
+
+
 - Six selected MilkDrop 3 double presets; remove the 10 CaYaDev additions; retain 9 M0Rf30 extensions and retain the uncategorized library.
 - File-compatible WASM loader, clearer GPU fallback notices and WMP-style status windows.
 - Rendered HTML guide, credits and privacy pages; refreshed bilingual README screenshots.

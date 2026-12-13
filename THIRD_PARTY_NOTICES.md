@@ -85,3 +85,7 @@ M0Rf30, https://github.com/M0Rf30/lactea (MIT OR Apache-2.0), with additional th
 ## M0Rf30 additional presets
 
 Nine original MilkDrop 2 presets from https://github.com/M0Rf30/projectm-presets/tree/3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a , MIT, copyright 2026 Gianluca Boiano. Unmodified preset text packaged in the catalog. License: vendor/lactea/LICENSE-M0Rf30-presets.
+
+## Winamp upstream catalog
+
+The filename index contains 552 original presets from https://github.com/projectM-visualizer/presets-milkdrop-original/tree/e03b83e3338d8f1ed6cbcf908c719f249ef24288 and 67 texture file paths from https://github.com/projectM-visualizer/presets-milkdrop-texture-pack/tree/6368812f27bc747b517218fbf89d21d59afce4d9 . A selected original file and texture files are fetched directly from raw.githubusercontent.com and cached locally; the preset and texture payloads are not redistributed by this project. A collection-wide redistribution license has not been verified. Preserve original authorship and terms.

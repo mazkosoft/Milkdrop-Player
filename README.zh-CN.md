@@ -49,7 +49,7 @@ http://127.0.0.1:8080 · http://127.0.0.1:8080/examples.html
 | 分类 | 来源与版本 |
 | --- | --- |
 | 经典 | MilkDrop 1 经典预设 |
-| Winamp | MilkDrop 1/2 原版文件及纹理，用户导入 |
+| Winamp | 552 个原版 MilkDrop 预设，按需从上游加载及纹理缓存 |
 | 精选 | MilkDrop 2 精选移植 |
 | 社区 | MilkDrop 2 社区扩展 |
 | Windows | 筛选后的 WMP 经典移植效果及两个演示 |
