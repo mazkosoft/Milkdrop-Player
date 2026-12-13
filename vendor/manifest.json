@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "path": "vendor/butterchurn.min.js",
+      "version": "2.6.7",
+      "source": "https://cdn.jsdelivr.net/npm/butterchurn@2.6.7/lib/butterchurn.min.js",
+      "sha256": "4e67421bc18d48fac4a6ff4e69e2778f770737fbdd4e323438da154085b4818d"
+    },
+    {
+      "path": "vendor/butterchurnPresets.min.js",
+      "version": "2.4.7",
+      "source": "https://cdn.jsdelivr.net/npm/butterchurn-presets@2.4.7/lib/butterchurnPresets.min.js",
+      "sha256": "136c746836aef6dff8a1f6a93ede48c7bbe4da27d2f44de6b59ebc56ffefca10"
+    },
+    {
+      "path": "vendor/LICENSE-butterchurn",
+      "sha256": "e5c204814d7119c939d9f111691e0c2008607d09c2f4679691e6dc5a10f24b98"
+    },
+    {
+      "path": "vendor/LICENSE-butterchurn-presets",
+      "sha256": "e5c204814d7119c939d9f111691e0c2008607d09c2f4679691e6dc5a10f24b98"
+    },
+    {
+      "path": "vendor/milkdropClassicPacks.js",
+      "version": "2.4.7 (MD1, Extra, Extra2)",
+      "source": "https://www.npmjs.com/package/butterchurn-presets/v/2.4.7",
+      "sha256": "7ef426e88816cda87a29d1e3bee645fa0ab937d371fd349ea44851d1ee00d97c"
+    },
+    {
+      "path": "vendor/jsmediatags.min.js",
+      "version": "3.9.7",
+      "source": "https://www.npmjs.com/package/jsmediatags/v/3.9.7",
+      "sha256": "9eeafeb1eedf87642384ec026a35a387ff36c0f6bb7048c292c79cab03c1b3a9"
+    },
+    {
+      "path": "vendor/LICENSE-jsmediatags",
+      "version": "3.9.7",
+      "source": "https://www.npmjs.com/package/jsmediatags/v/3.9.7",
+      "sha256": "6739d7c4560ab955c04763d925ad0141b613fa2b35492bfc8267e394c092a99b"
+    },
+    {
+      "path": "vendor/7.scoped.css",
+      "version": "0.21.1",
+      "source": "https://www.npmjs.com/package/7.css/v/0.21.1",
+      "sha256": "583a27d5dd81875f7e85df65da06451ae4ff6f01aa8687357ebcd0e04cc658f1"
+    },
+    {
+      "path": "vendor/LICENSE-7.css",
+      "version": "0.21.1",
+      "source": "https://www.npmjs.com/package/7.css/v/0.21.1",
+      "sha256": "8832cc52f788643dd2b45796d8f3fd035f48ac35f3242c90db79c2af0668e70b"
+    },
+    {
+      "path": "vendor/md2web-embedded.js",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "c32316c5703e978f64528d8af30c5ca2cdc971ff1dc1f07d54e661e8f705ada6"
+    },
+    {
+      "path": "vendor/md2web-source/LICENSE.txt",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b"
+    },
+    {
+      "path": "vendor/md2web-source/MILKDROP-LICENSE.txt",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "df793493f088c35044adc7fb995d34d8299ed2daf6455b208ca6562d3f9cb9ec"
+    },
+    {
+      "path": "vendor/md2web-source/NOTICE.txt",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "1829c5e47625f6de0df503aa97add6a35bf9bcc5108298e5303f5a6943044661"
+    },
+    {
+      "path": "vendor/md2web-source/NS-EEL-LICENSE.txt",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "4f76dec7a6cec061a3ec982a84177dc251c79bbef28f94d72c96355eecb330d4"
+    },
+    {
+      "path": "vendor/md2web-source/OUTPUTS.txt",
+      "version": "2026-12-07 source snapshot; embedded adaptation",
+      "source": "https://www.geisswerks.com/milkdrop2web/",
+      "sha256": "fc38b6c2e2434b98eae5cbe7a0146a1a065f8f0a6e2c20a99ce97b1245821db1"
+    },
+    {
+      "path": "vendor/iro.min.js",
+      "version": "5.5.2",
+      "source": "https://www.npmjs.com/package/@jaames/iro/v/5.5.2",
+      "sha256": "5d08eedbac9af7212f5fdf7e336aeb2da87ac47b2364818ad4bbd7fcbdd18d0d"
+    },
+    {
+      "path": "vendor/LICENSE-iro",
+      "version": "5.5.2",
+      "source": "https://www.npmjs.com/package/@jaames/iro/v/5.5.2",
+      "sha256": "4b89d4518bd135ab4ee154a7bce722246b57a98c3d7efc1a09409898160c2bd1"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+# Third-party notices
+
+The root MIT license applies only to original contributions owned by Mazko. It does not relicense the following third-party components. Keep this file and the notices below in redistributed copies.
+
+## DavidJCobb / wmp-svg
+
+- Project: https://github.com/DavidJCobb/wmp-svg
+- Author credited by upstream: DavidJCobb.
+- Reviewed revision: `84df38f3cebcc0d6d34547b60afd1beb5dbec3d7`.
+- Files: `wmplayer.js`, `wmplayer.playlist.js`, `wmplayer.slider.js`, `wmplayer.css`, `wmplayer.buttons.css`, `wmplayer.slider.css`, and all ten `spritesheet-*.svg` files.
+- Local modifications: playlist layout and UI, fullscreen integration, playback promise handling, responsive styling, now-playing metadata, immersive controls, slider stylesheet URL normalization and related player integration. Some modifications predate this preparation.
+- Permission status: unresolved. No explicit license was located in the reviewed tree. These files are not covered by Mazko's MIT grant. Resolve permission before public redistribution or deployment.
+- Evidence and next steps: [licensing review](docs/LICENSING.md), [per-file provenance](docs/provenance.json).
+
+## Butterchurn 2.6.7
+
+- Project: https://github.com/jberg/butterchurn
+- Bundled file: `vendor/butterchurn.min.js`.
+- License: MIT, copyright (c) 2013-2018 Jordan Berg, as stated in the upstream notice.
+- Full notice: [vendor/LICENSE-butterchurn](vendor/LICENSE-butterchurn).
+- Bundle is preserved without local edits.
+
+## butterchurn-presets 2.4.7
+
+- Project: https://github.com/jberg/butterchurn-presets
+- Bundled file: `vendor/butterchurnPresets.min.js`.
+- Package license: MIT, copyright (c) 2013-2018 Jordan Berg, as stated in the upstream notice.
+- Full notice: [vendor/LICENSE-butterchurn-presets](vendor/LICENSE-butterchurn-presets).
+- The package provides 100 presets in this bundled version. The supplied package notice is preserved; this is not a new authorship claim over individual presets.
+
+Fixed download URLs and checksums are recorded in `vendor/manifest.json`.
+
+## Development tooling
+
+Playwright and playwright-core 1.62.1 are development-only dependencies under Apache-2.0. Sources: https://github.com/microsoft/playwright. Installed packages include their own license/notice files. They are excluded from the player build. Dependency versions and integrity values are recorded in `package-lock.json`.
+
+Official GitHub Actions are pinned to full commit IDs in the workflows. They run in GitHub's CI environment and are not bundled into the player.
+
+## Names and media
+
+Windows Media Player and Microsoft names are used to describe the visual inspiration. This is an independent project and does not claim Microsoft affiliation, endorsement or trademark rights.
+
+No commercial songs, videos, album covers or extracted Microsoft raster assets are added by this project preparation. Documentation screenshots show the real application playing a programmatically generated test tone. The WMP-inspired SVG assets retain the permission status described above.
+
+## UI design reference
+
+The Aero layout was visually informed by [Ingan121/WMPotify](https://github.com/Ingan121/WMPotify). No WMPotify resources, compiled theme, screenshots or source snippets are bundled. See [design reference](docs/DESIGN_REFERENCE.md).
+
+## Classic MilkDrop preset packs
+
+`vendor/milkdropClassicPacks.js` packages the MD1, Extra and Extra2 converted presets from butterchurn-presets 2.4.7, with author names retained. The package MIT license is in `vendor/LICENSE-butterchurn-presets`; individual community preset terms may differ. Source: https://github.com/jberg/butterchurn-presets. Original MilkDrop by Ryan Geiss.
+
+## Embedded media artwork
+
+jsmediatags 3.9.7, BSD-3-Clause license (`vendor/LICENSE-jsmediatags`), https://github.com/aadsm/jsmediatags. Reads embedded artwork from local ID3, MP4 and FLAC tags.
+
+## 7.css
+
+7.css 0.21.1 by khang-nd, MIT. https://github.com/khang-nd/7.css. The unmodified scoped distribution and its license are retained in `vendor/7.scoped.css` and `vendor/LICENSE-7.css`. Used for Windows 7 dialog controls and caption buttons.
+
+## MilkDrop 2 Web (embedded adaptation)
+
+Ryan Geiss / Nullsoft / Cockos. Source snapshot downloaded from https://www.geisswerks.com/milkdrop2web/ . Web port and Geiss HDR portions Apache-2.0, MilkDrop 2.25c portions BSD-3-Clause, NS-EEL evaluator under its original license. Full original LICENSE.txt, MILKDROP-LICENSE.txt, NOTICE.txt, NS-EEL-LICENSE.txt and OUTPUTS.txt retained in vendor/md2web-source. Modified host integration, local-only texture handling and bundling are marked in source. The original community preset/texture archive is not bundled; raw .milk files and images may be imported by the user. Two simple original demonstration presets are provided. Individual third-party presets retain their own rights. Rebuild the bundle with `npm exec --package esbuild -- esbuild vendor/md2web-source/embedded-entry.js --bundle --format=iife --minify --legal-comments=inline --outfile=vendor/md2web-embedded.js`.
+
+### Color skin derivation
+
+The optional `player-theme.js` palette engine contains color-adjustable copies of the original credited WMP SVG spritesheets. The underlying vector geometry, masks and gradient structure remain derived from the original assets; their upstream terms apply. No new redistribution permission is implied. The original files remain in place for the default skin.
+
+### iro.js 5.5.2
+
+Unmodified color picker by James Daniel, MPL-2.0. License: vendor/LICENSE-iro. Corresponding source: https://github.com/jaames/iro.js/tree/v5.5.2 (or the package repository at https://github.com/jaames/iro.js). Distributed locally; no CDN requests are required.
