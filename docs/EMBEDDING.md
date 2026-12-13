@@ -129,7 +129,3 @@ MilkDrop 3 分类含六个双预设，支持导入 .milk2。Lactea 引擎独立�
 ## Documentation pages
 
 The component gallery links to rendered guide.html, credits.html, privacy.html and licensing.html. Version labels and sources appear below the preset selector. The Other category includes nine M0Rf30 MilkDrop 2 additions and uncategorized presets. MilkDrop 3 is a selected six-preset library; add compatible .milk2 files locally. Direct file use is supported when WebGPU is available; localhost or HTTPS is recommended.
-
-## Proportional resizing
-
-Drag the bottom-right grip on any gallery preview. The default previews are enlarged; copy or configure uses the chosen scale. In the generator, lock proportions to scale the entire component, including typography, controls, artwork and visual canvas; unlock to set independent responsive dimensions. The optional scale attribute takes a number from 0.5 to 3. It preserves the component’s original internal viewport and scales the whole iframe to the actual available width. For example, <code>scale="1.5"</code> enlarges Mini Classic to 390 × 129 px when space permits. A narrower container reduces the actual scale automatically. Changing scale does not reload media. Omit scale for the original responsive behavior. Keep ancestor overflow visible for the Mini Visual expanded overlay.
