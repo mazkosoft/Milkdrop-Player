@@ -28,8 +28,6 @@ npm run dev
 
 http://127.0.0.1:8080 · http://127.0.0.1:8080/examples.html
 
-- Proportional drag resizing; generated markup preserves the scale, or unlock for independent width and height.
-
 ## Embed on your website
 
 Host the complete dist folder on your website, for example under /milkdrop/. Load the script once. The gallery generates copyable markup and color options.

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Larger gallery previews and optional proportional scale attribute, corner drag resizing, ratio-locked code generation, and larger compact artwork.
+- Refine compact player artwork proportions and balance vertical spacing.
 - Normalize creator display to mazko and add public website, email and verified social links.
 
 
