@@ -56,3 +56,7 @@ M0Rf30，https://github.com/M0Rf30/lactea ，MIT 或 Apache-2.0。采用公开�
 完整资源哈希与来源记录在 [vendor/manifest.json](vendor/manifest.json)。截图来自程序实际运行及合成测试音频，不包含商业音乐、视频或封面。
 
 [英文原始许可声明](https://github.com/mazkosoft/Milkdrop-Player/blob/main/THIRD_PARTY_NOTICES.md)
+
+## 商用参考分类
+
+首批 9 个 M0Rf30 原创预设已核对原文件和 MIT 许可（固定版本 3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a）。分类仅表示预设来源和许可已核实，不代表音乐、外部纹理、所有输出或其他第三方权利均已取得授权。

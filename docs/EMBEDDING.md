@@ -129,3 +129,7 @@ MilkDrop 3 分类含六个双预设，支持导入 .milk2。Lactea 引擎独立�
 ## Documentation pages
 
 The component gallery links to rendered guide.html, credits.html, privacy.html and licensing.html. Version labels and sources appear below the preset selector. The Other category includes nine M0Rf30 MilkDrop 2 additions and uncategorized presets. MilkDrop 3 is a selected six-preset library; add compatible .milk2 files locally. Direct file use is supported when WebGPU is available; localhost or HTTPS is recommended.
+
+## Commercial preset reference
+
+The Commercial (MIT) filter contains nine original M0Rf30 MilkDrop 2 presets from projectm-presets revision 3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a. Bundled preset contents and MIT license were matched to the upstream checkout; shaders reference built-in noise/feedback samplers. This is an overlapping filter, not a new rendering engine or a blanket guarantee for exported visuals. Audio, externally supplied textures, third-party artwork and other rights remain separate. Keep the MIT copyright and permission notice when distributing the presets or substantial portions. See [upstream source](https://github.com/M0Rf30/projectm-presets) and the bundled license in vendor/lactea/LICENSE-M0Rf30-presets. Other collections are not classified as commercially cleared.

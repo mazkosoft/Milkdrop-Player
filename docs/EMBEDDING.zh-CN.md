@@ -108,3 +108,7 @@ Lactea 为独立按需加载的 WebAssembly/WebGPU 兼容引擎，不是原生 M
 宿主页面控制组件尺寸与位置，内部样式独立。深入修改可编辑 wmplayer.css 和 SVG 素材，遵循上游授权。导入的普通预设通常仅在当前会话有效；收藏与已保存的媒体、Winamp 下载缓存除外。不同浏览器的解码、GPU、权限和全屏行为可能不同。
 
 [组件展示](../examples.html) · [鸣谢与许可](../THIRD_PARTY_NOTICES.md) · [隐私说明](../PRIVACY.md)
+
+## 商用参考预设
+
+「商用参考」是独立筛选分类，首批包含 M0Rf30 原创的 9 个 MilkDrop 2 预设，已核对上游项目固定版本 3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a 的原文件与 MIT 许可证；着色器使用内置噪声及反馈采样器。原「其他」分类仍保留这些预设。此筛选不是对所有生成画面的无条件商用保证：音乐、额外导入的纹理、第三方美术素材及其他权利需另行确认。再分发预设或其实质部分时须保留 MIT 版权与许可声明。来源：[M0Rf30/projectm-presets](https://github.com/M0Rf30/projectm-presets)，随附许可证 vendor/lactea/LICENSE-M0Rf30-presets。其他分类未标记为商用许可已核实。

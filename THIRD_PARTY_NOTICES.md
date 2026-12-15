@@ -89,3 +89,7 @@ Nine original MilkDrop 2 presets from https://github.com/M0Rf30/projectm-presets
 ## Winamp upstream catalog
 
 The filename index contains 552 original presets from https://github.com/projectM-visualizer/presets-milkdrop-original/tree/e03b83e3338d8f1ed6cbcf908c719f249ef24288 and 67 texture file paths from https://github.com/projectM-visualizer/presets-milkdrop-texture-pack/tree/6368812f27bc747b517218fbf89d21d59afce4d9 . A selected original file and texture files are fetched directly from raw.githubusercontent.com and cached locally; the preset and texture payloads are not redistributed by this project. A collection-wide redistribution license has not been verified. Preserve original authorship and terms.
+
+## Commercial (MIT) preset filter
+
+Only the nine verified original M0Rf30 presets already bundled from projectm-presets revision 3c2c5170f4238363594f4c6bf2f4f0050ecfbc2a are listed initially. This filter identifies MIT-licensed preset source, not blanket clearance of every rendered frame or associated music/third-party assets. The bundled MIT notice remains applicable to redistributed preset source. Other preset collections are unchanged.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a Commercial (MIT) preset filter for the nine verified M0Rf30 originals, with source licensing and output-rights notes.
+
 - Artwork Player (variant=square): portrait layout with equal cover insets; preserve the original variant identifier.
 
 - Refine compact player artwork proportions and balance vertical spacing.
