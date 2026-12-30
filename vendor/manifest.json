@@ -54,7 +54,7 @@
       "path": "vendor/md2web-embedded.js",
       "version": "2026-12-07 source snapshot; embedded adaptation",
       "source": "https://www.geisswerks.com/milkdrop2web/",
-      "sha256": "c32316c5703e978f64528d8af30c5ca2cdc971ff1dc1f07d54e661e8f705ada6"
+      "sha256": "68db135adfa790ab60d7f296767e5668f129dafcb9c8ae15f58b0fc14b157fc9"
     },
     {
       "path": "vendor/md2web-source/LICENSE.txt",

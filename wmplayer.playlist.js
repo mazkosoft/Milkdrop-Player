@@ -278,7 +278,7 @@ class WMPlaylist extends EventTarget {
       
       let list = this.#indices_for_shuffle;
       let size = list.length;
-      for(let j = 0; j < list; ++j) {
+      for(let j = 0; j < size; ++j) {
          if (list[j] == i)
             list[j] = to;
          else if (list[j] > i && list[j] <= to)
@@ -301,7 +301,7 @@ class WMPlaylist extends EventTarget {
       
       let i;
       if (a instanceof WMPlaylistItem) {
-         let i = this.indexOf(a);
+         i = this.indexOf(a);
          if (i < 0)
             return;
       } else {
@@ -317,11 +317,7 @@ class WMPlaylist extends EventTarget {
       }
       this.#items.splice(i, count);
       
-      if (count == 1) {
-         let n = this.#indices_for_shuffle.indexOf(i);
-         if (n >= 0)
-            this.#indices_for_shuffle.splice(n, 1);
-      } else {
+      {
          let list = [];
          for(let n of this.#indices_for_shuffle) {
             if (n >= i && n < i + count)
@@ -415,7 +411,7 @@ class WMPlaylist extends EventTarget {
                return;
             i    = Math.floor(Math.random() * this.#items.length);
             next = i;
-            this.#indices_for_shuffle = Object.keys(this.#items);
+            this.#indices_for_shuffle = Array.from(this.#items.keys());
             this.#indices_for_shuffle.splice(i, 1);
          }
       }
@@ -439,7 +435,7 @@ class WMPlaylist extends EventTarget {
       }
       this.#items = Array.from(items); // deliberately clone
       this.#index = 0;
-      this.#indices_for_shuffle   = Object.keys(this.#items);
+      this.#indices_for_shuffle   = Array.from(this.#items.keys());
       this.#current_index_started = false;
       this.dispatchEvent(new Event("replaced"));
       this.#dispatch_current_item_changed();

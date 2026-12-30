@@ -108,7 +108,7 @@ class WMPlayerElement extends HTMLElement {
          <button class="basic-button stop" disabled title="Stop">Stop</button>
          <button class="prev-rw" disabled title="Previous (press and hold to rewind)">Previous</button>
       </div>
-      <button class="play-pause">Play</button>
+      <button class="play-pause" disabled>Play</button>
       <div class="right">
          <button class="next-ff" disabled title="Next (press and hold to fast-forward)">Next</button>
          <input type="checkbox" aria-label="Mute" aria-role="switch" class="basic-button mute" />
@@ -326,7 +326,7 @@ class WMPlayerElement extends HTMLElement {
       this.#media.addEventListener("ended", this.#on_media_ended.bind(this));
       {
          let bound = this.#update_buffering_state.bind(this);
-         this.#media.addEventListener("buffering", bound);
+         this.#media.addEventListener("waiting", bound);
          this.#media.addEventListener("stalled", bound);
          this.#media.addEventListener("canplay", bound);
          this.#media.addEventListener("canplaythrough", bound);
@@ -663,7 +663,7 @@ class WMPlayerElement extends HTMLElement {
       if (this.#playlist.size == 1) {
          this.#media[v ? "setAttribute" : "removeAttribute"]("loop", "loop");
       }
-      this.#update_loop_tooltip();
+      this.#update_loop_tooltip(v);
       this.#update_prev_next_state(this.#media.currentTime);
    }
    
@@ -1354,7 +1354,7 @@ class WMPlayerElement extends HTMLElement {
    #on_loop_ui_toggled() {
       this.loop = !this.#loop;
    }
-   #update_loop_tooltip(state) {
+   #update_loop_tooltip(state = this.#loop) {
       let node = this.#loop_button;
       if (state) {
          node.title = "Turn repeat off";
@@ -1410,9 +1410,9 @@ class WMPlayerElement extends HTMLElement {
       }
       if (this.#is_controlling_media_session) {
          if (v)
-            this.#media_session_restore_handler("stop");
-         else
             this.#media_session_disable_handler("stop");
+         else
+            this.#media_session_restore_handler("stop");
       }
    }
    
@@ -1478,14 +1478,19 @@ class WMPlayerElement extends HTMLElement {
    }
    #fast_playback_press_handler() {
       let handler = this.#bound_fast_playback_stop_on_release_handler;
-      window.addEventListener("blur",    handler);
-      window.addEventListener("mouseup", handler);
+      window.addEventListener("blur",          handler);
+      window.addEventListener("mouseup",       handler);
+      window.addEventListener("pointerup",     handler);
+      window.addEventListener("pointercancel", handler);
    }
    #fast_playback_stop_on_release_handler() {
+      this.#cancel_queued_fast_playback();
       this.#set_is_fast_playback(0);
       let handler = this.#bound_fast_playback_stop_on_release_handler;
-      window.removeEventListener("blur",    handler);
-      window.removeEventListener("mouseup", handler);
+      window.removeEventListener("blur",          handler);
+      window.removeEventListener("mouseup",       handler);
+      window.removeEventListener("pointerup",     handler);
+      window.removeEventListener("pointercancel", handler);
    }
    
    //
@@ -1583,10 +1588,10 @@ class WMPlayerElement extends HTMLElement {
    //
    
    #update_buffering_state(e) {
-      if (e.name == "buffering") {
+      if (e.type == "waiting" || e.type == "buffering") {
          this.#internals.states.add("buffering");
          this.#internals.states.delete("stalled");
-      } else if (e.name == "stalled") {
+      } else if (e.type == "stalled") {
          this.#internals.states.add("stalled");
          this.#internals.states.delete("buffering");
       } else {
