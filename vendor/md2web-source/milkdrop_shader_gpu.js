@@ -230,12 +230,13 @@ export async function create_shader_renderer(
     const pipeline_layout=device.createPipelineLayout({bindGroupLayouts:[layout]});
     const header = kInterface + declarations.join('\n') + '\n';
     const entry = `@fragment fn preset_pixel(@location(0) input_uv:vec2f, @location(1) polar:vec2f,
-      @location(2) original_uv:vec2f, @location(3) hue:vec3f)->@location(0) vec4f {
+      @location(2) original_uv:vec2f, @location(3) input_hue:vec3f)->@location(0) vec4f {
       // Native rad and ang name lanes of a by-value input. Separate scalar
       // locals also let an HLSL out argument take either one's address in WGSL.
       var radius=polar.x;
       var angle=polar.y;
       var uv=input_uv;
+      var hue=input_hue;
       var ret=vec3f(0);`;
     // Keep one record per emitted line so helper diagnostics retain preset row numbers.
     async function build_module({module_rows, statements}) {

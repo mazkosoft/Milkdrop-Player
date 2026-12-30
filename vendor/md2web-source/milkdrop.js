@@ -1094,12 +1094,14 @@ export function HandleKeyNormal(e) {
 // Modified by Mazko: embeddable host entry points, no independent audio player,
 // global input handlers, catalog navigation or autonomous animation loop.
 export async function embeddedStart(canvas, audioSource, onFailure) {
+  if (renderer) { try { renderer.device.destroy(); } catch {} renderer = null; }
   context={canvas,playlist:{playing_mp3s:true,audio:audioSource},Toast:()=>{}};
-  renderer=await create_renderer(canvas);
+  const current=await create_renderer(canvas);
+  renderer=current;
   stopped=false;preset_locked=true;limit_fps=false;
   started_at=previous=performance.now();frame=0;
-  renderer.device.lost.then(info=>{stopped=true;onFailure('WebGPU device lost: '+info.message);});
-  renderer.device.addEventListener('uncapturederror',event=>{stopped=true;onFailure(String(event.error?.message||event.error));});
+  current.device.lost.then(info=>{if(renderer!==current)return;stopped=true;onFailure('WebGPU device lost: '+info.message);});
+  current.device.addEventListener('uncapturederror',event=>{if(renderer!==current)return;stopped=true;onFailure(String(event.error?.message||event.error));});
 }
 let embeddedRequest=0, embeddedQueue=Promise.resolve();
 export function embeddedSelect(text,name) {

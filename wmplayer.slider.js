@@ -365,7 +365,11 @@ class WMPlayerSliderElement extends HTMLElement {
          if (step)
             magnitude *= step;
       }
+      let before = this.#value;
       this.value = this.#value + magnitude;
+      if (this.#value !== before) {
+         this.dispatchEvent(new Event("change"));
+      }
    }
    
    #clamp(value) {

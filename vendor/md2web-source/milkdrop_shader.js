@@ -121,7 +121,7 @@ export function translate_shader(rows, preset, stage, uniformity_retry = false) 
   const math_helpers = new Map();
   const module_rows = [];
   let statements = [];
-  let writable = new Set(['ret','uv','uv_orig','rad','ang']);
+  let writable = new Set(['ret','uv','uv_orig','rad','ang', ...(stage === 'comp' ? ['hue_shader'] : [])]);
   const written = new Set();
   const written_again = new Set();
   function record_write(name) {

@@ -182,7 +182,7 @@
             en: {now:'Now Playing', add:'Add Media', pane:'Pane', about:'About', credits:'Credits', ok:'OK', playlist:'Playlist', number:'No.', filename:'Name', length:'Length', localList:'Local playlist', current:'Current preset', pack:'Preset library', search:'Search presets or authors', prev:'‹ Previous', next:'Next ›', items:' items', playing:'Playing', paused:'Paused', waiting:'Waiting for media', noMedia:'No media selected', empty:'No media files', play:'Play', pause:'Pause', exit:'Exit Full Screen', full:'Full Screen', close:'Close', addFile:'Choose Media', welcome:'Music in motion', intro:'Select local audio for MilkDrop, or play a video.', unavailable:'MilkDrop unavailable', packs:['Classic','Winamp','Curated','Community','Windows','MilkDrop 3','Imported','Favorites','Other','Commercial (MIT)','All'], show:'Show side pane', hide:'Hide side pane'}
         };
         let lang = /^zh(?:-|$)/i.test(navigator.language || '') ? 'zh' : 'en';
-        try { const saved=localStorage.getItem('milkdrop-player-language'); if(saved==='en'||saved==='zh')lang=saved; } catch {}
+        try { const saved=new URLSearchParams(location.search).get('lang')||localStorage.getItem('milkdrop-player-language')||localStorage.getItem('milkdrop-site-language'); if(saved==='en'||saved==='zh')lang=saved; } catch {}
         const tr = key => labels[lang][key] || key;
         let infoKind = '';
         const site='https://max-os.netlify.app/';
@@ -227,7 +227,7 @@
             [...presetPack.options].forEach((opt,i)=>opt.textContent=tr('packs')[i]);
             root.getElementById('import-presets').textContent=lang==='en'?'Import presets…':'导入预设…';
             root.getElementById('preset-download').textContent=lang==='en'?'Get presets':'获取预设';
-            root.getElementById('stock-link').textContent=lang==='en'?'Original Winamp presets':'Winamp 原版预设';root.getElementById('texture-link').textContent=lang==='en'?'Texture pack':'纹理库';root.getElementById('stock-instructions').textContent=lang==='en'?'Select an effect to load its original file. Internet is required the first time; cached files work offline. Manual ZIP import is also available.':'选择预设即可加载原版文件，首次需要网络，缓存后可离线使用。也支持手动导入 ZIP 解压文件。';
+            root.getElementById('stock-link').textContent=lang==='en'?'Original Winamp presets':'Winamp 原版预设';root.getElementById('texture-link').textContent=lang==='en'?'Texture pack':'纹理库';root.getElementById('stock-instructions').textContent=lang==='en'?'Original Winamp presets and textures load on demand from bundled files (or upstream fallback) and cache locally. Manual ZIP import is also available.':'选择预设即可按需加载内置原版文件与贴图，并自动缓存。也支持手动导入 ZIP 解压文件。';
             root.getElementById('import-folder').title=lang==='en'?'Import preset folder':'导入预设文件夹';
             root.getElementById('preset-prev').textContent='‹';root.getElementById('preset-prev').title=tr('prev');root.getElementById('preset-more').textContent=lang==='en'?'Add preset files':'添加预设文件';root.getElementById('favorite-export').textContent=lang==='en'?'Export favorites':'导出收藏';root.getElementById('favorite-import').textContent=lang==='en'?'Import favorites':'导入收藏';root.getElementById('playlist-save').textContent=lang==='en'?'Save':'保存';root.getElementById('playlist-clear').textContent=lang==='en'?'Clear':'清空';updateFavoriteButton();
             root.getElementById('preset-next').textContent='›';root.getElementById('preset-next').title=tr('next');const random=root.getElementById('preset-random');random.title=lang==='en'?'Random in current library':'在当前分类随机选择';random.setAttribute('aria-label',random.title);for(const id of ['visual-random','fullscreen-random'])iconLabel(id,random.title);iconLabel('fullscreen-add',tr('add'));
@@ -265,7 +265,7 @@
         languageMenu.addEventListener('click',event=>{
             const option=event.target.closest('[data-lang]');if(!option)return;
             lang=option.dataset.lang;
-            try {localStorage.setItem('milkdrop-player-language',lang);} catch {}
+            try {localStorage.setItem('milkdrop-player-language',lang);localStorage.setItem('milkdrop-site-language',lang);} catch {}
             showLanguage(false);applyLanguage();languageButton.focus();
         });
         root.addEventListener('pointerdown',event=>{if(!event.composedPath().includes(languageMenu)&&!event.composedPath().includes(languageButton))showLanguage(false);});
@@ -570,7 +570,7 @@
         const favoriteKey='milkdrop-favorites-v1';let favorites=new Map();try{const saved=JSON.parse(localStorage.getItem(favoriteKey)||'[]');if(Array.isArray(saved))for(const entry of saved)if(entry&&typeof entry.name==='string')favorites.set(entry.name,entry);}catch{}
         function saveFavorites(){try{localStorage.setItem(favoriteKey,JSON.stringify([...favorites.values()]));return true;}catch{notify(lang==='en'?'Browser storage unavailable. Export your favorites.':'浏览器存储不可用，请导出收藏。',true);return false;}}
         function updateFavoriteButton(){const b=root.getElementById('preset-favorite');const yes=favorites.has(activePreset);b.textContent=yes?'★':'☆';b.setAttribute('aria-pressed',String(yes));b.disabled=!activePreset;b.title=(yes?(lang==='en'?'Remove favorite':'取消收藏'):(lang==='en'?'Add favorite':'收藏当前预设'));b.setAttribute('aria-label',b.title);}
-        function toggleFavorite(){if(!activePreset||!presets[activePreset])return;if(favorites.has(activePreset))favorites.delete(activePreset);else{const item=presets[activePreset];favorites.set(activePreset,{name:activePreset,...(item.md3&&!Object.hasOwn(window.Milkdrop3Presets||{},activePreset)?{text:item.text,format:'milk2'}:item.native&&(Object.hasOwn(presetGroups.local||{},activePreset)||Object.hasOwn(presetGroups.stock||{},activePreset))?{text:item.text}:{})});}saveFavorites();populatePresets();}
+        function toggleFavorite(){if(!activePreset||!presets[activePreset])return;if(favorites.has(activePreset))favorites.delete(activePreset);else{const item=presets[activePreset];const isBuiltInMd3=Object.hasOwn(window.Milkdrop3Presets||{},activePreset)||Object.hasOwn(window.OtherMilkdropPresets||{},activePreset);const isLocalRaw=item.native&&Object.hasOwn(presetGroups.local||{},activePreset)&&!item.stockPath;favorites.set(activePreset,{name:activePreset,...(item.md3&&!isBuiltInMd3?{text:item.text,format:'milk2'}:isLocalRaw?{text:item.text}:{})});}saveFavorites();populatePresets();}
         const nativePresets={
             "Built-in - Silver waveform":rawExample(["fDecay=0.965","zoom=1.012","rot=0.013","nWaveMode=7","fWaveAlpha=0.85","fWaveScale=1.1","bWaveThick=1","bAdditiveWaves=1","wave_r=0.65","wave_g=0.85","wave_b=1","per_frame_1=rot=0.012+0.014*sin(time*0.55);zoom=1.008+0.012*bass;"]),
             "Built-in - Blue spiral":rawExample(["fDecay=0.98","zoom=1.025","rot=0.035","nWaveMode=0","fWaveAlpha=0.8","bAdditiveWaves=1","wave_r=0.2","wave_g=0.55","wave_b=1","per_frame_1=rot=0.03+0.015*sin(time*0.45);zoom=1.02+0.015*bass;wave_g=0.55+0.15*sin(time);"])
@@ -606,7 +606,7 @@
             notify(lang==='en'?"MilkDrop dependencies failed to load. Media playback is still available; check the vendor folder.":'可视化依赖加载失败，仍可正常播放媒体。请检查 vendor 文件夹。', true);
         }
 
-        function updateLibraryDescription(){const data={"MD1":["MilkDrop 1 · 早期经典 Winamp 预设，保留原作者名称。","MilkDrop 1 · Early classic Winamp presets, original author names retained."],"stock":["MilkDrop 1/2 · Winamp 原版，选择即从上游加载并缓存。","MilkDrop 1/2 · Original Winamp presets, loaded on selection and cached."],"base":["MilkDrop 2 · Butterchurn 精选移植预设。","MilkDrop 2 · Curated Butterchurn ports."],"Extra":["MilkDrop 2 · 社区扩展收藏。","MilkDrop 2 · Community expansion packs."],"windows":["WMP 7–12 及扩展 · 经典 Windows 效果移植，已筛选可见画面。","WMP 7–12 and extensions · Screened legacy visualization ports."],"md3":["MilkDrop 3 · Lactea WebGPU，M0Rf30 双预设，支持 .milk2。","MilkDrop 3 · Lactea WebGPU, M0Rf30 double presets (.milk2)."],"local":["本次导入的 .milk 预设。","Imported .milk presets in this session."],"favorites":["浏览器收藏，支持 JSON 导入导出。","Browser favorites; import or export JSON."],"other":["MilkDrop 2 · M0Rf30 原创扩展及其他未归类预设。","Presets not covered by other libraries."],"commercial":["M0Rf30 原创预设 · MIT 许可已核实。音乐、外部素材及输出中的第三方权利需另行确认。","M0Rf30 original presets · MIT verified. Check separate rights to audio, external assets and third-party material in outputs."],"all":["所有可用预设，包含不同引擎。","All available presets across engines."]};root.getElementById("library-description").textContent=(data[presetPack.value]||data.all)[lang==="en"?1:0];}
+        function updateLibraryDescription(){const data={"MD1":["MilkDrop 1 · 早期经典 Winamp 预设，保留原作者名称。","MilkDrop 1 · Early classic Winamp presets, original author names retained."],"stock":["MilkDrop 1/2 · Winamp 原版，内置本地文件按需加载。","MilkDrop 1/2 · Original Winamp presets, loaded on demand from local files."],"base":["MilkDrop 2 · Butterchurn 精选移植预设。","MilkDrop 2 · Curated Butterchurn ports."],"Extra":["MilkDrop 2 · 社区扩展收藏。","MilkDrop 2 · Community expansion packs."],"windows":["WMP 7–12 及扩展 · 经典 Windows 效果移植，已筛选可见画面。","WMP 7–12 and extensions · Screened legacy visualization ports."],"md3":["MilkDrop 3 · Lactea WebGPU，M0Rf30 双预设，支持 .milk2。","MilkDrop 3 · Lactea WebGPU, M0Rf30 double presets (.milk2)."],"local":["本次导入的 .milk 预设。","Imported .milk presets in this session."],"favorites":["浏览器收藏，支持 JSON 导入导出。","Browser favorites; import or export JSON."],"other":["MilkDrop 2 · M0Rf30 原创扩展及其他未归类预设。","Presets not covered by other libraries."],"commercial":["M0Rf30 原创预设 · MIT 许可已核实。音乐、外部素材及输出中的第三方权利需另行确认。","M0Rf30 original presets · MIT verified. Check separate rights to audio, external assets and third-party material in outputs."],"all":["所有可用预设，包含不同引擎。","All available presets across engines."]};root.getElementById("library-description").textContent=(data[presetPack.value]||data.all)[lang==="en"?1:0];}
         function populatePresets() {presetGroups.commercial=Object.fromEntries(Object.entries(window.OtherMilkdropPresets||{}).filter(([name,item])=>presets[name]===item));const categorized=new Set(Object.entries(presetGroups).filter(([k])=>k!=="other"&&k!=="favorites"&&k!=="commercial").flatMap(([,v])=>Object.keys(v)));presetGroups.other=Object.fromEntries(Object.entries(presets).filter(([n])=>!categorized.has(n)));updateLibraryDescription();
             root.getElementById('stock-help').hidden=presetPack.value!=='stock';root.getElementById('favorite-tools').hidden=presetPack.value!=='favorites';root.getElementById('preset-advanced').hidden=!['stock','local','md3'].includes(presetPack.value);presetGroups.favorites=Object.fromEntries([...favorites.keys()].filter(n=>Object.hasOwn(presets,n)).map(n=>[n,presets[n]]));
             const collection = presetPack.value === 'all' ? presets : (presetGroups[presetPack.value] || {});
@@ -657,11 +657,54 @@
         root.getElementById('preset-folder').addEventListener('change',importPresetFiles);
         root.getElementById('import-folder').addEventListener('click',()=>root.getElementById('preset-folder').click());
         const stockManifest=window.WinampOriginalIndex;
+        const stockLocalURL=path=>'vendor/winamp-original/'+path.split('/').map(encodeURIComponent).join('/');
         const stockURL=(repo,rev,path)=>'https://raw.githubusercontent.com/projectM-visualizer/'+repo+'/'+rev+'/'+path.split('/').map(encodeURIComponent).join('/');
-        let stockTexturePromise;
-        async function stockCached(key,url,kind){let value;try{value=await MilkdropLocal.get(key);}catch{}if(value)return value;const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);value=kind==='text'?await res.text():await res.blob();if((kind==='text'?value.length:value.size)>20*1024*1024)throw Error('File too large');try{await MilkdropLocal.put(key,value);}catch{}return value;}
-        async function ensureStockTextures(){if(!nativeEngine||!stockManifest)return;return stockTexturePromise||=(async()=>{const paths=stockManifest.textures||[],images=[];let next=0;await Promise.all(Array.from({length:8},async()=>{while(next<paths.length){const path=paths[next++];try{const blob=await stockCached('winamp-texture:'+stockManifest.textureRevision+':'+path,stockURL('presets-milkdrop-texture-pack',stockManifest.textureRevision,path),'blob');images.push(new File([blob],path.split('/').pop(),{type:/\.png$/i.test(path)?'image/png':'image/jpeg'}));}catch(error){console.warn('Winamp texture unavailable',path,error);}}}));if(images.length)nativeEngine.embeddedTextures(images);return images.length;})();}
-        async function loadStockPreset(preset){if(preset.text)return;const path=preset.stockPath;if(!path)throw Error('Missing Winamp source');const text=await stockCached('winamp-preset:'+stockManifest.revision+':'+path,stockURL('presets-milkdrop-original',stockManifest.revision,path),'text');if(!/^\s*\[preset\d+\]/im.test(text))throw Error('Invalid preset');preset.text=text;}
+        const loadedStockTextures=new Set(), pendingStockTextures=new Map();
+        const builtinSamplers=new Set(['main','blur1','blur2','blur3','noise_lq','noise_lq_lite','noise_mq','noise_hq','noisevol_lq','noisevol_hq']);
+        async function fetchStockAsset(localUrl,remoteUrl,kind){
+            const tryFetch=async url=>{const res=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('HTTP '+res.status);const val=kind==='text'?await res.text():await res.blob();if((kind==='text'?val.length:val.size)>20*1024*1024)throw Error('File too large');return val;};
+            if(location.protocol!=='file:'){try{return await tryFetch(localUrl);}catch{}}
+            return await tryFetch(remoteUrl);
+        }
+        async function stockCached(key,localUrl,remoteUrl,kind){let value;try{value=await MilkdropLocal.get(key);}catch{}if(value)return value;value=await fetchStockAsset(localUrl,remoteUrl,kind);try{await MilkdropLocal.put(key,value);}catch{}return value;}
+        function neededStockTextures(text){
+            if(!text||!stockManifest?.textures?.length)return [];
+            const all=stockManifest.textures, needed=new Set();
+            const byStem=new Map(all.map(p=>[p.split('/').pop().replace(/\.[^.]+$/,'').toLowerCase(),p]));
+            for(const m of text.matchAll(/\bsampler_([A-Za-z0-9_]+)/g)){
+                let rootName=m[1].replace(/^(?:fw|wf|fc|cf|pw|wp|pc|cp)_/i,'').toLowerCase();
+                if(!rootName||builtinSamplers.has(rootName))continue;
+                const rand=/^rand(?:0[0-9]|1[0-5])(?:_(.*))?$/.exec(rootName);
+                if(rand){
+                    const prefix=(rand[1]||'').toLowerCase();
+                    for(const p of all){const fname=p.split('/').pop().toLowerCase();if(!prefix||fname.startsWith(prefix))needed.add(p);}
+                }else if(byStem.has(rootName)){
+                    needed.add(byStem.get(rootName));
+                }
+            }
+            return [...needed];
+        }
+        async function ensureStockTexturesFor(text){
+            if(!nativeEngine||!stockManifest)return;
+            const paths=neededStockTextures(text).filter(p=>!loadedStockTextures.has(p));
+            if(!paths.length)return;
+            const images=[];let next=0;
+            await Promise.all(Array.from({length:Math.min(8,paths.length)},async()=>{
+                while(next<paths.length){
+                    const path=paths[next++];
+                    let task=pendingStockTextures.get(path);
+                    if(!task){
+                        task=stockCached('winamp-texture:'+stockManifest.textureRevision+':'+path,stockLocalURL(path),stockURL('presets-milkdrop-texture-pack',stockManifest.textureRevision,path),'blob')
+                            .then(blob=>{loadedStockTextures.add(path);return new File([blob],path.split('/').pop(),{type:/\.png$/i.test(path)?'image/png':'image/jpeg'});})
+                            .finally(()=>pendingStockTextures.delete(path));
+                        pendingStockTextures.set(path,task);
+                    }
+                    try{images.push(await task);}catch(error){console.warn('Winamp texture unavailable',path,error);}
+                }
+            }));
+            if(images.length)nativeEngine.embeddedTextures(images);
+        }
+        async function loadStockPreset(preset){if(preset.text)return;const path=preset.stockPath;if(!path)throw Error('Missing Winamp source');const text=await stockCached('winamp-preset:'+stockManifest.revision+':'+path,stockLocalURL(path),stockURL('presets-milkdrop-original',stockManifest.revision,path),'text');if(!/^\s*\[preset\d+\]/im.test(text))throw Error('Invalid preset');preset.text=text;}
         presetPack.addEventListener('change', populatePresets);
         presetSearch.addEventListener('input', populatePresets);
         function stepPreset(step) {
@@ -735,7 +778,7 @@
                 if(md3Mode){md3Engine.render(performance.now());}else if(wmpMode){const now=performance.now();if(now-wmpFrameTime>=32){wmpFrameTime=now;wmpSource.fill(wmpLevel);wmpLevel.state=micStream||!media.paused?2:1;wmpEngine.render(wmpLevel);wmpEngine.present();}}else if(nativeMode) nativeEngine.embeddedRender(performance.now()); else visualizer.render();
                 animation = requestAnimationFrame(render);
             } catch (error) {
-                if(md3Mode){showMd3(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'MilkDrop 3 rendering failed; restored MilkDrop.':'MilkDrop 3 渲染失败，已恢复经典效果。',true);return;}if(wmpMode){showWmp(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'WMP effect failed; restored MilkDrop.':'Windows 效果渲染失败，已恢复 MilkDrop。',true);return;}if(nativeMode){fallbackNative(error);return;}
+                if(md3Mode){showMd3(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'MilkDrop 3 rendering failed; restored MilkDrop.':'MilkDrop 3 渲染失败，已恢复经典效果。',true);return;}if(wmpMode){showWmp(false);if(lastConverted)void activatePreset(lastConverted);notify(lang==='en'?'WMP effect failed; restored MilkDrop.':'Windows 效果渲染失败，已恢复 MilkDrop。',true);return;}if(nativeMode){fallbackNative(error,'',true);return;}
                 visualizerFailed = true;
                 canvas.hidden = true;
                 notify(lang==='en'?"MilkDrop rendering failed; media playback will continue.":'可视化渲染失败，媒体播放将继续。', true);
@@ -773,50 +816,51 @@
             scrollActivePreset();
         }
         function showMd3(enabled){md3Mode=enabled;md3Engine?.setActive(enabled);p.classList.toggle('md3-renderer',enabled);syncRendering();}
-        async function activateMd3(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{if(!md3Engine){md3Pending||=Milkdrop3Adapter.create(md3Canvas,audioContext,analysisBus,width,height).then(engine=>{md3Engine=engine;for(const [name,bytes] of md3Textures)try{engine.texture(name,bytes);}catch{}return engine;}).finally(()=>md3Pending=null);await md3Pending;}if(ticket!==nativeTicket)return;md3Engine.resize(width,height);md3Engine.load(preset.text,name+'.'+(preset.extension||'milk2'));md3Engine.render(performance.now());nativeEngine?.embeddedCancel();showWmp(false);showNative(false);updatePresetName(name);showMd3(true);notify('');}catch(error){if(ticket!==nativeTicket)return;console.warn('MilkDrop 3:',error);showMd3(false);if(lastConverted)await activatePreset(lastConverted);notify((lang==='en'?'MilkDrop 3 could not start. Audio continues. ':'MilkDrop 3 无法启动，音乐仍可播放。 ')+((error.code==='GPU'||!navigator.gpu)?(lang==='en'?'Enable browser hardware acceleration and use a WebGPU-capable browser.':'请开启浏览器硬件加速，并使用支持 WebGPU 的浏览器。'):(location.protocol==='file:'?(lang==='en'?'Open with the local server or the HTTPS demo.':'请使用本地服务器或 HTTPS 在线版打开。'):(lang==='en'?'Graphics initialization failed; try refreshing.':'图形引擎初始化失败，请刷新重试。'))),true);}}
+        async function activateMd3(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{if(!md3Engine){notify(lang==='en'?'Loading MilkDrop 3 engine…':'正在加载 MilkDrop 3 引擎…');md3Pending||=Milkdrop3Adapter.create(md3Canvas,audioContext,analysisBus,width,height).then(engine=>{md3Engine=engine;for(const [texName,bytes] of md3Textures)try{engine.texture(texName,bytes);}catch{}return engine;}).finally(()=>md3Pending=null);await md3Pending;}if(ticket!==nativeTicket)return;md3Engine.resize(width,height);md3Engine.load(preset.text,name+'.'+(preset.extension||'milk2'));md3Engine.render(performance.now());nativeEngine?.embeddedCancel();if(wmpMode)showWmp(false);if(nativeMode)showNative(false);updatePresetName(name);showMd3(true);notify('');}catch(error){if(ticket!==nativeTicket)return;console.warn('MilkDrop 3:',error);if(!md3Mode&&!wmpMode&&!nativeMode&&lastConverted&&activePreset===name)await activatePreset(lastConverted);else sel.value=activePreset;notify((lang==='en'?'MilkDrop 3 could not start; kept current visualizer. ':'MilkDrop 3 无法启动，已保留当前画面。 ')+((error.code==='GPU'||!navigator.gpu)?(lang==='en'?'Enable browser hardware acceleration and use a WebGPU-capable browser.':'请开启浏览器硬件加速，并使用支持 WebGPU 的浏览器。'):(location.protocol==='file:'?(lang==='en'?'Open with the local server or the HTTPS demo.':'请使用本地服务器或 HTTPS 在线版打开。'):(lang==='en'?'Graphics initialization failed; try refreshing.':'图形引擎初始化失败，请刷新重试。'))),true);}}
         function showWmp(enabled){wmpMode=enabled;p.classList.toggle('wmp-renderer',enabled);syncRendering();}
         function loadWmp(){if(window.WmpLegacy)return Promise.resolve(window.WmpLegacy);return wmpLoad||=(new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='vendor/wmp-legacy-engine.js';script.onload=()=>window.WmpLegacy?resolve(window.WmpLegacy):reject(Error('WMP engine missing'));script.onerror=()=>reject(Error('WMP engine failed to load'));document.head.append(script);})).catch(e=>{wmpLoad=null;throw e;});}
-        async function activateWmp(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{const w=await loadWmp();if(ticket!==nativeTicket)return;nativeEngine?.embeddedCancel();if(!wmpSource){wmpSource=w.createAnalyserSource({context:audioContext});analysisBus.connect(wmpSource.input);wmpLevel=w.makeLevel();}const version=/\(WMP (\d+)/.exec(preset.name);wmpSource.setBuild('wmp'+(version?version[1]:12));if(wmpEngine?.kind===preset.vis)wmpEngine.setPreset(preset.preset);else wmpEngine=w.createEngine(preset.vis,wmpCanvas,{preset:preset.preset,scale:'original'});wmpEngine.resize(width,height);showNative(false);wmpFrameTime=0;updatePresetName(name);showWmp(true);notify('');}catch(error){if(ticket!==nativeTicket)return;showWmp(false);console.warn('WMP activation:',error);if(lastConverted)await activatePreset(lastConverted);notify(lang==='en'?'WMP effect could not start.':'Windows 效果启动失败。',true);}}
+        async function activateWmp(preset,name,ticket){if(!audioContext||!visualizer){updatePresetName(name);return;}try{if(!window.WmpLegacy)notify(lang==='en'?'Loading Windows visualizer engine…':'正在加载 Windows 效果引擎…');const w=await loadWmp();if(ticket!==nativeTicket)return;nativeEngine?.embeddedCancel();if(!wmpSource){wmpSource=w.createAnalyserSource({context:audioContext});analysisBus.connect(wmpSource.input);wmpLevel=w.makeLevel();}const version=/\(WMP (\d+)/.exec(preset.name);wmpSource.setBuild('wmp'+(version?version[1]:12));if(wmpEngine?.kind===preset.vis)wmpEngine.setPreset(preset.preset);else wmpEngine=w.createEngine(preset.vis,wmpCanvas,{preset:preset.preset,scale:'original'});wmpEngine.resize(width,height);if(md3Mode)showMd3(false);if(nativeMode)showNative(false);wmpFrameTime=0;updatePresetName(name);showWmp(true);notify('');}catch(error){if(ticket!==nativeTicket)return;console.warn('WMP activation:',error);if(!md3Mode&&!wmpMode&&!nativeMode&&lastConverted&&activePreset===name)await activatePreset(lastConverted);else sel.value=activePreset;notify(lang==='en'?'WMP effect could not start; kept current visualizer.':'Windows 效果启动失败，已保留当前画面。',true);}}
         function showNative(enabled){
             nativeMode=enabled;
             p.classList.toggle('native-renderer',enabled);
             syncRendering();
         }
-        function fallbackNative(error,requested=''){
+        function fallbackNative(error,requested='',runtimeFailure=false){
             ++nativeTicket;nativeEngine?.embeddedCancel();
-            if(nativeMode){
+            if(runtimeFailure){
                 showNative(false);
-                if(lastConverted&&convertedPresets[lastConverted]){visualizer?.loadPreset(convertedPresets[lastConverted],0);updatePresetName(lastConverted);revealActivePreset();}
-            }
-            if(requested&&convertedPresets[requested]){
+                if(lastConverted&&convertedPresets[lastConverted]){visualizer?.loadPreset(convertedPresets[lastConverted],0);updatePresetName(lastConverted);}
+            } else if(requested&&convertedPresets[requested]){
+                if(md3Mode)showMd3(false);if(wmpMode)showWmp(false);
                 visualizer?.loadPreset(convertedPresets[requested],1.5);lastConverted=requested;updatePresetName(requested);showNative(false);
-            } else if(presets[activePreset]?.native){updatePresetName(lastConverted);revealActivePreset();}
-            else sel.value=activePreset;
+            } else {
+                sel.value=activePreset;
+            }
             console.warn('MilkDrop native preset fallback:',String(error));
-            notify(lang==='en'?'This preset could not render on this device. The current visualizer was retained.':'当前设备无法渲染此预设，已保留可用的画面。',true);
+            notify(lang==='en'?'This preset could not render on this device. The current visualizer was retained.':'当前设备无法渲染此预设，已保留当前画面。',true);
         }
         async function activatePreset(name){
             const preset=presets[name];if(!preset||visualizerFailed)return;
             const ticket=++nativeTicket;
             if(preset.md3){await activateMd3(preset,name,ticket);return;}
-            if(md3Mode)showMd3(false);
             if(preset.wmp){await activateWmp(preset,name,ticket);return;}
-            if(wmpMode)showWmp(false);
             if(!preset.native){
                 nativeEngine?.embeddedCancel();
-                try{if(visualizer)visualizer.loadPreset(preset,1.5);lastConverted=name;updatePresetName(name);showNative(false);notify('');}
-                catch(error){notify(lang==='en'?'This preset failed to load.':'此预设加载失败。',true);}
+                try{if(visualizer)visualizer.loadPreset(preset,1.5);lastConverted=name;if(md3Mode)showMd3(false);if(wmpMode)showWmp(false);updatePresetName(name);showNative(false);notify('');}
+                catch(error){sel.value=activePreset;notify(lang==='en'?'This preset failed to load.':'此预设加载失败。',true);}
                 return;
             }
             if(!audioContext||!visualizer){updatePresetName(name);return;}
             try{
-                if(preset.stockPath&&!preset.text){root.getElementById('stock-progress').textContent=lang==='en'?'Loading original preset…':'正在加载原版预设…';await loadStockPreset(preset);if(ticket!==nativeTicket)return;root.getElementById('stock-progress').textContent='';}
+                const stockProgress=root.getElementById('stock-progress');
+                if(preset.stockPath&&!preset.text){const msg=lang==='en'?'Loading original preset…':'正在加载原版预设…';stockProgress.textContent=msg;notify(msg);await loadStockPreset(preset);if(ticket!==nativeTicket)return;}
                 if(!nativeEngine||!navigator.gpu||nativeBroken)throw Error('WebGPU unavailable');
-                if(preset.stockPath)await ensureStockTextures();if(ticket!==nativeTicket)return;
+                if(preset.stockPath){const msg=lang==='en'?'Loading preset textures…':'正在加载预设贴图…';if(neededStockTextures(preset.text).some(p=>!loadedStockTextures.has(p))){stockProgress.textContent=msg;notify(msg);}await ensureStockTexturesFor(preset.text);if(ticket!==nativeTicket)return;}
                 if(!nativeReady){
+                    const msg=lang==='en'?'Starting MilkDrop 2 WebGPU engine…':'正在启动 MilkDrop 2 引擎…';stockProgress.textContent=msg;notify(msg);
                     nativeInit ||= (async()=>{
                         nativeAudio ||= makeNativeAudio();
-                        await nativeEngine.embeddedStart(nativeCanvas,nativeAudio,error=>{nativeBroken=true;nativeReady=false;if(nativeMode)fallbackNative(error);});
+                        await nativeEngine.embeddedStart(nativeCanvas,nativeAudio,error=>{nativeReady=false;nativeInit=null;if(nativeMode)fallbackNative(error,'',true);});
                         nativeReady=true;
                     })().catch(error=>{nativeInit=null;nativeBroken=true;throw error;});
                     await nativeInit;
@@ -825,8 +869,10 @@
                 const activated=await nativeEngine.embeddedSelect(preset.text,name);
                 if(ticket!==nativeTicket||!activated)return;
                 nativeEngine.embeddedRender(performance.now());
+                stockProgress.textContent='';
+                if(md3Mode)showMd3(false);if(wmpMode)showWmp(false);
                 updatePresetName(name);showNative(true);notify('');
-            }catch(error){if(ticket===nativeTicket){root.getElementById('stock-progress').textContent=preset.stockPath?(lang==='en'?'Original needs network access and WebGPU.':'原版需要网络及 WebGPU 支持。'):'';fallbackNative(error,name);}}
+            }catch(error){if(ticket===nativeTicket){const isEnvError=/WebGPU|HTTP |fetch|network|timeout|abort/i.test(String(error?.message||error));root.getElementById('stock-progress').textContent=preset.stockPath&&isEnvError?(lang==='en'?'Original needs network access and WebGPU.':'原版需要网络或 WebGPU 支持。'):'';fallbackNative(error,name,false);}}
         }
         async function startMicrophone(){
             try{
@@ -987,7 +1033,7 @@
         const playlistKey='playlist-v1:'+location.pathname+(query.has('embed')?':embed:'+requestedMode:':page');
         let playlistBusy=false;
         async function savePlaylist(){if(playlistBusy)return false;playlistBusy=true;try{const items=p.playlistSnapshot().map(item=>{const blob=mediaFiles.get(item.src);return {title:item.title,audio:item.audio,blob:blob||null,src:blob?null:item.src};}).filter(item=>item.blob||/^https?:\/\//i.test(item.src||''));await MilkdropLocal.put(playlistKey,{items,index:p.currentPlaylistIndex});notify(lang==='en'?'Saved '+items.length+' tracks in this browser.':'已在本浏览器保存 '+items.length+' 首媒体。');return true;}catch(error){notify(lang==='en'?'Unable to save playlist (storage unavailable or full).':'无法保存播放列表，浏览器存储不可用或已满。',true);return false;}finally{playlistBusy=false;}}
-        async function clearSavedPlaylist(){if(playlistBusy)return false;playlistBusy=true;try{await MilkdropLocal.remove(playlistKey);if(micStream)stopMicrophone();p.pause();p.clearPlaylist();for(const url of objectURLs)URL.revokeObjectURL(url);objectURLs.clear();mediaFiles.clear();welcome.hidden=false;notify(lang==='en'?'Playlist cleared.':'播放列表已清空。');return true;}catch{notify(lang==='en'?'Could not clear saved playlist.':'无法清空已保存的列表。',true);return false;}finally{playlistBusy=false;}}
+        async function clearSavedPlaylist(){if(playlistBusy)return false;playlistBusy=true;try{await MilkdropLocal.remove(playlistKey);if(micStream)stopMicrophone();p.pause();p.clearPlaylist();for(const url of objectURLs)URL.revokeObjectURL(url);objectURLs.clear();mediaFiles.clear();coverCache.clear();coverKey='';trackArt.hidden=true;trackArt.removeAttribute('src');welcome.hidden=false;notify(lang==='en'?'Playlist cleared.':'播放列表已清空。');return true;}catch{notify(lang==='en'?'Could not clear saved playlist.':'无法清空已保存的列表。',true);return false;}finally{playlistBusy=false;}}
         async function restorePlaylist(){try{const saved=await MilkdropLocal.get(playlistKey);if(!saved||!Array.isArray(saved.items)||p.playlistSnapshot().length)return;for(const item of saved.items){let src=item.src;if(item.blob instanceof Blob){src=URL.createObjectURL(item.blob);objectURLs.add(src);mediaFiles.set(src,item.blob);}else if(!/^https?:\/\//i.test(src||''))continue;p.addToPlaylist({src,audio_only:item.audio!==false,metadata:{title:String(item.title||'Media')}});}if(p.playlistSnapshot().length){p.currentPlaylistIndex=Math.min(Math.max(0,Number(saved.index)||0),p.playlistSnapshot().length-1);p.pause();welcome.hidden=true;}}catch(error){console.warn('Playlist restore:',error);}}
         root.getElementById('playlist-save').addEventListener('click',savePlaylist);root.getElementById('playlist-clear').addEventListener('click',()=>{if(confirm(lang==='en'?'Clear current and saved playlist?':'清空当前及已保存的播放列表？'))void clearSavedPlaylist();});
         const api={
@@ -1000,6 +1046,7 @@
         // Only the embedding parent may command this instance; replies target that origin.
         window.addEventListener('message',async event=>{
             const msg=event.data;if(event.source===window.parent&&window.parent!==window&&msg?.type==='milkdrop:theme'){setTheme(msg.theme);return;}
+            if(event.source===window.parent&&window.parent!==window&&msg?.type==='milkdrop:lang'&&(msg.lang==='en'||msg.lang==='zh')){lang=msg.lang;applyLanguage();return;}
             if(event.source!==window.parent||window.parent===window||!msg||msg.type!=='milkdrop:command'||typeof msg.id!=='string'||!Object.hasOwn(api,msg.method))return;
             try{const result=await api[msg.method](...(Array.isArray(msg.args)?msg.args:[]));event.source.postMessage({type:'milkdrop:reply',id:msg.id,result},event.origin==='null'?'*':event.origin);}
             catch(error){event.source.postMessage({type:'milkdrop:reply',id:msg.id,error:String(error.message||error)},event.origin==='null'?'*':event.origin);}
